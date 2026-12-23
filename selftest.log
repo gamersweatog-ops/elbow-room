@@ -1,0 +1,79 @@
+2026-12-23 20:02:47.812 ElbowRoom[7303:32215] ELBOW SHOT 01-home
+2026-12-23 20:03:04.042 ElbowRoom[7303:32215] ELBOW banner loaded
+2026-12-23 20:03:05.305 ElbowRoom[7303:32215] ELBOW reward loaded
+2026-12-23 20:03:05.869 ElbowRoom[7303:32215] ELBOW TEST UNITS banner=2 code=0 video=2 code=0
+2026-12-23 20:03:16.864 ElbowRoom[7303:32215] ELBOW REWARD earned=true
+2026-12-23 20:03:18.269 ElbowRoom[7303:32215] ELBOW SHOT after-reward
+2026-12-23 20:03:20.688 ElbowRoom[7303:32215] ELBOW reward loaded
+2026-12-23 20:03:23.465 ElbowRoom[7303:32215] ELBOW banner failed 1 Request Error: No ad to show.
+2026-12-23 20:03:23.472 ElbowRoom[7303:32215] ELBOW reward failed 1 Request Error: No ad to show.
+2026-12-23 20:03:24.842 ElbowRoom[7303:32215] ELBOW reward failed 1 Request Error: No ad to show.
+2026-12-23 20:03:26.432 ElbowRoom[7303:32215] ELBOW reward failed 1 Request Error: No ad to show.
+2026-12-23 20:03:28.105 ElbowRoom[7303:32215] ELBOW reward failed 1 Request Error: No ad to show.
+2026-12-23 20:03:29.360 ElbowRoom[7303:32215] ELBOW reward failed 1 Request Error: No ad to show.
+2026-12-23 20:03:30.900 ElbowRoom[7303:32215] ELBOW reward failed 1 Request Error: No ad to show.
+2026-12-23 20:03:32.370 ElbowRoom[7303:32215] ELBOW reward failed 1 Request Error: No ad to show.
+2026-12-23 20:03:34.009 ElbowRoom[7303:32215] ELBOW reward failed 1 Request Error: No ad to show.
+2026-12-23 20:03:35.406 ElbowRoom[7303:32215] ELBOW reward failed 1 Request Error: No ad to show.
+2026-12-23 20:03:36.885 ElbowRoom[7303:32215] ELBOW reward failed 1 Request Error: No ad to show.
+2026-12-23 20:03:38.450 ElbowRoom[7303:32215] ELBOW reward failed 1 Request Error: No ad to show.
+2026-12-23 20:03:39.905 ElbowRoom[7303:32215] ELBOW reward failed 1 Request Error: No ad to show.
+2026-12-23 20:03:41.551 ElbowRoom[7303:32215] ELBOW reward failed 1 Request Error: No ad to show.
+2026-12-23 20:03:42.914 ElbowRoom[7303:32215] ELBOW reward failed 1 Request Error: No ad to show.
+2026-12-23 20:03:44.465 ElbowRoom[7303:32215] ELBOW reward failed 1 Request Error: No ad to show.
+2026-12-23 20:03:45.936 ElbowRoom[7303:32215] ELBOW reward failed 1 Request Error: No ad to show.
+2026-12-23 20:03:47.435 ElbowRoom[7303:32215] ELBOW reward failed 1 Request Error: No ad to show.
+2026-12-23 20:03:48.925 ElbowRoom[7303:32215] ELBOW reward failed 1 Request Error: No ad to show.
+2026-12-23 20:03:50.433 ElbowRoom[7303:32215] ELBOW reward failed 1 Request Error: No ad to show.
+2026-12-23 20:03:51.956 ElbowRoom[7303:32215] ELBOW reward failed 1 Request Error: No ad to show.
+2026-12-23 20:03:53.491 ElbowRoom[7303:32215] ELBOW reward failed 1 Request Error: No ad to show.
+2026-12-23 20:03:54.937 ElbowRoom[7303:32215] ELBOW reward failed 1 Request Error: No ad to show.
+2026-12-23 20:03:56.461 ElbowRoom[7303:32215] ELBOW reward failed 1 Request Error: No ad to show.
+2026-12-23 20:03:57.948 ElbowRoom[7303:32215] ELBOW reward failed 1 Request Error: No ad to show.
+2026-12-23 20:03:59.448 ElbowRoom[7303:32215] ELBOW reward failed 1 Request Error: No ad to show.
+2026-12-23 20:04:00.983 ElbowRoom[7303:32215] ELBOW reward failed 1 Request Error: No ad to show.
+2026-12-23 20:04:02.455 ElbowRoom[7303:32215] ELBOW reward failed 1 Request Error: No ad to show.
+2026-12-23 20:04:03.960 ElbowRoom[7303:32215] ELBOW reward failed 1 Request Error: No ad to show.
+2026-12-23 20:04:05.012 ElbowRoom[7303:32215] ELBOW reward failed 1 Request Error: No ad to show.
+2026-12-23 20:04:10.652 ElbowRoom[7303:32215] ELBOW reward failed 0 Too many recently failed requests for ad unit ID: 'ca-app-pub-1027773368286782/7643334954' You must wait a few seconds before making another ad request.
+2026-12-23 20:04:11.479 ElbowRoom[7303:32215] ELBOW reward failed 1 Request Error: No ad to show.
+2026-12-23 20:04:13.008 ElbowRoom[7303:32215] ELBOW reward failed 1 Request Error: No ad to show.
+2026-12-23 20:04:14.490 ElbowRoom[7303:32215] ELBOW reward failed 1 Request Error: No ad to show.
+2026-12-23 20:04:15.998 ElbowRoom[7303:32215] ELBOW reward failed 1 Request Error: No ad to show.
+2026-12-23 20:04:17.581 ElbowRoom[7303:32215] ELBOW reward failed 1 Request Error: No ad to show.
+2026-12-23 20:04:19.102 ElbowRoom[7303:32215] ELBOW reward failed 1 Request Error: No ad to show.
+2026-12-23 20:04:20.511 ElbowRoom[7303:32215] ELBOW reward failed 1 Request Error: No ad to show.
+2026-12-23 20:04:22.006 ElbowRoom[7303:32215] ELBOW reward failed 1 Request Error: No ad to show.
+2026-12-23 20:04:23.521 ElbowRoom[7303:32215] ELBOW reward failed 1 Request Error: No ad to show.
+2026-12-23 20:04:25.034 ElbowRoom[7303:32215] ELBOW reward failed 1 Request Error: No ad to show.
+2026-12-23 20:04:26.585 ElbowRoom[7303:32215] ELBOW reward failed 1 Request Error: No ad to show.
+2026-12-23 20:04:28.028 ElbowRoom[7303:32215] ELBOW reward failed 1 Request Error: No ad to show.
+2026-12-23 20:04:29.543 ElbowRoom[7303:32215] ELBOW reward failed 1 Request Error: No ad to show.
+2026-12-23 20:04:31.034 ElbowRoom[7303:32215] ELBOW reward failed 1 Request Error: No ad to show.
+2026-12-23 20:04:32.533 ElbowRoom[7303:32215] ELBOW reward failed 1 Request Error: No ad to show.
+2026-12-23 20:04:34.209 ElbowRoom[7303:32215] ELBOW reward failed 1 Request Error: No ad to show.
+2026-12-23 20:04:35.599 ElbowRoom[7303:32215] ELBOW reward failed 1 Request Error: No ad to show.
+2026-12-23 20:04:37.062 ElbowRoom[7303:32215] ELBOW reward failed 1 Request Error: No ad to show.
+2026-12-23 20:04:38.553 ElbowRoom[7303:32215] ELBOW reward failed 1 Request Error: No ad to show.
+2026-12-23 20:04:40.212 ElbowRoom[7303:32215] ELBOW reward failed 1 Request Error: No ad to show.
+2026-12-23 20:04:41.565 ElbowRoom[7303:32215] ELBOW reward failed 1 Request Error: No ad to show.
+2026-12-23 20:04:43.106 ElbowRoom[7303:32215] ELBOW reward failed 1 Request Error: No ad to show.
+2026-12-23 20:04:44.584 ElbowRoom[7303:32215] ELBOW reward failed 1 Request Error: No ad to show.
+2026-12-23 20:04:46.076 ElbowRoom[7303:32215] ELBOW reward failed 1 Request Error: No ad to show.
+2026-12-23 20:04:47.533 ElbowRoom[7303:32215] ELBOW reward failed 1 Request Error: No ad to show.
+2026-12-23 20:04:49.092 ElbowRoom[7303:32215] ELBOW reward failed 1 Request Error: No ad to show.
+2026-12-23 20:04:50.591 ElbowRoom[7303:32215] ELBOW reward failed 1 Request Error: No ad to show.
+2026-12-23 20:04:52.118 ElbowRoom[7303:32215] ELBOW reward failed 1 Request Error: No ad to show.
+2026-12-23 20:04:53.538 ElbowRoom[7303:32215] ELBOW OWN UNITS banner=3 code=1 video=3 code=1
+2026-12-23 20:04:54.957 ElbowRoom[7303:32215] ELBOW banner loaded
+2026-12-23 20:04:56.313 ElbowRoom[7303:32215] ELBOW reward loaded
+2026-12-23 20:06:10.914 ElbowRoom[7303:32215] ELBOW banner loaded
+2026-12-23 20:06:45.026 ElbowRoom[7303:32215] ELBOW SELFTEST games=163 errors=0
+2026-12-23 20:06:50.886 ElbowRoom[7303:32215] ELBOW SHOT g-whoops
+2026-12-23 20:07:08.125 ElbowRoom[7303:32215] ELBOW SHOT g-slope
+2026-12-23 20:07:25.356 ElbowRoom[7303:32215] ELBOW SHOT g-lanes3
+2026-12-23 20:07:38.379 ElbowRoom[7303:32215] ELBOW BANNER height=50
+2026-12-23 20:07:38.379 ElbowRoom[7303:32215] ELBOW SHOT banner
+2026-12-23 20:07:51.414 ElbowRoom[7303:32215] ELBOW SHOT sheet
+2026-12-23 20:08:04.430 ElbowRoom[7303:32215] ELBOW SHOT settings
+2026-12-23 20:08:17.435 ElbowRoom[7303:32215] ELBOW SHOTS done

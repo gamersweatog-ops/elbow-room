@@ -1,0 +1,570 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild -project ElbowRoom.xcodeproj -scheme ElbowRoom -configuration Debug -sdk iphonesimulator -destination "generic/platform=iOS Simulator" -derivedDataPath dd ARCHS=x86_64 ONLY_ACTIVE_ARCH=NO CODE_SIGNING_ALLOWED=NO build
+
+Build settings from command line:
+    ARCHS = x86_64
+    CODE_SIGNING_ALLOWED = NO
+    ONLY_ACTIVE_ARCH = NO
+    SDKROOT = iphonesimulator26.5
+
+Resolve Package Graph
+
+
+Resolved source packages:
+  GoogleUserMessagingPlatform: https://github.com/googleads/swift-package-manager-google-user-messaging-platform.git @ 3.1.0
+  GoogleMobileAds: https://github.com/googleads/swift-package-manager-google-mobile-ads @ 13.13.0
+
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (5 targets)
+    Target 'ElbowRoom' in project 'ElbowRoom'
+        ➜ Explicit dependency on target 'GoogleMobileAds' in project 'GoogleMobileAds'
+    Target 'GoogleMobileAds' in project 'GoogleMobileAds'
+        ➜ Explicit dependency on target 'GoogleMobileAdsTarget' in project 'GoogleMobileAds'
+        ➜ Explicit dependency on target 'GoogleUserMessagingPlatform' in project 'GoogleUserMessagingPlatform'
+    Target 'GoogleMobileAdsTarget' in project 'GoogleMobileAds'
+        ➜ Explicit dependency on target 'GoogleUserMessagingPlatform' in project 'GoogleUserMessagingPlatform'
+    Target 'GoogleUserMessagingPlatform' in project 'GoogleUserMessagingPlatform'
+        ➜ Explicit dependency on target 'UserMessagingPlatformTarget' in project 'GoogleUserMessagingPlatform'
+    Target 'UserMessagingPlatformTarget' in project 'GoogleUserMessagingPlatform' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -arch x86_64 -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -x objective-c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -arch x86_64 -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool --print-asset-tag-combinations --output-format xml1 /Users/runner/work/elbow-room/elbow-room/ios/Assets.xcassets
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool --version --output-format xml1
+
+Build description signature: d6d681bb1ab3ee949558e3ced01155c8
+Build description path: /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/XCBuildData/d6d681bb1ab3ee949558e3ced01155c8.xcbuilddata
+ClangStatCache /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk /Users/runner/work/elbow-room/elbow-room/dd/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache
+    cd /Users/runner/work/elbow-room/elbow-room/ElbowRoom.xcodeproj
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -o /Users/runner/work/elbow-room/elbow-room/dd/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache
+
+CreateBuildDirectory /Users/runner/work/elbow-room/elbow-room/dd/Build/Products/Debug-iphonesimulator
+    cd /Users/runner/work/elbow-room/elbow-room/ElbowRoom.xcodeproj
+    builtin-create-build-directory /Users/runner/work/elbow-room/elbow-room/dd/Build/Products/Debug-iphonesimulator
+
+WriteAuxiliaryFile /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ElbowRoom.build/Debug-iphonesimulator/ElbowRoom-3dba1ac7b1abef3c2dad6335a07bbe79-VFS-iphonesimulator/all-product-headers.yaml
+    cd /Users/runner/work/elbow-room/elbow-room/ElbowRoom.xcodeproj
+    write-file /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ElbowRoom.build/Debug-iphonesimulator/ElbowRoom-3dba1ac7b1abef3c2dad6335a07bbe79-VFS-iphonesimulator/all-product-headers.yaml
+
+CreateBuildDirectory /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator
+    cd /Users/runner/work/elbow-room/elbow-room/ElbowRoom.xcodeproj
+    builtin-create-build-directory /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator
+
+ProcessXCFramework /Users/runner/work/elbow-room/elbow-room/dd/SourcePackages/artifacts/swift-package-manager-google-user-messaging-platform/UserMessagingPlatform/UserMessagingPlatform.xcframework /Users/runner/work/elbow-room/elbow-room/dd/Build/Products/Debug-iphonesimulator/UserMessagingPlatform.framework ios simulator
+    cd /Users/runner/work/elbow-room/elbow-room/ElbowRoom.xcodeproj
+    builtin-process-xcframework --xcframework /Users/runner/work/elbow-room/elbow-room/dd/SourcePackages/artifacts/swift-package-manager-google-user-messaging-platform/UserMessagingPlatform/UserMessagingPlatform.xcframework --platform ios --environment simulator --target-path /Users/runner/work/elbow-room/elbow-room/dd/Build/Products/Debug-iphonesimulator
+/Users/runner/work/elbow-room/elbow-room/dd/SourcePackages/artifacts/swift-package-manager-google-user-messaging-platform/UserMessagingPlatform/UserMessagingPlatform.xcframework:1:1: note: The identity of “UserMessagingPlatform.xcframework” is not recorded in your project.
+
+ProcessXCFramework /Users/runner/work/elbow-room/elbow-room/dd/SourcePackages/artifacts/swift-package-manager-google-mobile-ads/GoogleMobileAds/GoogleMobileAds.xcframework /Users/runner/work/elbow-room/elbow-room/dd/Build/Products/Debug-iphonesimulator/GoogleMobileAds.framework ios simulator
+    cd /Users/runner/work/elbow-room/elbow-room/ElbowRoom.xcodeproj
+    builtin-process-xcframework --xcframework /Users/runner/work/elbow-room/elbow-room/dd/SourcePackages/artifacts/swift-package-manager-google-mobile-ads/GoogleMobileAds/GoogleMobileAds.xcframework --platform ios --environment simulator --target-path /Users/runner/work/elbow-room/elbow-room/dd/Build/Products/Debug-iphonesimulator
+/Users/runner/work/elbow-room/elbow-room/dd/SourcePackages/artifacts/swift-package-manager-google-mobile-ads/GoogleMobileAds/GoogleMobileAds.xcframework:1:1: note: The identity of “GoogleMobileAds.xcframework” is not recorded in your project.
+
+CreateBuildDirectory /Users/runner/work/elbow-room/elbow-room/dd/Build/Products/Debug-iphonesimulator/PackageFrameworks
+    cd /Users/runner/work/elbow-room/elbow-room/ElbowRoom.xcodeproj
+    builtin-create-build-directory /Users/runner/work/elbow-room/elbow-room/dd/Build/Products/Debug-iphonesimulator/PackageFrameworks
+
+WriteAuxiliaryFile /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/GoogleUserMessagingPlatform.build/Debug-iphonesimulator/UserMessagingPlatformTarget.build/UserMessagingPlatformTarget.DependencyStaticMetadataFileList (in target 'UserMessagingPlatformTarget' from project 'GoogleUserMessagingPlatform')
+    cd /Users/runner/work/elbow-room/elbow-room/dd/SourcePackages/checkouts/swift-package-manager-google-user-messaging-platform
+    write-file /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/GoogleUserMessagingPlatform.build/Debug-iphonesimulator/UserMessagingPlatformTarget.build/UserMessagingPlatformTarget.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/GoogleUserMessagingPlatform.build/Debug-iphonesimulator/UserMessagingPlatformTarget.build/UserMessagingPlatformTarget.modulemap (in target 'UserMessagingPlatformTarget' from project 'GoogleUserMessagingPlatform')
+    cd /Users/runner/work/elbow-room/elbow-room/dd/SourcePackages/checkouts/swift-package-manager-google-user-messaging-platform
+    write-file /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/GoogleUserMessagingPlatform.build/Debug-iphonesimulator/UserMessagingPlatformTarget.build/UserMessagingPlatformTarget.modulemap
+
+WriteAuxiliaryFile /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/GoogleUserMessagingPlatform.build/Debug-iphonesimulator/UserMessagingPlatformTarget.build/UserMessagingPlatformTarget.DependencyMetadataFileList (in target 'UserMessagingPlatformTarget' from project 'GoogleUserMessagingPlatform')
+    cd /Users/runner/work/elbow-room/elbow-room/dd/SourcePackages/checkouts/swift-package-manager-google-user-messaging-platform
+    write-file /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/GoogleUserMessagingPlatform.build/Debug-iphonesimulator/UserMessagingPlatformTarget.build/UserMessagingPlatformTarget.DependencyMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/GoogleUserMessagingPlatform.build/Debug-iphonesimulator/UserMessagingPlatformTarget.build/Objects-normal/x86_64/e6072d4f65d7061329687fe24e3d63a7-common-args.resp (in target 'UserMessagingPlatformTarget' from project 'GoogleUserMessagingPlatform')
+    cd /Users/runner/work/elbow-room/elbow-room/dd/SourcePackages/checkouts/swift-package-manager-google-user-messaging-platform
+    write-file /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/GoogleUserMessagingPlatform.build/Debug-iphonesimulator/UserMessagingPlatformTarget.build/Objects-normal/x86_64/e6072d4f65d7061329687fe24e3d63a7-common-args.resp
+-fobjc-arc -fmodules -gmodules '-fmodules-cache-path=/Users/runner/work/elbow-room/elbow-room/dd/ModuleCache.noindex' '-fmodule-name=UserMessagingPlatformTarget' -fpascal-strings -O0 -DSWIFT_PACKAGE '-DDEBUG=1' '-DOBJC_OLD_DISPATCH_PROTOTYPES=1' -fasm-blocks -g '-fobjc-abi-version=2' -fobjc-legacy-dispatch -I/Users/runner/work/elbow-room/elbow-room/dd/Build/Products/Debug-iphonesimulator/include -I/Users/runner/work/elbow-room/elbow-room/dd/SourcePackages/checkouts/swift-package-manager-google-user-messaging-platform/UserMessagingPlatformTarget/include -I/Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/GoogleUserMessagingPlatform.build/Debug-iphonesimulator/UserMessagingPlatformTarget.build/DerivedSources-normal/x86_64 -I/Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/GoogleUserMessagingPlatform.build/Debug-iphonesimulator/UserMessagingPlatformTarget.build/DerivedSources/x86_64 -I/Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/GoogleUserMessagingPlatform.build/Debug-iphonesimulator/UserMessagingPlatformTarget.build/DerivedSources -F/Users/runner/work/elbow-room/elbow-room/dd/Build/Products/Debug-iphonesimulator -iframework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -iframework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk/Developer/Library/Frameworks -DXcode
+
+WriteAuxiliaryFile /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/GoogleUserMessagingPlatform.build/Debug-iphonesimulator/UserMessagingPlatformTarget.build/Objects-normal/x86_64/UserMessagingPlatformTarget.LinkFileList (in target 'UserMessagingPlatformTarget' from project 'GoogleUserMessagingPlatform')
+    cd /Users/runner/work/elbow-room/elbow-room/dd/SourcePackages/checkouts/swift-package-manager-google-user-messaging-platform
+    write-file /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/GoogleUserMessagingPlatform.build/Debug-iphonesimulator/UserMessagingPlatformTarget.build/Objects-normal/x86_64/UserMessagingPlatformTarget.LinkFileList
+
+Copy /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/GeneratedModuleMaps-iphonesimulator/UserMessagingPlatformTarget.modulemap /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/GoogleUserMessagingPlatform.build/Debug-iphonesimulator/UserMessagingPlatformTarget.build/UserMessagingPlatformTarget.modulemap (in target 'UserMessagingPlatformTarget' from project 'GoogleUserMessagingPlatform')
+    cd /Users/runner/work/elbow-room/elbow-room/dd/SourcePackages/checkouts/swift-package-manager-google-user-messaging-platform
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/GoogleUserMessagingPlatform.build/Debug-iphonesimulator/UserMessagingPlatformTarget.build/UserMessagingPlatformTarget.modulemap /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/GeneratedModuleMaps-iphonesimulator
+
+WriteAuxiliaryFile /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/GoogleMobileAds.build/Debug-iphonesimulator/GoogleMobileAdsTarget.build/Objects-normal/x86_64/GoogleMobileAdsTarget.SwiftFileList (in target 'GoogleMobileAdsTarget' from project 'GoogleMobileAds')
+    cd /Users/runner/work/elbow-room/elbow-room/dd/SourcePackages/checkouts/swift-package-manager-google-mobile-ads
+    write-file /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/GoogleMobileAds.build/Debug-iphonesimulator/GoogleMobileAdsTarget.build/Objects-normal/x86_64/GoogleMobileAdsTarget.SwiftFileList
+
+WriteAuxiliaryFile /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/GoogleMobileAds.build/Debug-iphonesimulator/GoogleMobileAdsTarget.build/Objects-normal/x86_64/GoogleMobileAdsTarget.SwiftConstValuesFileList (in target 'GoogleMobileAdsTarget' from project 'GoogleMobileAds')
+    cd /Users/runner/work/elbow-room/elbow-room/dd/SourcePackages/checkouts/swift-package-manager-google-mobile-ads
+    write-file /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/GoogleMobileAds.build/Debug-iphonesimulator/GoogleMobileAdsTarget.build/Objects-normal/x86_64/GoogleMobileAdsTarget.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/GoogleMobileAds.build/Debug-iphonesimulator/GoogleMobileAdsTarget.build/Objects-normal/x86_64/GoogleMobileAdsTarget_const_extract_protocols.json (in target 'GoogleMobileAdsTarget' from project 'GoogleMobileAds')
+    cd /Users/runner/work/elbow-room/elbow-room/dd/SourcePackages/checkouts/swift-package-manager-google-mobile-ads
+    write-file /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/GoogleMobileAds.build/Debug-iphonesimulator/GoogleMobileAdsTarget.build/Objects-normal/x86_64/GoogleMobileAdsTarget_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/GoogleMobileAds.build/Debug-iphonesimulator/GoogleMobileAdsTarget.build/Objects-normal/x86_64/GoogleMobileAdsTarget.LinkFileList (in target 'GoogleMobileAdsTarget' from project 'GoogleMobileAds')
+    cd /Users/runner/work/elbow-room/elbow-room/dd/SourcePackages/checkouts/swift-package-manager-google-mobile-ads
+    write-file /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/GoogleMobileAds.build/Debug-iphonesimulator/GoogleMobileAdsTarget.build/Objects-normal/x86_64/GoogleMobileAdsTarget.LinkFileList
+
+WriteAuxiliaryFile /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/GoogleMobileAds.build/Debug-iphonesimulator/GoogleMobileAdsTarget.build/Objects-normal/x86_64/GoogleMobileAdsTarget-OutputFileMap.json (in target 'GoogleMobileAdsTarget' from project 'GoogleMobileAds')
+    cd /Users/runner/work/elbow-room/elbow-room/dd/SourcePackages/checkouts/swift-package-manager-google-mobile-ads
+    write-file /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/GoogleMobileAds.build/Debug-iphonesimulator/GoogleMobileAdsTarget.build/Objects-normal/x86_64/GoogleMobileAdsTarget-OutputFileMap.json
+
+WriteAuxiliaryFile /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/GoogleMobileAds.build/Debug-iphonesimulator/GoogleMobileAdsTarget.build/GoogleMobileAdsTarget.modulemap (in target 'GoogleMobileAdsTarget' from project 'GoogleMobileAds')
+    cd /Users/runner/work/elbow-room/elbow-room/dd/SourcePackages/checkouts/swift-package-manager-google-mobile-ads
+    write-file /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/GoogleMobileAds.build/Debug-iphonesimulator/GoogleMobileAdsTarget.build/GoogleMobileAdsTarget.modulemap
+
+WriteAuxiliaryFile /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/GoogleMobileAds.build/Debug-iphonesimulator/GoogleMobileAdsTarget.build/GoogleMobileAdsTarget.DependencyStaticMetadataFileList (in target 'GoogleMobileAdsTarget' from project 'GoogleMobileAds')
+    cd /Users/runner/work/elbow-room/elbow-room/dd/SourcePackages/checkouts/swift-package-manager-google-mobile-ads
+    write-file /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/GoogleMobileAds.build/Debug-iphonesimulator/GoogleMobileAdsTarget.build/GoogleMobileAdsTarget.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/GoogleMobileAds.build/Debug-iphonesimulator/GoogleMobileAdsTarget.build/GoogleMobileAdsTarget.DependencyMetadataFileList (in target 'GoogleMobileAdsTarget' from project 'GoogleMobileAds')
+    cd /Users/runner/work/elbow-room/elbow-room/dd/SourcePackages/checkouts/swift-package-manager-google-mobile-ads
+    write-file /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/GoogleMobileAds.build/Debug-iphonesimulator/GoogleMobileAdsTarget.build/GoogleMobileAdsTarget.DependencyMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ElbowRoom.build/Debug-iphonesimulator/ElbowRoom.build/Objects-normal/x86_64/e6072d4f65d7061329687fe24e3d63a7-common-args.resp (in target 'ElbowRoom' from project 'ElbowRoom')
+    cd /Users/runner/work/elbow-room/elbow-room
+    write-file /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ElbowRoom.build/Debug-iphonesimulator/ElbowRoom.build/Objects-normal/x86_64/e6072d4f65d7061329687fe24e3d63a7-common-args.resp
+'-std=gnu11' -fobjc-arc -fobjc-weak -fmodules -gmodules '-fmodules-cache-path=/Users/runner/work/elbow-room/elbow-room/dd/ModuleCache.noindex' -fpascal-strings -O0 -fno-common '-DDEBUG=1' '-DOBJC_OLD_DISPATCH_PROTOTYPES=0' -fasm-blocks -g '-fobjc-abi-version=2' -fobjc-legacy-dispatch -iquote /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ElbowRoom.build/Debug-iphonesimulator/ElbowRoom.build/ElbowRoom-generated-files.hmap -I/Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ElbowRoom.build/Debug-iphonesimulator/ElbowRoom.build/ElbowRoom-own-target-headers.hmap -I/Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ElbowRoom.build/Debug-iphonesimulator/ElbowRoom.build/ElbowRoom-all-non-framework-target-headers.hmap -ivfsoverlay /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ElbowRoom.build/Debug-iphonesimulator/ElbowRoom-3dba1ac7b1abef3c2dad6335a07bbe79-VFS-iphonesimulator/all-product-headers.yaml -iquote /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ElbowRoom.build/Debug-iphonesimulator/ElbowRoom.build/ElbowRoom-project-headers.hmap -I/Users/runner/work/elbow-room/elbow-room/dd/SourcePackages/checkouts/swift-package-manager-google-user-messaging-platform/UserMessagingPlatformTarget/include -I/Users/runner/work/elbow-room/elbow-room/dd/Build/Products/Debug-iphonesimulator/include -I/Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ElbowRoom.build/Debug-iphonesimulator/ElbowRoom.build/DerivedSources-normal/x86_64 -I/Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ElbowRoom.build/Debug-iphonesimulator/ElbowRoom.build/DerivedSources/x86_64 -I/Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ElbowRoom.build/Debug-iphonesimulator/ElbowRoom.build/DerivedSources -F/Users/runner/work/elbow-room/elbow-room/dd/Build/Products/Debug-iphonesimulator/PackageFrameworks -F/Users/runner/work/elbow-room/elbow-room/dd/Build/Products/Debug-iphonesimulator/PackageFrameworks -F/Users/runner/work/elbow-room/elbow-room/dd/Build/Products/Debug-iphonesimulator '-fmodule-map-file=/Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/GeneratedModuleMaps-iphonesimulator/UserMessagingPlatformTarget.modulemap' '-fmodule-map-file=/Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/GeneratedModuleMaps-iphonesimulator/GoogleMobileAdsTarget.modulemap'
+
+Copy /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/GeneratedModuleMaps-iphonesimulator/GoogleMobileAdsTarget.modulemap /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/GoogleMobileAds.build/Debug-iphonesimulator/GoogleMobileAdsTarget.build/GoogleMobileAdsTarget.modulemap (in target 'GoogleMobileAdsTarget' from project 'GoogleMobileAds')
+    cd /Users/runner/work/elbow-room/elbow-room/dd/SourcePackages/checkouts/swift-package-manager-google-mobile-ads
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/GoogleMobileAds.build/Debug-iphonesimulator/GoogleMobileAdsTarget.build/GoogleMobileAdsTarget.modulemap /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/GeneratedModuleMaps-iphonesimulator
+
+WriteAuxiliaryFile /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ElbowRoom.build/Debug-iphonesimulator/ElbowRoom.build/Objects-normal/x86_64/ElbowRoom.LinkFileList (in target 'ElbowRoom' from project 'ElbowRoom')
+    cd /Users/runner/work/elbow-room/elbow-room
+    write-file /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ElbowRoom.build/Debug-iphonesimulator/ElbowRoom.build/Objects-normal/x86_64/ElbowRoom.LinkFileList
+
+WriteAuxiliaryFile /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ElbowRoom.build/Debug-iphonesimulator/ElbowRoom.build/ElbowRoom.hmap (in target 'ElbowRoom' from project 'ElbowRoom')
+    cd /Users/runner/work/elbow-room/elbow-room
+    write-file /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ElbowRoom.build/Debug-iphonesimulator/ElbowRoom.build/ElbowRoom.hmap
+
+WriteAuxiliaryFile /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ElbowRoom.build/Debug-iphonesimulator/ElbowRoom.build/ElbowRoom.DependencyStaticMetadataFileList (in target 'ElbowRoom' from project 'ElbowRoom')
+    cd /Users/runner/work/elbow-room/elbow-room
+    write-file /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ElbowRoom.build/Debug-iphonesimulator/ElbowRoom.build/ElbowRoom.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ElbowRoom.build/Debug-iphonesimulator/ElbowRoom.build/ElbowRoom.DependencyMetadataFileList (in target 'ElbowRoom' from project 'ElbowRoom')
+    cd /Users/runner/work/elbow-room/elbow-room
+    write-file /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ElbowRoom.build/Debug-iphonesimulator/ElbowRoom.build/ElbowRoom.DependencyMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ElbowRoom.build/Debug-iphonesimulator/ElbowRoom.build/ElbowRoom-project-headers.hmap (in target 'ElbowRoom' from project 'ElbowRoom')
+    cd /Users/runner/work/elbow-room/elbow-room
+    write-file /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ElbowRoom.build/Debug-iphonesimulator/ElbowRoom.build/ElbowRoom-project-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ElbowRoom.build/Debug-iphonesimulator/ElbowRoom.build/ElbowRoom-own-target-headers.hmap (in target 'ElbowRoom' from project 'ElbowRoom')
+    cd /Users/runner/work/elbow-room/elbow-room
+    write-file /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ElbowRoom.build/Debug-iphonesimulator/ElbowRoom.build/ElbowRoom-own-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ElbowRoom.build/Debug-iphonesimulator/ElbowRoom.build/ElbowRoom-generated-files.hmap (in target 'ElbowRoom' from project 'ElbowRoom')
+    cd /Users/runner/work/elbow-room/elbow-room
+    write-file /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ElbowRoom.build/Debug-iphonesimulator/ElbowRoom.build/ElbowRoom-generated-files.hmap
+
+WriteAuxiliaryFile /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ElbowRoom.build/Debug-iphonesimulator/ElbowRoom.build/ElbowRoom-all-target-headers.hmap (in target 'ElbowRoom' from project 'ElbowRoom')
+    cd /Users/runner/work/elbow-room/elbow-room
+    write-file /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ElbowRoom.build/Debug-iphonesimulator/ElbowRoom.build/ElbowRoom-all-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ElbowRoom.build/Debug-iphonesimulator/ElbowRoom.build/ElbowRoom-all-non-framework-target-headers.hmap (in target 'ElbowRoom' from project 'ElbowRoom')
+    cd /Users/runner/work/elbow-room/elbow-room
+    write-file /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ElbowRoom.build/Debug-iphonesimulator/ElbowRoom.build/ElbowRoom-all-non-framework-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ElbowRoom.build/Debug-iphonesimulator/ElbowRoom.build/ElbowRoom-DebugDylibPath-normal-x86_64.txt (in target 'ElbowRoom' from project 'ElbowRoom')
+    cd /Users/runner/work/elbow-room/elbow-room
+    write-file /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ElbowRoom.build/Debug-iphonesimulator/ElbowRoom.build/ElbowRoom-DebugDylibPath-normal-x86_64.txt
+
+WriteAuxiliaryFile /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ElbowRoom.build/Debug-iphonesimulator/ElbowRoom.build/ElbowRoom-DebugDylibInstallName-normal-x86_64.txt (in target 'ElbowRoom' from project 'ElbowRoom')
+    cd /Users/runner/work/elbow-room/elbow-room
+    write-file /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ElbowRoom.build/Debug-iphonesimulator/ElbowRoom.build/ElbowRoom-DebugDylibInstallName-normal-x86_64.txt
+
+MkDir /Users/runner/work/elbow-room/elbow-room/dd/Build/Products/Debug-iphonesimulator/ElbowRoom.app/Frameworks (in target 'ElbowRoom' from project 'ElbowRoom')
+    cd /Users/runner/work/elbow-room/elbow-room
+    /bin/mkdir -p /Users/runner/work/elbow-room/elbow-room/dd/Build/Products/Debug-iphonesimulator/ElbowRoom.app/Frameworks
+
+MkDir /Users/runner/work/elbow-room/elbow-room/dd/Build/Products/Debug-iphonesimulator/ElbowRoom.app (in target 'ElbowRoom' from project 'ElbowRoom')
+    cd /Users/runner/work/elbow-room/elbow-room
+    /bin/mkdir -p /Users/runner/work/elbow-room/elbow-room/dd/Build/Products/Debug-iphonesimulator/ElbowRoom.app
+
+ScanDependencies /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/GoogleUserMessagingPlatform.build/Debug-iphonesimulator/UserMessagingPlatformTarget.build/Objects-normal/x86_64/placeholder.o /Users/runner/work/elbow-room/elbow-room/dd/SourcePackages/checkouts/swift-package-manager-google-user-messaging-platform/UserMessagingPlatformTarget/placeholder.m normal x86_64 objective-c com.apple.compilers.llvm.clang.1_0.compiler (in target 'UserMessagingPlatformTarget' from project 'GoogleUserMessagingPlatform')
+    cd /Users/runner/work/elbow-room/elbow-room/ElbowRoom.xcodeproj
+    
+    Using response file: /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/GoogleUserMessagingPlatform.build/Debug-iphonesimulator/UserMessagingPlatformTarget.build/Objects-normal/x86_64/e6072d4f65d7061329687fe24e3d63a7-common-args.resp
+    
+    builtin-ScanDependencies -o /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/GoogleUserMessagingPlatform.build/Debug-iphonesimulator/UserMessagingPlatformTarget.build/Objects-normal/x86_64/placeholder.o.scan -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -x objective-c -ivfsstatcache /Users/runner/work/elbow-room/elbow-room/dd/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -target x86_64-apple-ios12.0-simulator -fmessage-length\=0 -fdiagnostics-show-note-include-stack -fmacro-backtrace-limit\=0 -fno-color-diagnostics -fmodules-prune-interval\=86400 -fmodules-prune-after\=345600 -fbuild-session-file\=/Users/runner/work/elbow-room/elbow-room/dd/ModuleCache.noindex/Session.modulevalidation -fmodules-validate-once-per-build-session -Wnon-modular-include-in-framework-module -Werror\=non-modular-include-in-framework-module -Wno-trigraphs -Wno-missing-field-initializers -Wno-missing-prototypes -Wno-return-type -Wno-implicit-atomic-properties -Wno-objc-interface-ivars -Wno-arc-repeated-use-of-weak -Wno-missing-braces -Wparentheses -Wswitch -Wno-unused-function -Wno-unused-label -Wno-unused-parameter -Wno-unused-variable -Wunused-value -Wno-empty-body -Wno-uninitialized -Wno-unknown-pragmas -w -Wno-shadow -Wno-four-char-constants -Wno-conversion -Wno-constant-conversion -Wno-int-conversion -Wno-bool-conversion -Wno-enum-conversion -Wno-float-conversion -Wno-non-literal-null-conversion -Wno-objc-literal-conversion -Wshorten-64-to-32 -Wpointer-sign -Wno-newline-eof -Wno-selector -Wno-strict-selector-match -Wno-undeclared-selector -Wno-deprecated-implementations -Wno-implicit-fallthrough -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -fstrict-aliasing -Wprotocol -Wdeprecated-declarations -Wno-sign-conversion -Wno-infinite-recursion -Wno-comma -Wno-block-capture-autoreleasing -Wno-strict-prototypes -Wno-semicolon-before-method-body -index-store-path /Users/runner/work/elbow-room/elbow-room/dd/Index.noindex/DataStore @/Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/GoogleUserMessagingPlatform.build/Debug-iphonesimulator/UserMessagingPlatformTarget.build/Objects-normal/x86_64/e6072d4f65d7061329687fe24e3d63a7-common-args.resp -MMD -MT dependencies -MF /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/GoogleUserMessagingPlatform.build/Debug-iphonesimulator/UserMessagingPlatformTarget.build/Objects-normal/x86_64/placeholder.d --serialize-diagnostics /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/GoogleUserMessagingPlatform.build/Debug-iphonesimulator/UserMessagingPlatformTarget.build/Objects-normal/x86_64/placeholder.dia -c /Users/runner/work/elbow-room/elbow-room/dd/SourcePackages/checkouts/swift-package-manager-google-user-messaging-platform/UserMessagingPlatformTarget/placeholder.m -o /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/GoogleUserMessagingPlatform.build/Debug-iphonesimulator/UserMessagingPlatformTarget.build/Objects-normal/x86_64/placeholder.o -index-unit-output-path /GoogleUserMessagingPlatform.build/Debug-iphonesimulator/UserMessagingPlatformTarget.build/Objects-normal/x86_64/placeholder.o
+
+SwiftDriver GoogleMobileAdsTarget normal x86_64 com.apple.xcode.tools.swift.compiler (in target 'GoogleMobileAdsTarget' from project 'GoogleMobileAds')
+    cd /Users/runner/work/elbow-room/elbow-room/ElbowRoom.xcodeproj
+    builtin-SwiftDriver -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name GoogleMobileAdsTarget -Onone @/Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/GoogleMobileAds.build/Debug-iphonesimulator/GoogleMobileAdsTarget.build/Objects-normal/x86_64/GoogleMobileAdsTarget.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE -Xcc -fmodule-map-file\=/Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/GeneratedModuleMaps-iphonesimulator/UserMessagingPlatformTarget.modulemap -DXcode -plugin-path /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target x86_64-apple-ios13.0-simulator -g -module-cache-path /Users/runner/work/elbow-room/elbow-room/dd/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -suppress-warnings -index-store-path /Users/runner/work/elbow-room/elbow-room/dd/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/elbow-room/elbow-room/dd/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/runner/work/elbow-room/elbow-room/dd/Build/Products/Debug-iphonesimulator/PackageFrameworks -F /Users/runner/work/elbow-room/elbow-room/dd/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk/Developer/Library/Frameworks -parse-as-library -c -j4 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/elbow-room/elbow-room/dd/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/GoogleMobileAds.build/Debug-iphonesimulator/GoogleMobileAdsTarget.build/Objects-normal/x86_64/GoogleMobileAdsTarget-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/elbow-room/elbow-room/dd/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/elbow-room/elbow-room/dd/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/GoogleMobileAds.build/Debug-iphonesimulator/GoogleMobileAdsTarget.build/Objects-normal/x86_64/GoogleMobileAdsTarget.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/elbow-room/elbow-room/dd/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/GoogleMobileAds.build/Debug-iphonesimulator/GoogleMobileAdsTarget.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/GoogleMobileAds.build/Debug-iphonesimulator/GoogleMobileAdsTarget.build/Objects-normal/x86_64/GoogleMobileAdsTarget_const_extract_protocols.json -Xcc -I/Users/runner/work/elbow-room/elbow-room/dd/SourcePackages/checkouts/swift-package-manager-google-user-messaging-platform/UserMessagingPlatformTarget/include -Xcc -I/Users/runner/work/elbow-room/elbow-room/dd/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/GoogleMobileAds.build/Debug-iphonesimulator/GoogleMobileAdsTarget.build/DerivedSources-normal/x86_64 -Xcc -I/Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/GoogleMobileAds.build/Debug-iphonesimulator/GoogleMobileAdsTarget.build/DerivedSources/x86_64 -Xcc -I/Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/GoogleMobileAds.build/Debug-iphonesimulator/GoogleMobileAdsTarget.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/GoogleMobileAds.build/Debug-iphonesimulator/GoogleMobileAdsTarget.build/Objects-normal/x86_64/GoogleMobileAdsTarget-Swift.h -working-directory /Users/runner/work/elbow-room/elbow-room/ElbowRoom.xcodeproj -experimental-emit-module-separately -disable-cmo
+
+CompileC /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/GoogleUserMessagingPlatform.build/Debug-iphonesimulator/UserMessagingPlatformTarget.build/Objects-normal/x86_64/placeholder.o /Users/runner/work/elbow-room/elbow-room/dd/SourcePackages/checkouts/swift-package-manager-google-user-messaging-platform/UserMessagingPlatformTarget/placeholder.m normal x86_64 objective-c com.apple.compilers.llvm.clang.1_0.compiler (in target 'UserMessagingPlatformTarget' from project 'GoogleUserMessagingPlatform')
+    cd /Users/runner/work/elbow-room/elbow-room/ElbowRoom.xcodeproj
+    
+    Using response file: /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/GoogleUserMessagingPlatform.build/Debug-iphonesimulator/UserMessagingPlatformTarget.build/Objects-normal/x86_64/e6072d4f65d7061329687fe24e3d63a7-common-args.resp
+    
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -x objective-c -ivfsstatcache /Users/runner/work/elbow-room/elbow-room/dd/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -target x86_64-apple-ios12.0-simulator -fmessage-length\=0 -fdiagnostics-show-note-include-stack -fmacro-backtrace-limit\=0 -fno-color-diagnostics -fmodules-prune-interval\=86400 -fmodules-prune-after\=345600 -fbuild-session-file\=/Users/runner/work/elbow-room/elbow-room/dd/ModuleCache.noindex/Session.modulevalidation -fmodules-validate-once-per-build-session -Wnon-modular-include-in-framework-module -Werror\=non-modular-include-in-framework-module -Wno-trigraphs -Wno-missing-field-initializers -Wno-missing-prototypes -Wno-return-type -Wno-implicit-atomic-properties -Wno-objc-interface-ivars -Wno-arc-repeated-use-of-weak -Wno-missing-braces -Wparentheses -Wswitch -Wno-unused-function -Wno-unused-label -Wno-unused-parameter -Wno-unused-variable -Wunused-value -Wno-empty-body -Wno-uninitialized -Wno-unknown-pragmas -w -Wno-shadow -Wno-four-char-constants -Wno-conversion -Wno-constant-conversion -Wno-int-conversion -Wno-bool-conversion -Wno-enum-conversion -Wno-float-conversion -Wno-non-literal-null-conversion -Wno-objc-literal-conversion -Wshorten-64-to-32 -Wpointer-sign -Wno-newline-eof -Wno-selector -Wno-strict-selector-match -Wno-undeclared-selector -Wno-deprecated-implementations -Wno-implicit-fallthrough -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -fstrict-aliasing -Wprotocol -Wdeprecated-declarations -Wno-sign-conversion -Wno-infinite-recursion -Wno-comma -Wno-block-capture-autoreleasing -Wno-strict-prototypes -Wno-semicolon-before-method-body -index-store-path /Users/runner/work/elbow-room/elbow-room/dd/Index.noindex/DataStore @/Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/GoogleUserMessagingPlatform.build/Debug-iphonesimulator/UserMessagingPlatformTarget.build/Objects-normal/x86_64/e6072d4f65d7061329687fe24e3d63a7-common-args.resp -MMD -MT dependencies -MF /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/GoogleUserMessagingPlatform.build/Debug-iphonesimulator/UserMessagingPlatformTarget.build/Objects-normal/x86_64/placeholder.d --serialize-diagnostics /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/GoogleUserMessagingPlatform.build/Debug-iphonesimulator/UserMessagingPlatformTarget.build/Objects-normal/x86_64/placeholder.dia -c /Users/runner/work/elbow-room/elbow-room/dd/SourcePackages/checkouts/swift-package-manager-google-user-messaging-platform/UserMessagingPlatformTarget/placeholder.m -o /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/GoogleUserMessagingPlatform.build/Debug-iphonesimulator/UserMessagingPlatformTarget.build/Objects-normal/x86_64/placeholder.o -index-unit-output-path /GoogleUserMessagingPlatform.build/Debug-iphonesimulator/UserMessagingPlatformTarget.build/Objects-normal/x86_64/placeholder.o
+
+Ld /Users/runner/work/elbow-room/elbow-room/dd/Build/Products/Debug-iphonesimulator/UserMessagingPlatformTarget.o normal (in target 'UserMessagingPlatformTarget' from project 'GoogleUserMessagingPlatform')
+    cd /Users/runner/work/elbow-room/elbow-room/dd/SourcePackages/checkouts/swift-package-manager-google-user-messaging-platform
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target x86_64-apple-ios12.0-simulator -r -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -O0 -w -F/Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/Users/runner/work/elbow-room/elbow-room/dd/Build/Products/Debug-iphonesimulator -iframework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -iframework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk/Developer/Library/Frameworks -filelist /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/GoogleUserMessagingPlatform.build/Debug-iphonesimulator/UserMessagingPlatformTarget.build/Objects-normal/x86_64/UserMessagingPlatformTarget.LinkFileList -nostdlib -Xlinker -object_path_lto -Xlinker /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/GoogleUserMessagingPlatform.build/Debug-iphonesimulator/UserMessagingPlatformTarget.build/Objects-normal/x86_64/UserMessagingPlatformTarget_lto.o -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/GoogleUserMessagingPlatform.build/Debug-iphonesimulator/UserMessagingPlatformTarget.build/Objects-normal/x86_64/UserMessagingPlatformTarget_dependency_info.dat -fobjc-arc -fobjc-link-runtime -o /Users/runner/work/elbow-room/elbow-room/dd/Build/Products/Debug-iphonesimulator/UserMessagingPlatformTarget.o
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/elbow-room/elbow-room/dd/ModuleCache.noindex/_SwiftConcurrencyShims-29AZ7GAP70XT5IHU47YTA6UEE.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/elbow-room/elbow-room/dd/ModuleCache.noindex/SwiftShims-SZ1CL28IUMGQZTHRZ10LLIG8.pcm
+
+RegisterExecutionPolicyException /Users/runner/work/elbow-room/elbow-room/dd/Build/Products/Debug-iphonesimulator/UserMessagingPlatformTarget.o (in target 'UserMessagingPlatformTarget' from project 'GoogleUserMessagingPlatform')
+    cd /Users/runner/work/elbow-room/elbow-room/dd/SourcePackages/checkouts/swift-package-manager-google-user-messaging-platform
+    builtin-RegisterExecutionPolicyException /Users/runner/work/elbow-room/elbow-room/dd/Build/Products/Debug-iphonesimulator/UserMessagingPlatformTarget.o
+
+SwiftCompile normal x86_64 Compiling\ placeholder.swift /Users/runner/work/elbow-room/elbow-room/dd/SourcePackages/checkouts/swift-package-manager-google-mobile-ads/GoogleMobileAdsTarget/placeholder.swift (in target 'GoogleMobileAdsTarget' from project 'GoogleMobileAds')
+
+SwiftCompile normal x86_64 /Users/runner/work/elbow-room/elbow-room/dd/SourcePackages/checkouts/swift-package-manager-google-mobile-ads/GoogleMobileAdsTarget/placeholder.swift (in target 'GoogleMobileAdsTarget' from project 'GoogleMobileAds')
+    cd /Users/runner/work/elbow-room/elbow-room/ElbowRoom.xcodeproj
+    
+
+SwiftEmitModule normal x86_64 Emitting\ module\ for\ GoogleMobileAdsTarget (in target 'GoogleMobileAdsTarget' from project 'GoogleMobileAds')
+
+SwiftCompile normal x86_64 /Users/runner/work/elbow-room/elbow-room/dd/SourcePackages/checkouts/swift-package-manager-google-mobile-ads/GoogleMobileAdsTarget/placeholder.swift (in target 'GoogleMobileAdsTarget' from project 'GoogleMobileAds')
+    cd /Users/runner/work/elbow-room/elbow-room/ElbowRoom.xcodeproj
+    
+
+SwiftDriverJobDiscovery normal x86_64 Emitting module for GoogleMobileAdsTarget (in target 'GoogleMobileAdsTarget' from project 'GoogleMobileAds')
+
+SwiftDriver\ Compilation\ Requirements GoogleMobileAdsTarget normal x86_64 com.apple.xcode.tools.swift.compiler (in target 'GoogleMobileAdsTarget' from project 'GoogleMobileAds')
+    cd /Users/runner/work/elbow-room/elbow-room/ElbowRoom.xcodeproj
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name GoogleMobileAdsTarget -Onone @/Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/GoogleMobileAds.build/Debug-iphonesimulator/GoogleMobileAdsTarget.build/Objects-normal/x86_64/GoogleMobileAdsTarget.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE -Xcc -fmodule-map-file\=/Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/GeneratedModuleMaps-iphonesimulator/UserMessagingPlatformTarget.modulemap -DXcode -plugin-path /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target x86_64-apple-ios13.0-simulator -g -module-cache-path /Users/runner/work/elbow-room/elbow-room/dd/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -suppress-warnings -index-store-path /Users/runner/work/elbow-room/elbow-room/dd/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/elbow-room/elbow-room/dd/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/runner/work/elbow-room/elbow-room/dd/Build/Products/Debug-iphonesimulator/PackageFrameworks -F /Users/runner/work/elbow-room/elbow-room/dd/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk/Developer/Library/Frameworks -parse-as-library -c -j4 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/elbow-room/elbow-room/dd/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/GoogleMobileAds.build/Debug-iphonesimulator/GoogleMobileAdsTarget.build/Objects-normal/x86_64/GoogleMobileAdsTarget-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/elbow-room/elbow-room/dd/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/elbow-room/elbow-room/dd/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/GoogleMobileAds.build/Debug-iphonesimulator/GoogleMobileAdsTarget.build/Objects-normal/x86_64/GoogleMobileAdsTarget.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/elbow-room/elbow-room/dd/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/GoogleMobileAds.build/Debug-iphonesimulator/GoogleMobileAdsTarget.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/GoogleMobileAds.build/Debug-iphonesimulator/GoogleMobileAdsTarget.build/Objects-normal/x86_64/GoogleMobileAdsTarget_const_extract_protocols.json -Xcc -I/Users/runner/work/elbow-room/elbow-room/dd/SourcePackages/checkouts/swift-package-manager-google-user-messaging-platform/UserMessagingPlatformTarget/include -Xcc -I/Users/runner/work/elbow-room/elbow-room/dd/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/GoogleMobileAds.build/Debug-iphonesimulator/GoogleMobileAdsTarget.build/DerivedSources-normal/x86_64 -Xcc -I/Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/GoogleMobileAds.build/Debug-iphonesimulator/GoogleMobileAdsTarget.build/DerivedSources/x86_64 -Xcc -I/Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/GoogleMobileAds.build/Debug-iphonesimulator/GoogleMobileAdsTarget.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/GoogleMobileAds.build/Debug-iphonesimulator/GoogleMobileAdsTarget.build/Objects-normal/x86_64/GoogleMobileAdsTarget-Swift.h -working-directory /Users/runner/work/elbow-room/elbow-room/ElbowRoom.xcodeproj -experimental-emit-module-separately -disable-cmo
+
+SwiftMergeGeneratedHeaders /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/GeneratedModuleMaps-iphonesimulator/GoogleMobileAdsTarget-Swift.h /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/GoogleMobileAds.build/Debug-iphonesimulator/GoogleMobileAdsTarget.build/Objects-normal/x86_64/GoogleMobileAdsTarget-Swift.h (in target 'GoogleMobileAdsTarget' from project 'GoogleMobileAds')
+    cd /Users/runner/work/elbow-room/elbow-room/dd/SourcePackages/checkouts/swift-package-manager-google-mobile-ads
+    builtin-swiftHeaderTool -arch x86_64 /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/GoogleMobileAds.build/Debug-iphonesimulator/GoogleMobileAdsTarget.build/Objects-normal/x86_64/GoogleMobileAdsTarget-Swift.h -o /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/GeneratedModuleMaps-iphonesimulator/GoogleMobileAdsTarget-Swift.h
+
+Copy /Users/runner/work/elbow-room/elbow-room/dd/Build/Products/Debug-iphonesimulator/GoogleMobileAdsTarget.swiftmodule/x86_64-apple-ios-simulator.swiftmodule /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/GoogleMobileAds.build/Debug-iphonesimulator/GoogleMobileAdsTarget.build/Objects-normal/x86_64/GoogleMobileAdsTarget.swiftmodule (in target 'GoogleMobileAdsTarget' from project 'GoogleMobileAds')
+    cd /Users/runner/work/elbow-room/elbow-room/dd/SourcePackages/checkouts/swift-package-manager-google-mobile-ads
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/GoogleMobileAds.build/Debug-iphonesimulator/GoogleMobileAdsTarget.build/Objects-normal/x86_64/GoogleMobileAdsTarget.swiftmodule /Users/runner/work/elbow-room/elbow-room/dd/Build/Products/Debug-iphonesimulator/GoogleMobileAdsTarget.swiftmodule/x86_64-apple-ios-simulator.swiftmodule
+
+Copy /Users/runner/work/elbow-room/elbow-room/dd/Build/Products/Debug-iphonesimulator/GoogleMobileAdsTarget.swiftmodule/x86_64-apple-ios-simulator.swiftdoc /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/GoogleMobileAds.build/Debug-iphonesimulator/GoogleMobileAdsTarget.build/Objects-normal/x86_64/GoogleMobileAdsTarget.swiftdoc (in target 'GoogleMobileAdsTarget' from project 'GoogleMobileAds')
+    cd /Users/runner/work/elbow-room/elbow-room/dd/SourcePackages/checkouts/swift-package-manager-google-mobile-ads
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/GoogleMobileAds.build/Debug-iphonesimulator/GoogleMobileAdsTarget.build/Objects-normal/x86_64/GoogleMobileAdsTarget.swiftdoc /Users/runner/work/elbow-room/elbow-room/dd/Build/Products/Debug-iphonesimulator/GoogleMobileAdsTarget.swiftmodule/x86_64-apple-ios-simulator.swiftdoc
+
+Copy /Users/runner/work/elbow-room/elbow-room/dd/Build/Products/Debug-iphonesimulator/GoogleMobileAdsTarget.swiftmodule/x86_64-apple-ios-simulator.abi.json /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/GoogleMobileAds.build/Debug-iphonesimulator/GoogleMobileAdsTarget.build/Objects-normal/x86_64/GoogleMobileAdsTarget.abi.json (in target 'GoogleMobileAdsTarget' from project 'GoogleMobileAds')
+    cd /Users/runner/work/elbow-room/elbow-room/dd/SourcePackages/checkouts/swift-package-manager-google-mobile-ads
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/GoogleMobileAds.build/Debug-iphonesimulator/GoogleMobileAdsTarget.build/Objects-normal/x86_64/GoogleMobileAdsTarget.abi.json /Users/runner/work/elbow-room/elbow-room/dd/Build/Products/Debug-iphonesimulator/GoogleMobileAdsTarget.swiftmodule/x86_64-apple-ios-simulator.abi.json
+
+Copy /Users/runner/work/elbow-room/elbow-room/dd/Build/Products/Debug-iphonesimulator/GoogleMobileAdsTarget.swiftmodule/Project/x86_64-apple-ios-simulator.swiftsourceinfo /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/GoogleMobileAds.build/Debug-iphonesimulator/GoogleMobileAdsTarget.build/Objects-normal/x86_64/GoogleMobileAdsTarget.swiftsourceinfo (in target 'GoogleMobileAdsTarget' from project 'GoogleMobileAds')
+    cd /Users/runner/work/elbow-room/elbow-room/dd/SourcePackages/checkouts/swift-package-manager-google-mobile-ads
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/GoogleMobileAds.build/Debug-iphonesimulator/GoogleMobileAdsTarget.build/Objects-normal/x86_64/GoogleMobileAdsTarget.swiftsourceinfo /Users/runner/work/elbow-room/elbow-room/dd/Build/Products/Debug-iphonesimulator/GoogleMobileAdsTarget.swiftmodule/Project/x86_64-apple-ios-simulator.swiftsourceinfo
+
+MkDir /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ElbowRoom.build/Debug-iphonesimulator/ElbowRoom.build/assetcatalog_output/unthinned (in target 'ElbowRoom' from project 'ElbowRoom')
+    cd /Users/runner/work/elbow-room/elbow-room
+    /bin/mkdir -p /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ElbowRoom.build/Debug-iphonesimulator/ElbowRoom.build/assetcatalog_output/unthinned
+
+MkDir /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ElbowRoom.build/Debug-iphonesimulator/ElbowRoom.build/assetcatalog_output/thinned (in target 'ElbowRoom' from project 'ElbowRoom')
+    cd /Users/runner/work/elbow-room/elbow-room
+    /bin/mkdir -p /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ElbowRoom.build/Debug-iphonesimulator/ElbowRoom.build/assetcatalog_output/thinned
+
+GenerateAssetSymbols /Users/runner/work/elbow-room/elbow-room/ios/Assets.xcassets (in target 'ElbowRoom' from project 'ElbowRoom')
+    cd /Users/runner/work/elbow-room/elbow-room
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool /Users/runner/work/elbow-room/elbow-room/ios/Assets.xcassets --compile /Users/runner/work/elbow-room/elbow-room/dd/Build/Products/Debug-iphonesimulator/ElbowRoom.app --output-format human-readable-text --notices --warnings --export-dependency-info /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ElbowRoom.build/Debug-iphonesimulator/ElbowRoom.build/assetcatalog_dependencies --output-partial-info-plist /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ElbowRoom.build/Debug-iphonesimulator/ElbowRoom.build/assetcatalog_generated_info.plist --app-icon AppIcon --compress-pngs --enable-on-demand-resources YES --development-region en --target-device iphone --target-device ipad --minimum-deployment-target 15.0 --platform iphonesimulator --bundle-identifier com.gamersweatog.elbowroom --generate-objc-asset-symbols /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ElbowRoom.build/Debug-iphonesimulator/ElbowRoom.build/DerivedSources/GeneratedAssetSymbols.h --generate-asset-symbol-index /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ElbowRoom.build/Debug-iphonesimulator/ElbowRoom.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/* com.apple.actool.compilation-results */
+/Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ElbowRoom.build/Debug-iphonesimulator/ElbowRoom.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ElbowRoom.build/Debug-iphonesimulator/ElbowRoom.build/DerivedSources/GeneratedAssetSymbols.h
+
+
+CompileAssetCatalogVariant thinned /Users/runner/work/elbow-room/elbow-room/dd/Build/Products/Debug-iphonesimulator/ElbowRoom.app /Users/runner/work/elbow-room/elbow-room/ios/Assets.xcassets (in target 'ElbowRoom' from project 'ElbowRoom')
+    cd /Users/runner/work/elbow-room/elbow-room
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool /Users/runner/work/elbow-room/elbow-room/ios/Assets.xcassets --compile /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ElbowRoom.build/Debug-iphonesimulator/ElbowRoom.build/assetcatalog_output/thinned --output-format human-readable-text --notices --warnings --export-dependency-info /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ElbowRoom.build/Debug-iphonesimulator/ElbowRoom.build/assetcatalog_dependencies_thinned --output-partial-info-plist /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ElbowRoom.build/Debug-iphonesimulator/ElbowRoom.build/assetcatalog_generated_info.plist_thinned --app-icon AppIcon --compress-pngs --enable-on-demand-resources YES --development-region en --target-device iphone --target-device ipad --minimum-deployment-target 15.0 --platform iphonesimulator
+/* com.apple.actool.compilation-results */
+/Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ElbowRoom.build/Debug-iphonesimulator/ElbowRoom.build/assetcatalog_generated_info.plist_thinned
+/Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ElbowRoom.build/Debug-iphonesimulator/ElbowRoom.build/assetcatalog_output/thinned/AppIcon60x60@2x.png
+/Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ElbowRoom.build/Debug-iphonesimulator/ElbowRoom.build/assetcatalog_output/thinned/AppIcon76x76@2x~ipad.png
+/Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ElbowRoom.build/Debug-iphonesimulator/ElbowRoom.build/assetcatalog_output/thinned/Assets.car
+
+
+ScanDependencies /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ElbowRoom.build/Debug-iphonesimulator/ElbowRoom.build/Objects-normal/x86_64/main.o /Users/runner/work/elbow-room/elbow-room/ios/main.m normal x86_64 objective-c com.apple.compilers.llvm.clang.1_0.compiler (in target 'ElbowRoom' from project 'ElbowRoom')
+    cd /Users/runner/work/elbow-room/elbow-room
+    
+    Using response file: /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ElbowRoom.build/Debug-iphonesimulator/ElbowRoom.build/Objects-normal/x86_64/e6072d4f65d7061329687fe24e3d63a7-common-args.resp
+    
+    builtin-ScanDependencies -o /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ElbowRoom.build/Debug-iphonesimulator/ElbowRoom.build/Objects-normal/x86_64/main.o.scan -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -x objective-c -ivfsstatcache /Users/runner/work/elbow-room/elbow-room/dd/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -target x86_64-apple-ios15.0-simulator -fmessage-length\=0 -fdiagnostics-show-note-include-stack -fmacro-backtrace-limit\=0 -fno-color-diagnostics -fmodules-prune-interval\=86400 -fmodules-prune-after\=345600 -fbuild-session-file\=/Users/runner/work/elbow-room/elbow-room/dd/ModuleCache.noindex/Session.modulevalidation -fmodules-validate-once-per-build-session -Wnon-modular-include-in-framework-module -Werror\=non-modular-include-in-framework-module -Wno-trigraphs -Wno-missing-field-initializers -Wno-missing-prototypes -Werror\=return-type -Wdocumentation -Wunreachable-code -Wquoted-include-in-framework-header -Wno-implicit-atomic-properties -Werror\=deprecated-objc-isa-usage -Wno-objc-interface-ivars -Werror\=objc-root-class -Wno-arc-repeated-use-of-weak -Wimplicit-retain-self -Wduplicate-method-match -Wno-missing-braces -Wparentheses -Wswitch -Wunused-function -Wno-unused-label -Wno-unused-parameter -Wunused-variable -Wunused-value -Wempty-body -Wuninitialized -Wconditional-uninitialized -Wno-unknown-pragmas -Wno-shadow -Wno-four-char-constants -Wno-conversion -Wconstant-conversion -Wint-conversion -Wbool-conversion -Wenum-conversion -Wno-float-conversion -Wnon-literal-null-conversion -Wobjc-literal-conversion -Wshorten-64-to-32 -Wpointer-sign -Wno-newline-eof -Wno-selector -Wno-strict-selector-match -Wundeclared-selector -Wdeprecated-implementations -Wno-implicit-fallthrough -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -fstrict-aliasing -Wprotocol -Wdeprecated-declarations -Wno-sign-conversion -Winfinite-recursion -Wcomma -Wblock-capture-autoreleasing -Wstrict-prototypes -Wno-semicolon-before-method-body -Wunguarded-availability -index-store-path /Users/runner/work/elbow-room/elbow-room/dd/Index.noindex/DataStore @/Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ElbowRoom.build/Debug-iphonesimulator/ElbowRoom.build/Objects-normal/x86_64/e6072d4f65d7061329687fe24e3d63a7-common-args.resp -MMD -MT dependencies -MF /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ElbowRoom.build/Debug-iphonesimulator/ElbowRoom.build/Objects-normal/x86_64/main.d --serialize-diagnostics /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ElbowRoom.build/Debug-iphonesimulator/ElbowRoom.build/Objects-normal/x86_64/main.dia -c /Users/runner/work/elbow-room/elbow-room/ios/main.m -o /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ElbowRoom.build/Debug-iphonesimulator/ElbowRoom.build/Objects-normal/x86_64/main.o -index-unit-output-path /ElbowRoom.build/Debug-iphonesimulator/ElbowRoom.build/Objects-normal/x86_64/main.o
+
+SwiftDriverJobDiscovery normal x86_64 Compiling placeholder.swift (in target 'GoogleMobileAdsTarget' from project 'GoogleMobileAds')
+
+SwiftDriver\ Compilation GoogleMobileAdsTarget normal x86_64 com.apple.xcode.tools.swift.compiler (in target 'GoogleMobileAdsTarget' from project 'GoogleMobileAds')
+    cd /Users/runner/work/elbow-room/elbow-room/ElbowRoom.xcodeproj
+    builtin-Swift-Compilation -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name GoogleMobileAdsTarget -Onone @/Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/GoogleMobileAds.build/Debug-iphonesimulator/GoogleMobileAdsTarget.build/Objects-normal/x86_64/GoogleMobileAdsTarget.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE -Xcc -fmodule-map-file\=/Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/GeneratedModuleMaps-iphonesimulator/UserMessagingPlatformTarget.modulemap -DXcode -plugin-path /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target x86_64-apple-ios13.0-simulator -g -module-cache-path /Users/runner/work/elbow-room/elbow-room/dd/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -suppress-warnings -index-store-path /Users/runner/work/elbow-room/elbow-room/dd/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/elbow-room/elbow-room/dd/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/runner/work/elbow-room/elbow-room/dd/Build/Products/Debug-iphonesimulator/PackageFrameworks -F /Users/runner/work/elbow-room/elbow-room/dd/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk/Developer/Library/Frameworks -parse-as-library -c -j4 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/elbow-room/elbow-room/dd/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/GoogleMobileAds.build/Debug-iphonesimulator/GoogleMobileAdsTarget.build/Objects-normal/x86_64/GoogleMobileAdsTarget-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/elbow-room/elbow-room/dd/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/elbow-room/elbow-room/dd/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/GoogleMobileAds.build/Debug-iphonesimulator/GoogleMobileAdsTarget.build/Objects-normal/x86_64/GoogleMobileAdsTarget.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/elbow-room/elbow-room/dd/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/GoogleMobileAds.build/Debug-iphonesimulator/GoogleMobileAdsTarget.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/GoogleMobileAds.build/Debug-iphonesimulator/GoogleMobileAdsTarget.build/Objects-normal/x86_64/GoogleMobileAdsTarget_const_extract_protocols.json -Xcc -I/Users/runner/work/elbow-room/elbow-room/dd/SourcePackages/checkouts/swift-package-manager-google-user-messaging-platform/UserMessagingPlatformTarget/include -Xcc -I/Users/runner/work/elbow-room/elbow-room/dd/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/GoogleMobileAds.build/Debug-iphonesimulator/GoogleMobileAdsTarget.build/DerivedSources-normal/x86_64 -Xcc -I/Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/GoogleMobileAds.build/Debug-iphonesimulator/GoogleMobileAdsTarget.build/DerivedSources/x86_64 -Xcc -I/Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/GoogleMobileAds.build/Debug-iphonesimulator/GoogleMobileAdsTarget.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/GoogleMobileAds.build/Debug-iphonesimulator/GoogleMobileAdsTarget.build/Objects-normal/x86_64/GoogleMobileAdsTarget-Swift.h -working-directory /Users/runner/work/elbow-room/elbow-room/ElbowRoom.xcodeproj -experimental-emit-module-separately -disable-cmo
+
+Ld /Users/runner/work/elbow-room/elbow-room/dd/Build/Products/Debug-iphonesimulator/GoogleMobileAdsTarget.o normal (in target 'GoogleMobileAdsTarget' from project 'GoogleMobileAds')
+    cd /Users/runner/work/elbow-room/elbow-room/dd/SourcePackages/checkouts/swift-package-manager-google-mobile-ads
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target x86_64-apple-ios13.0-simulator -r -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -O0 -w -F/Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/Users/runner/work/elbow-room/elbow-room/dd/Build/Products/Debug-iphonesimulator/PackageFrameworks -F/Users/runner/work/elbow-room/elbow-room/dd/Build/Products/Debug-iphonesimulator -iframework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -iframework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk/Developer/Library/Frameworks -filelist /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/GoogleMobileAds.build/Debug-iphonesimulator/GoogleMobileAdsTarget.build/Objects-normal/x86_64/GoogleMobileAdsTarget.LinkFileList -nostdlib -Xlinker -object_path_lto -Xlinker /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/GoogleMobileAds.build/Debug-iphonesimulator/GoogleMobileAdsTarget.build/Objects-normal/x86_64/GoogleMobileAdsTarget_lto.o -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/GoogleMobileAds.build/Debug-iphonesimulator/GoogleMobileAdsTarget.build/Objects-normal/x86_64/GoogleMobileAdsTarget_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/GoogleMobileAds.build/Debug-iphonesimulator/GoogleMobileAdsTarget.build/Objects-normal/x86_64/GoogleMobileAdsTarget.swiftmodule @/Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/GoogleMobileAds.build/Debug-iphonesimulator/GoogleMobileAdsTarget.build/Objects-normal/x86_64/GoogleMobileAdsTarget-linker-args.resp -o /Users/runner/work/elbow-room/elbow-room/dd/Build/Products/Debug-iphonesimulator/GoogleMobileAdsTarget.o
+
+ExtractAppIntentsMetadata (in target 'GoogleMobileAdsTarget' from project 'GoogleMobileAds')
+    cd /Users/runner/work/elbow-room/elbow-room/dd/SourcePackages/checkouts/swift-package-manager-google-mobile-ads
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Users/runner/Library/Developer/DVTDownloads/MetalToolchain/mounts/5f4a441a6d0a11f2e9b28c67384263afe92320f7/Metal.xctoolchain --module-name GoogleMobileAdsTarget --sdk-root /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk --xcode-version 17F113 --platform-family iOS --deployment-target 13.0 --bundle-identifier swift-package-manager-google-mobile-ads.GoogleMobileAdsTarget --output /Users/runner/work/elbow-room/elbow-room/dd/Build/Products/Debug-iphonesimulator/GoogleMobileAdsTarget.appintents --target-triple x86_64-apple-ios13.0-simulator --binary-file /Users/runner/work/elbow-room/elbow-room/dd/Build/Products/Debug-iphonesimulator/GoogleMobileAdsTarget.o --dependency-file /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/GoogleMobileAds.build/Debug-iphonesimulator/GoogleMobileAdsTarget.build/Objects-normal/x86_64/GoogleMobileAdsTarget_dependency_info.dat --stringsdata-file /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/GoogleMobileAds.build/Debug-iphonesimulator/GoogleMobileAdsTarget.build/Objects-normal/x86_64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/GoogleMobileAds.build/Debug-iphonesimulator/GoogleMobileAdsTarget.build/Objects-normal/x86_64/GoogleMobileAdsTarget.SwiftFileList --metadata-file-list /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/GoogleMobileAds.build/Debug-iphonesimulator/GoogleMobileAdsTarget.build/GoogleMobileAdsTarget.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/GoogleMobileAds.build/Debug-iphonesimulator/GoogleMobileAdsTarget.build/GoogleMobileAdsTarget.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/GoogleMobileAds.build/Debug-iphonesimulator/GoogleMobileAdsTarget.build/Objects-normal/x86_64/GoogleMobileAdsTarget.SwiftConstValuesFileList --force --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-12-23 19:56:53.665 appintentsmetadataprocessor[4468:20354] Starting appintentsmetadataprocessor export
+2026-12-23 19:56:53.690 appintentsmetadataprocessor[4468:20354] Extracted no relevant App Intents symbols, skipping writing output
+
+RegisterExecutionPolicyException /Users/runner/work/elbow-room/elbow-room/dd/Build/Products/Debug-iphonesimulator/GoogleMobileAdsTarget.o (in target 'GoogleMobileAdsTarget' from project 'GoogleMobileAds')
+    cd /Users/runner/work/elbow-room/elbow-room/dd/SourcePackages/checkouts/swift-package-manager-google-mobile-ads
+    builtin-RegisterExecutionPolicyException /Users/runner/work/elbow-room/elbow-room/dd/Build/Products/Debug-iphonesimulator/GoogleMobileAdsTarget.o
+
+CpResource /Users/runner/work/elbow-room/elbow-room/dd/Build/Products/Debug-iphonesimulator/ElbowRoom.app/www /Users/runner/work/elbow-room/elbow-room/www (in target 'ElbowRoom' from project 'ElbowRoom')
+    cd /Users/runner/work/elbow-room/elbow-room
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/elbow-room/elbow-room/www /Users/runner/work/elbow-room/elbow-room/dd/Build/Products/Debug-iphonesimulator/ElbowRoom.app
+
+Ld /Users/runner/work/elbow-room/elbow-room/dd/Build/Products/Debug-iphonesimulator/ElbowRoom.app/__preview.dylib normal (in target 'ElbowRoom' from project 'ElbowRoom')
+    cd /Users/runner/work/elbow-room/elbow-room
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target x86_64-apple-ios15.0-simulator -dynamiclib -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -O0 -L/Users/runner/work/elbow-room/elbow-room/dd/Build/Products/Debug-iphonesimulator -F/Users/runner/work/elbow-room/elbow-room/dd/Build/Products/Debug-iphonesimulator/PackageFrameworks -F/Users/runner/work/elbow-room/elbow-room/dd/Build/Products/Debug-iphonesimulator/PackageFrameworks -F/Users/runner/work/elbow-room/elbow-room/dd/Build/Products/Debug-iphonesimulator -install_name @rpath/ElbowRoom.debug.dylib -Xlinker -dead_strip -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ElbowRoom.build/Debug-iphonesimulator/ElbowRoom.build/Objects-normal/x86_64/ElbowRoom_dependency_info.dat -o /Users/runner/work/elbow-room/elbow-room/dd/Build/Products/Debug-iphonesimulator/ElbowRoom.app/__preview.dylib
+
+CpResource /Users/runner/work/elbow-room/elbow-room/dd/Build/Products/Debug-iphonesimulator/ElbowRoom.app/PrivacyInfo.xcprivacy /Users/runner/work/elbow-room/elbow-room/ios/PrivacyInfo.xcprivacy (in target 'ElbowRoom' from project 'ElbowRoom')
+    cd /Users/runner/work/elbow-room/elbow-room
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/elbow-room/elbow-room/ios/PrivacyInfo.xcprivacy /Users/runner/work/elbow-room/elbow-room/dd/Build/Products/Debug-iphonesimulator/ElbowRoom.app
+
+Copy /Users/runner/work/elbow-room/elbow-room/dd/Build/Products/Debug-iphonesimulator/ElbowRoom.app/Frameworks/UserMessagingPlatform.framework /Users/runner/work/elbow-room/elbow-room/dd/SourcePackages/artifacts/swift-package-manager-google-user-messaging-platform/UserMessagingPlatform/UserMessagingPlatform.xcframework/ios-arm64_x86_64-simulator/UserMessagingPlatform.framework (in target 'ElbowRoom' from project 'ElbowRoom')
+    cd /Users/runner/work/elbow-room/elbow-room
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks -remove-static-executable /Users/runner/work/elbow-room/elbow-room/dd/SourcePackages/artifacts/swift-package-manager-google-user-messaging-platform/UserMessagingPlatform/UserMessagingPlatform.xcframework/ios-arm64_x86_64-simulator/UserMessagingPlatform.framework /Users/runner/work/elbow-room/elbow-room/dd/Build/Products/Debug-iphonesimulator/ElbowRoom.app/Frameworks
+note: Injecting stub binary into codeless framework (in target 'ElbowRoom' from project 'ElbowRoom')
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -x c -c /dev/null -target x86_64-apple-ios100.0-simulator -o /private/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/swbuild.tmp.NHrok1eY/Data.noindex/x86_64-apple.o
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -dynamiclib -Xlinker -adhoc_codesign -target x86_64-apple-ios100.0-simulator -o /private/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/swbuild.tmp.NHrok1eY/Data.noindex/x86_64-apple /private/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/swbuild.tmp.NHrok1eY/Data.noindex/x86_64-apple.o
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/lipo -create -output /Users/runner/work/elbow-room/elbow-room/dd/Build/Products/Debug-iphonesimulator/ElbowRoom.app/Frameworks/UserMessagingPlatform.framework/UserMessagingPlatform /private/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/swbuild.tmp.NHrok1eY/Data.noindex/x86_64-apple
+
+Copy /Users/runner/work/elbow-room/elbow-room/dd/Build/Products/Debug-iphonesimulator/ElbowRoom.app/Frameworks/GoogleMobileAds.framework /Users/runner/work/elbow-room/elbow-room/dd/SourcePackages/artifacts/swift-package-manager-google-mobile-ads/GoogleMobileAds/GoogleMobileAds.xcframework/ios-arm64_x86_64-simulator/GoogleMobileAds.framework (in target 'ElbowRoom' from project 'ElbowRoom')
+    cd /Users/runner/work/elbow-room/elbow-room
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks -remove-static-executable /Users/runner/work/elbow-room/elbow-room/dd/SourcePackages/artifacts/swift-package-manager-google-mobile-ads/GoogleMobileAds/GoogleMobileAds.xcframework/ios-arm64_x86_64-simulator/GoogleMobileAds.framework /Users/runner/work/elbow-room/elbow-room/dd/Build/Products/Debug-iphonesimulator/ElbowRoom.app/Frameworks
+note: Injecting stub binary into codeless framework (in target 'ElbowRoom' from project 'ElbowRoom')
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -x c -c /dev/null -target x86_64-apple-ios13.0-simulator -o /private/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/swbuild.tmp.9fS1ENdc/Data.noindex/x86_64-apple.o
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -dynamiclib -Xlinker -adhoc_codesign -target x86_64-apple-ios13.0-simulator -o /private/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/swbuild.tmp.9fS1ENdc/Data.noindex/x86_64-apple /private/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/swbuild.tmp.9fS1ENdc/Data.noindex/x86_64-apple.o
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/lipo -create -output /Users/runner/work/elbow-room/elbow-room/dd/Build/Products/Debug-iphonesimulator/ElbowRoom.app/Frameworks/GoogleMobileAds.framework/GoogleMobileAds /private/var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/swbuild.tmp.9fS1ENdc/Data.noindex/x86_64-apple
+
+PrecompileModule /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_stddef-4MXJISP0CCXCYXBQXN1U9EWW5.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_stddef-4MXJISP0CCXCYXBQXN1U9EWW5.scan
+
+PrecompileModule /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_stdbool-4MS8QRWODZI7D7U3EMPUM2MWQ.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_stdbool-4MS8QRWODZI7D7U3EMPUM2MWQ.scan
+
+PrecompileModule /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/_AvailabilityInternal-BM3DXUX0XD7AM34WIOWE0DQCY.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/_AvailabilityInternal-BM3DXUX0XD7AM34WIOWE0DQCY.scan
+
+PrecompileModule /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_stdarg-CKB0OBBF3D5IL6VYFPRPPEXRQ.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_stdarg-CKB0OBBF3D5IL6VYFPRPPEXRQ.scan
+
+PrecompileModule /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_float-AK0GCOAKT9RPNWEG8SHXG1DSR.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_float-AK0GCOAKT9RPNWEG8SHXG1DSR.scan
+
+PrecompileModule /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/ptrcheck-C1Z8P2NMNU734E8XYZI6YL0BI.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/ptrcheck-C1Z8P2NMNU734E8XYZI6YL0BI.scan
+
+PrecompileModule /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/ptrauth-S9RQJ76GXBDZYPSLLUK1PE2W.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/ptrauth-S9RQJ76GXBDZYPSLLUK1PE2W.scan
+
+PrecompileModule /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/_DarwinFoundation1-D8HPXE240OVZHCE7L9QYV0GHQ.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/_DarwinFoundation1-D8HPXE240OVZHCE7L9QYV0GHQ.scan
+
+PrecompileModule /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_limits-3JMY2M5I7XJHGMLSW0KWP4OJN.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_limits-3JMY2M5I7XJHGMLSW0KWP4OJN.scan
+
+PrecompileModule /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/_DarwinFoundation2-C09GSBIV6PDQ6RZ3A7XBD3KGX.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/_DarwinFoundation2-C09GSBIV6PDQ6RZ3A7XBD3KGX.scan
+
+PrecompileModule /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_stdint-3TEZE9L7U1ORAXT8CSTM2T1WV.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_stdint-3TEZE9L7U1ORAXT8CSTM2T1WV.scan
+
+PrecompileModule /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/_DarwinFoundation3-64IY765ALYDB3SO1KO9RIZW0T.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/_DarwinFoundation3-64IY765ALYDB3SO1KO9RIZW0T.scan
+
+PrecompileModule /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_inttypes-2AM1CO18UVFIS5DX34YNKDUA0.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_inttypes-2AM1CO18UVFIS5DX34YNKDUA0.scan
+
+PrecompileModule /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/Darwin-8X6AY3B3P5FB2UUIOU9XLC6NV.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/Darwin-8X6AY3B3P5FB2UUIOU9XLC6NV.scan
+
+LinkAssetCatalog /Users/runner/work/elbow-room/elbow-room/ios/Assets.xcassets (in target 'ElbowRoom' from project 'ElbowRoom')
+    cd /Users/runner/work/elbow-room/elbow-room
+    builtin-linkAssetCatalog --thinned /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ElbowRoom.build/Debug-iphonesimulator/ElbowRoom.build/assetcatalog_output/thinned --thinned-dependencies /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ElbowRoom.build/Debug-iphonesimulator/ElbowRoom.build/assetcatalog_dependencies_thinned --thinned-info-plist-content /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ElbowRoom.build/Debug-iphonesimulator/ElbowRoom.build/assetcatalog_generated_info.plist_thinned --unthinned /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ElbowRoom.build/Debug-iphonesimulator/ElbowRoom.build/assetcatalog_output/unthinned --unthinned-dependencies /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ElbowRoom.build/Debug-iphonesimulator/ElbowRoom.build/assetcatalog_dependencies_unthinned --unthinned-info-plist-content /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ElbowRoom.build/Debug-iphonesimulator/ElbowRoom.build/assetcatalog_generated_info.plist_unthinned --output /Users/runner/work/elbow-room/elbow-room/dd/Build/Products/Debug-iphonesimulator/ElbowRoom.app --plist-output /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ElbowRoom.build/Debug-iphonesimulator/ElbowRoom.build/assetcatalog_generated_info.plist
+note: Emplaced /Users/runner/work/elbow-room/elbow-room/dd/Build/Products/Debug-iphonesimulator/ElbowRoom.app/Assets.car (in target 'ElbowRoom' from project 'ElbowRoom')
+note: Emplaced /Users/runner/work/elbow-room/elbow-room/dd/Build/Products/Debug-iphonesimulator/ElbowRoom.app/AppIcon76x76@2x~ipad.png (in target 'ElbowRoom' from project 'ElbowRoom')
+note: Emplaced /Users/runner/work/elbow-room/elbow-room/dd/Build/Products/Debug-iphonesimulator/ElbowRoom.app/AppIcon60x60@2x.png (in target 'ElbowRoom' from project 'ElbowRoom')
+
+ProcessInfoPlistFile /Users/runner/work/elbow-room/elbow-room/dd/Build/Products/Debug-iphonesimulator/ElbowRoom.app/Info.plist /Users/runner/work/elbow-room/elbow-room/ios/Info.plist (in target 'ElbowRoom' from project 'ElbowRoom')
+    cd /Users/runner/work/elbow-room/elbow-room
+    builtin-infoPlistUtility /Users/runner/work/elbow-room/elbow-room/ios/Info.plist -producttype com.apple.product-type.application -genpkginfo /Users/runner/work/elbow-room/elbow-room/dd/Build/Products/Debug-iphonesimulator/ElbowRoom.app/PkgInfo -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ElbowRoom.build/Debug-iphonesimulator/ElbowRoom.build/assetcatalog_generated_info.plist -scanforprivacyfile /Users/runner/work/elbow-room/elbow-room/dd/Build/Products/Debug-iphonesimulator/ElbowRoom.app/Frameworks/GoogleMobileAds.framework -scanforprivacyfile /Users/runner/work/elbow-room/elbow-room/dd/Build/Products/Debug-iphonesimulator/ElbowRoom.app/Frameworks/UserMessagingPlatform.framework -o /Users/runner/work/elbow-room/elbow-room/dd/Build/Products/Debug-iphonesimulator/ElbowRoom.app/Info.plist
+
+PrecompileModule /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/ObjectiveC-93HJF8VM9YCN8RIRHEFD7WQ35.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/ObjectiveC-93HJF8VM9YCN8RIRHEFD7WQ35.scan
+
+PrecompileModule /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/os_object-E6IIDKN2J7BVRM27CDYNG1CWA.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/os_object-E6IIDKN2J7BVRM27CDYNG1CWA.scan
+
+PrecompileModule /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/os_workgroup-4MDAYSANL16C61GE64G7XJSS3.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/os_workgroup-4MDAYSANL16C61GE64G7XJSS3.scan
+
+PrecompileModule /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/Dispatch-2FD9VRJ71KLGSCXRT6YXNE6R7.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/Dispatch-2FD9VRJ71KLGSCXRT6YXNE6R7.scan
+
+PrecompileModule /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/XPC-BQTK4P1T9IAIRLVEX6IH5BUHE.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/XPC-BQTK4P1T9IAIRLVEX6IH5BUHE.scan
+
+PrecompileModule /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/dnssd-2GUQPBYLN54DGTX8SMRN0P5YM.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/dnssd-2GUQPBYLN54DGTX8SMRN0P5YM.scan
+
+PrecompileModule /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/CoreFoundation-DBC21UOR8JVJXB0QCIWDQD551.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/CoreFoundation-DBC21UOR8JVJXB0QCIWDQD551.scan
+
+PrecompileModule /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/CoreGraphics-B3XLVC5KSCM0J8R9MUJ17OLMN.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/CoreGraphics-B3XLVC5KSCM0J8R9MUJ17OLMN.scan
+
+PrecompileModule /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/CFNetwork-9BC8SEONO79JFR0D2TCS259EU.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/CFNetwork-9BC8SEONO79JFR0D2TCS259EU.scan
+
+PrecompileModule /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/Security-CD48JU3E122E4NRZCTY5DDBC5.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/Security-CD48JU3E122E4NRZCTY5DDBC5.scan
+
+PrecompileModule /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/Foundation-7ZREXB068NCWBTRBXF56K7KWS.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/Foundation-7ZREXB068NCWBTRBXF56K7KWS.scan
+
+PrecompileModule /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/ImageIO-E75PWU8RLW7ER1QV2IQKGVF7U.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/ImageIO-E75PWU8RLW7ER1QV2IQKGVF7U.scan
+
+PrecompileModule /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/CoreText-1PMAMTRI8515DUNR43PP3JWN5.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/CoreText-1PMAMTRI8515DUNR43PP3JWN5.scan
+
+PrecompileModule /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/FileProvider-9FGEKF12DWUEZ8KZ9J8RJ1DXR.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/FileProvider-9FGEKF12DWUEZ8KZ9J8RJ1DXR.scan
+
+PrecompileModule /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/OpenGLES-B7FX9APX57XMEDY29XEOR7SKQ.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/OpenGLES-B7FX9APX57XMEDY29XEOR7SKQ.scan
+
+PrecompileModule /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/UserNotifications-4TGI4H3QEHC2G5E862HDH5UGW.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/UserNotifications-4TGI4H3QEHC2G5E862HDH5UGW.scan
+
+PrecompileModule /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/IOSurface-ASTG9IZTC1HDDAKGU4CQ7RF71.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/IOSurface-ASTG9IZTC1HDDAKGU4CQ7RF71.scan
+
+PrecompileModule /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/UIUtilities-6E0M335LNOYY2GRVW1B8P6XVF.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/UIUtilities-6E0M335LNOYY2GRVW1B8P6XVF.scan
+
+PrecompileModule /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/Symbols-W974LLCIZ72REOQYSA8WNE69.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/Symbols-W974LLCIZ72REOQYSA8WNE69.scan
+
+PrecompileModule /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/Network-965PVJ26GUYTI87ERH2ERBWJM.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/Network-965PVJ26GUYTI87ERH2ERBWJM.scan
+
+PrecompileModule /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/Metal-5U4UFSVEZJCQJPD56SL3U87OH.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/Metal-5U4UFSVEZJCQJPD56SL3U87OH.scan
+
+PrecompileModule /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/CoreVideo-DRXBHLWZQQOMNXSUZXJSCFUJN.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/CoreVideo-DRXBHLWZQQOMNXSUZXJSCFUJN.scan
+
+PrecompileModule /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/QuartzCore-4BTOHAF9GGUBIN93HI5F66H0W.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/QuartzCore-4BTOHAF9GGUBIN93HI5F66H0W.scan
+
+PrecompileModule /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/CoreImage-E41TOPRKHPGK2F55KBC3Q76GB.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/CoreImage-E41TOPRKHPGK2F55KBC3Q76GB.scan
+
+PrecompileModule /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/UIKit-9WZFBDLGDNDU70XGFPAB0RROY.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/UIKit-9WZFBDLGDNDU70XGFPAB0RROY.scan
+
+PrecompileModule /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/UserMessagingPlatform-8BZ16QWLI479ZKAHJRMOP62A8.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/UserMessagingPlatform-8BZ16QWLI479ZKAHJRMOP62A8.scan
+
+PrecompileModule /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/WebKit-7V1HE4LYURK863B2DE8WP8PZK.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/WebKit-7V1HE4LYURK863B2DE8WP8PZK.scan
+
+PrecompileModule /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/GoogleMobileAds-24JGM18IKZ1Y6INW9KBGJWP2L.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules/GoogleMobileAds-24JGM18IKZ1Y6INW9KBGJWP2L.scan
+
+CompileC /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ElbowRoom.build/Debug-iphonesimulator/ElbowRoom.build/Objects-normal/x86_64/main.o /Users/runner/work/elbow-room/elbow-room/ios/main.m normal x86_64 objective-c com.apple.compilers.llvm.clang.1_0.compiler (in target 'ElbowRoom' from project 'ElbowRoom')
+    cd /Users/runner/work/elbow-room/elbow-room
+    
+    Using response file: /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ElbowRoom.build/Debug-iphonesimulator/ElbowRoom.build/Objects-normal/x86_64/e6072d4f65d7061329687fe24e3d63a7-common-args.resp
+    
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -x objective-c -ivfsstatcache /Users/runner/work/elbow-room/elbow-room/dd/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -target x86_64-apple-ios15.0-simulator -fmessage-length\=0 -fdiagnostics-show-note-include-stack -fmacro-backtrace-limit\=0 -fno-color-diagnostics -fmodules-prune-interval\=86400 -fmodules-prune-after\=345600 -fbuild-session-file\=/Users/runner/work/elbow-room/elbow-room/dd/ModuleCache.noindex/Session.modulevalidation -fmodules-validate-once-per-build-session -Wnon-modular-include-in-framework-module -Werror\=non-modular-include-in-framework-module -Wno-trigraphs -Wno-missing-field-initializers -Wno-missing-prototypes -Werror\=return-type -Wdocumentation -Wunreachable-code -Wquoted-include-in-framework-header -Wno-implicit-atomic-properties -Werror\=deprecated-objc-isa-usage -Wno-objc-interface-ivars -Werror\=objc-root-class -Wno-arc-repeated-use-of-weak -Wimplicit-retain-self -Wduplicate-method-match -Wno-missing-braces -Wparentheses -Wswitch -Wunused-function -Wno-unused-label -Wno-unused-parameter -Wunused-variable -Wunused-value -Wempty-body -Wuninitialized -Wconditional-uninitialized -Wno-unknown-pragmas -Wno-shadow -Wno-four-char-constants -Wno-conversion -Wconstant-conversion -Wint-conversion -Wbool-conversion -Wenum-conversion -Wno-float-conversion -Wnon-literal-null-conversion -Wobjc-literal-conversion -Wshorten-64-to-32 -Wpointer-sign -Wno-newline-eof -Wno-selector -Wno-strict-selector-match -Wundeclared-selector -Wdeprecated-implementations -Wno-implicit-fallthrough -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -fstrict-aliasing -Wprotocol -Wdeprecated-declarations -Wno-sign-conversion -Winfinite-recursion -Wcomma -Wblock-capture-autoreleasing -Wstrict-prototypes -Wno-semicolon-before-method-body -Wunguarded-availability -index-store-path /Users/runner/work/elbow-room/elbow-room/dd/Index.noindex/DataStore @/Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ElbowRoom.build/Debug-iphonesimulator/ElbowRoom.build/Objects-normal/x86_64/e6072d4f65d7061329687fe24e3d63a7-common-args.resp -MMD -MT dependencies -MF /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ElbowRoom.build/Debug-iphonesimulator/ElbowRoom.build/Objects-normal/x86_64/main.d --serialize-diagnostics /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ElbowRoom.build/Debug-iphonesimulator/ElbowRoom.build/Objects-normal/x86_64/main.dia -c /Users/runner/work/elbow-room/elbow-room/ios/main.m -o /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ElbowRoom.build/Debug-iphonesimulator/ElbowRoom.build/Objects-normal/x86_64/main.o -index-unit-output-path /ElbowRoom.build/Debug-iphonesimulator/ElbowRoom.build/Objects-normal/x86_64/main.o
+
+Ld /Users/runner/work/elbow-room/elbow-room/dd/Build/Products/Debug-iphonesimulator/ElbowRoom.app/ElbowRoom.debug.dylib normal (in target 'ElbowRoom' from project 'ElbowRoom')
+    cd /Users/runner/work/elbow-room/elbow-room
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target x86_64-apple-ios15.0-simulator -dynamiclib -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -O0 -L/Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/Users/runner/work/elbow-room/elbow-room/dd/Build/Products/Debug-iphonesimulator -F/Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/Users/runner/work/elbow-room/elbow-room/dd/Build/Products/Debug-iphonesimulator/PackageFrameworks -F/Users/runner/work/elbow-room/elbow-room/dd/Build/Products/Debug-iphonesimulator/PackageFrameworks -F/Users/runner/work/elbow-room/elbow-room/dd/Build/Products/Debug-iphonesimulator -filelist /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ElbowRoom.build/Debug-iphonesimulator/ElbowRoom.build/Objects-normal/x86_64/ElbowRoom.LinkFileList -install_name @rpath/ElbowRoom.debug.dylib -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker /Users/runner/work/elbow-room/elbow-room/dd/Build/Products/Debug-iphonesimulator/PackageFrameworks -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -dead_strip -Xlinker -object_path_lto -Xlinker /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ElbowRoom.build/Debug-iphonesimulator/ElbowRoom.build/Objects-normal/x86_64/ElbowRoom_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ElbowRoom.build/Debug-iphonesimulator/ElbowRoom.build/Objects-normal/x86_64/ElbowRoom_dependency_info.dat -fobjc-arc -fobjc-link-runtime -L/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Wl,-no_warn_duplicate_libraries -Wl,-no_warn_duplicate_libraries -ObjC -lsqlite3 -lz -framework AdSupport -framework AudioToolbox -framework AVFoundation -framework CFNetwork -framework CoreGraphics -framework CoreMedia -framework CoreTelephony -framework CoreVideo -framework Foundation -framework JavaScriptCore -framework MarketplaceKit -framework MediaPlayer -framework MessageUI -framework MobileCoreServices -framework Network -framework QuartzCore -framework SafariServices -framework Security -framework StoreKit -framework SystemConfiguration -framework UIKit -framework WebKit -framework WebKit -Xlinker -alias -Xlinker _main -Xlinker ___debug_main_executable_dylib_entry_point -framework GoogleMobileAds -framework UserMessagingPlatform -o /Users/runner/work/elbow-room/elbow-room/dd/Build/Products/Debug-iphonesimulator/ElbowRoom.app/ElbowRoom.debug.dylib -Xlinker -add_ast_path -Xlinker /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/GoogleMobileAds.build/Debug-iphonesimulator/GoogleMobileAdsTarget.build/Objects-normal/x86_64/GoogleMobileAdsTarget.swiftmodule @/Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/GoogleMobileAds.build/Debug-iphonesimulator/GoogleMobileAdsTarget.build/Objects-normal/x86_64/GoogleMobileAdsTarget-linker-args.resp
+
+ConstructStubExecutorLinkFileList /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ElbowRoom.build/Debug-iphonesimulator/ElbowRoom.build/ElbowRoom-ExecutorLinkFileList-normal-x86_64.txt (in target 'ElbowRoom' from project 'ElbowRoom')
+    cd /Users/runner/work/elbow-room/elbow-room
+    construct-stub-executor-link-file-list /Users/runner/work/elbow-room/elbow-room/dd/Build/Products/Debug-iphonesimulator/ElbowRoom.app/ElbowRoom.debug.dylib /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor_no_swift_entry_point.a /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor.a --output /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ElbowRoom.build/Debug-iphonesimulator/ElbowRoom.build/ElbowRoom-ExecutorLinkFileList-normal-x86_64.txt
+note: Using stub executor library without Swift entry point. (in target 'ElbowRoom' from project 'ElbowRoom')
+
+Ld /Users/runner/work/elbow-room/elbow-room/dd/Build/Products/Debug-iphonesimulator/ElbowRoom.app/ElbowRoom normal (in target 'ElbowRoom' from project 'ElbowRoom')
+    cd /Users/runner/work/elbow-room/elbow-room
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target x86_64-apple-ios15.0-simulator -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -O0 -L/Users/runner/work/elbow-room/elbow-room/dd/Build/Products/Debug-iphonesimulator -F/Users/runner/work/elbow-room/elbow-room/dd/Build/Products/Debug-iphonesimulator/PackageFrameworks -F/Users/runner/work/elbow-room/elbow-room/dd/Build/Products/Debug-iphonesimulator/PackageFrameworks -F/Users/runner/work/elbow-room/elbow-room/dd/Build/Products/Debug-iphonesimulator -Xlinker -rpath -Xlinker @executable_path -Xlinker -rpath -Xlinker /Users/runner/work/elbow-room/elbow-room/dd/Build/Products/Debug-iphonesimulator/PackageFrameworks -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -rpath -Xlinker /usr/lib/swift -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -e ___debug_blank_executor_main -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_dylib -Xlinker /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ElbowRoom.build/Debug-iphonesimulator/ElbowRoom.build/ElbowRoom-DebugDylibPath-normal-x86_64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_instlnm -Xlinker /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ElbowRoom.build/Debug-iphonesimulator/ElbowRoom.build/ElbowRoom-DebugDylibInstallName-normal-x86_64.txt -Xlinker -filelist -Xlinker /Users/runner/work/elbow-room/elbow-room/dd/Build/Intermediates.noindex/ElbowRoom.build/Debug-iphonesimulator/ElbowRoom.build/ElbowRoom-ExecutorLinkFileList-normal-x86_64.txt /Users/runner/work/elbow-room/elbow-room/dd/Build/Products/Debug-iphonesimulator/ElbowRoom.app/ElbowRoom.debug.dylib -o /Users/runner/work/elbow-room/elbow-room/dd/Build/Products/Debug-iphonesimulator/ElbowRoom.app/ElbowRoom
+
+RegisterExecutionPolicyException /Users/runner/work/elbow-room/elbow-room/dd/Build/Products/Debug-iphonesimulator/ElbowRoom.app (in target 'ElbowRoom' from project 'ElbowRoom')
+    cd /Users/runner/work/elbow-room/elbow-room
+    builtin-RegisterExecutionPolicyException /Users/runner/work/elbow-room/elbow-room/dd/Build/Products/Debug-iphonesimulator/ElbowRoom.app
+
+Validate /Users/runner/work/elbow-room/elbow-room/dd/Build/Products/Debug-iphonesimulator/ElbowRoom.app (in target 'ElbowRoom' from project 'ElbowRoom')
+    cd /Users/runner/work/elbow-room/elbow-room
+    builtin-validationUtility /Users/runner/work/elbow-room/elbow-room/dd/Build/Products/Debug-iphonesimulator/ElbowRoom.app -shallow-bundle -infoplist-subpath Info.plist
+
+Touch /Users/runner/work/elbow-room/elbow-room/dd/Build/Products/Debug-iphonesimulator/ElbowRoom.app (in target 'ElbowRoom' from project 'ElbowRoom')
+    cd /Users/runner/work/elbow-room/elbow-room
+    /usr/bin/touch -c /Users/runner/work/elbow-room/elbow-room/dd/Build/Products/Debug-iphonesimulator/ElbowRoom.app
+
+** BUILD SUCCEEDED **
+
