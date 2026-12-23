@@ -22,6 +22,8 @@ To open it in Xcode: `brew install xcodegen && xcodegen generate`, then open `El
 
 ## Ads
 
-Copies installed by hand start on Google's test ads, because tapping your own live ads can get an AdMob account suspended. Settings has a switch for live ads. App Store copies always use the live units. With no internet, promos for other games in the app fill the space.
+Google sends no real ads to an iPhone app until it is listed in the App Store, so copies installed by hand show Google's test ads. App Store copies use the units at the top of `ios/main.m`.
+
+When Google has no video, or can't be reached, "Watch ad" plays a short promo for another game instead and still gives the reward. Settings shows what Google last answered.
 
 Fonts: Bagel Fat One and Gabarito, both under the SIL Open Font License (see `fonts/`).

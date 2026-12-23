@@ -47,7 +47,7 @@ jobs:
           xcrun simctl boot $UDID; xcrun simctl bootstatus $UDID -b >/dev/null
           xcrun simctl install $UDID dd/Build/Products/Debug-iphonesimulator/ElbowRoom.app
           (SIMCTL_CHILD_ELBOW_SELFTEST=1 xcrun simctl launch --console-pty $UDID com.gamersweatog.elbowroom > out/selftest.log 2>&1 &)
-          last=""; end=$((SECONDS + 420)); while [ $SECONDS -lt $end ]; do
+          last=""; end=$((SECONDS + 840)); while [ $SECONDS -lt $end ]; do
             now=$( (grep -a "ELBOW SHOT " out/selftest.log || true) | tail -1 | sed 's/.*ELBOW SHOT //' | tr -d '\r')
             if [ -n "$now" ] && [ "$now" != "$last" ]; then last="$now"; sleep 1; xcrun simctl io $UDID screenshot "out/shots/$now.png" >/dev/null 2>&1 || true; fi
             grep -aq "SHOTS done" out/selftest.log && break; sleep 0.6

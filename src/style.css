@@ -104,6 +104,7 @@ h1,h2,h3,.big{font-family:Bagel,Gabarito,ui-rounded,sans-serif;font-weight:400;l
 #inter{position:absolute;left:0;top:0;right:0;bottom:0;background:var(--p1);color:#fff;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:calc(var(--st) + 60px) 24px calc(var(--sb) + 24px)}
 #inter .th{width:min(62vw,280px);padding-top:min(62vw,280px)}
 #inter h2{font-size:38px}#inter p{font-size:17px;font-weight:600;max-width:320px}
+#inter .why{font-size:15px;background:rgba(27,24,53,.3);border-radius:16px;padding:10px 16px}
 #inter .go{max-width:300px;background:#fff;color:var(--ink);box-shadow:0 4px 0 var(--d1)}
 #inter .x{position:absolute;right:16px;top:calc(var(--st) + 14px);min-width:44px;height:44px;border-radius:22px;background:rgba(27,24,53,.45);font-weight:800;padding:0 16px}
 #inter .adl{position:absolute;left:18px;top:calc(var(--st) + 24px);color:#fff;font-size:13px}

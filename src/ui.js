@@ -37,11 +37,18 @@ function drawHome(full) {
 /* ---------- ads ----------
    With AdMob built in (the iPhone app from Xcode), the banner and rewarded ads are real and drawn by the app over this page.
    Offline, or without AdMob, in-app promos for other games take their place. The Ads switch in Settings controls all of it. */
-const AM = { on: window.__ADMOB || 0, h: 0, cb: null };
-const liveAds = () => AM.on === 2 ? 1 : DB.set.live ? 1 : 0;
+const AM = { on: window.__ADMOB || 0, h: 0, cb: null, st: [0, 0, 0, 0] };
+const liveAds = () => AM.on === 2 ? 1 : 0; // Google sends no real ads until the app is in the App Store, so every other copy shows Google's test ads
+const adWhy = c => ({ 1: 'Google has no ad right now', 2: 'Google’s ads can’t be reached. Check the internet, a VPN or an ad blocker', 5: 'Google’s ads took too long to answer' }[c] || 'Google said no (code ' + c + ')');
+const adStatus = () => { const [b, bc, r, rc] = AM.st, w = (n, s, c) => n + ': ' + ['off', 'loading', 'ready', adWhy(c), 'waiting for a privacy choice'][s] + '.'; return !DB.set.ads ? '' : b === r && bc === rc ? w('Banner and video', b, bc) : w('Banner', b, bc) + ' ' + w('Video', r, rc); };
 window.ElbowNative = o => {
   if (o.banner !== undefined) { AM.h = o.banner; Ads.lay(); }
-  if (o.reward) { const f = AM.cb; AM.cb = null; if (o.reward === 'none') say('No ad to show right now. Check your internet and try again.'); f && f(o.reward === 'earned'); }
+  if (o.st) { AM.st = o.st; const e = $('#adst'); if (e) e.textContent = adStatus(); }
+  if (o.reward) {
+    const f = AM.cb; AM.cb = null; $('#toast') && ($('#toast').hidden = true); if (!f) return;
+    if (o.reward === 'none') return Ads.full(() => f(true), true, (o.code === 2 || o.code === 5 ? 'Google’s ads can’t be reached' : 'Google has no ad') + ' right now, so here is one of ours. It counts just the same.');
+    o.reward === 'earned' ? f(true) : (f(false), say('Watch it to the end to get the reward.'));
+  }
 };
 const Ads = {
   promo() { const a = GAMES.filter(q => q.id !== (picked && picked.id)); return a[floor(Math.random() * a.length)]; },
@@ -51,10 +58,10 @@ const Ads = {
     const b = $('#adbar'), on = !!DB.set.ads && !M, real = on && AM.h > 0; b.hidden = !on; b.classList.toggle('real', real); b.style.height = real ? `calc(var(--sb) + ${AM.h + 10}px)` : ''; if (real) { b.innerHTML = ''; return; } if (b.hidden || b.firstChild) return; // a real banner sits on a plain strip
     const q = Ads.promo(); b.dataset.id = q.id; b.innerHTML = `${th(q)}<div class="t"><span class="adl">Ad</span>${q.n}<small>${q.t}</small></div><button class="off" data-do="adsoff">Ads off</button><button class="sm" data-game="${q.id}">Play</button>`;
   },
-  full(done, prize) {
+  full(done, prize, note) {
     if (!prize && (!DB.set.ads || ++sinceAd < 2)) return done(); sinceAd = 0;
     const q = Ads.promo(), d = $('#inter'); let s = prize ? 5 : 3; d.hidden = false; const shut_ = () => { clearInterval(iv); d.hidden = true; d.innerHTML = ''; };
-    d.innerHTML = `<span class="adl">Ad</span><button class="x" disabled>${s}</button>${th(q)}<h2>${q.n}</h2><p>${q.t}</p>${prize || party ? '' : '<button class="go">Play it now</button>'}${prize ? '' : '<button class="off">Turn ads off</button>'}`;
+    d.innerHTML = `<span class="adl">Ad</span><button class="x" disabled>${s}</button>${th(q)}<h2>${q.n}</h2><p>${q.t}</p>${note ? `<p class="why">${note}</p>` : ''}${prize || party ? '' : '<button class="go">Play it now</button>'}${prize ? '' : '<button class="off">Turn ads off</button>'}`;
     const x = d.querySelector('.x'), iv = setInterval(() => { if (--s > 0) x.textContent = s; else { clearInterval(iv); x.textContent = 'Close'; x.disabled = false; x.onclick = () => { shut_(); done(true); }; } }, 1000);
     if (prize) return; if (!party) d.querySelector('.go').onclick = () => { shut_(); toHome(); openSheet(q); }; d.querySelector('.off').onclick = () => { DB.set.ads = 0; save(); shut_(); say('Ads are off. Settings turns them back on.'); done(); };
   },
@@ -130,12 +137,13 @@ const nextParty = () => { const q = party.list[party.i], c = cfgOf(q); play(q, {
 /* ---------- settings ---------- */
 const sw = (k, n, d) => `<div class="li"><div>${n}${d ? `<small>${d}</small>` : ''}</div><button class="sw ${DB.set[k] ? 'on' : ''}" role="switch" aria-checked="${!!DB.set[k]}" aria-label="${n}" data-sw="${k}"></button></div>`;
 function settings() {
-  modal(`<div class="res" style="text-align:left"><h2>Settings</h2></div>${sw('ads', 'Ads', 'A strip on the home screen and one between matches. Switch off to hide both.')}${AM.on === 1 ? sw('live', 'Live AdMob ads', 'Off shows Google’s test ads, which are safe to tap. On uses your real ad units: never tap your own.') : ''}${sw('snd', 'Sound', '')}${sw('hap', 'Vibration', '')}
+  modal(`<div class="res" style="text-align:left"><h2>Settings</h2></div>${sw('ads', 'Ads', 'A strip on the home screen and one between matches. Switch off to hide both.')}${AM.on ? `<p class="note">${AM.on === 1 ? 'This copy shows Google’s test ads. Real ones start once the app is in the App Store. ' : ''}<span id="adst">${adStatus()}</span></p>` : ''}${sw('snd', 'Sound', '')}${sw('hap', 'Vibration', '')}
   <div class="opt"><label>Names</label><div class="nm">${[0, 1, 2, 3].map(c => `<input class="c${c}" data-name="${c}" maxlength="10" value="${esc(DB.names[c])}" placeholder="${CN[c]}" aria-label="Name for ${CN[c]}">`).join('')}</div></div>
   <div class="opt"><label>Button size in games</label>${seg('btn', ['Medium', 'Big', 'Huge'], DB.set.btn === undefined ? 1 : DB.set.btn)}</div>
   <div class="opt"><label>Usual AI level</label>${seg('dlv', LV, DB.lv)}</div>
-  <p class="note">${DB.plays} matches played, ${DB.wins} won by people. ${GAMES.length} games, all offline. Fonts: Bagel Fat One and Gabarito, SIL Open Font License.</p>
+  <p class="note">${DB.plays} matches played, ${DB.wins} won by people. ${GAMES.length} games, all offline. Version 1.1. Fonts: Bagel Fat One and Gabarito, SIL Open Font License.</p>
   <div class="stack"><button class="go red" data-do="shut">Done</button><button class="go lite" data-do="wipe">Clear scores and stats</button></div>`);
+  if (AM.on) native('ac');
 }
 let wipeArm = 0;
 const DO = {
@@ -149,7 +157,7 @@ document.addEventListener('click', e => {
   if (t.id === 'pz') return pause(); if (d.do) return DO[d.do] && DO[d.do](); if (d.game) { closeSheet(); return openSheet(BY[d.game]); }
   if (d.seat !== undefined) { cycle(+d.seat); hap(0); drawHome(); if (!$('#sheet').hidden) drawSheet(); return; }
   if (d.cat) { cat = d.cat; return drawHome(); } if (d.kind) { const i = pset.k.indexOf(d.kind); i < 0 ? pset.k.push(d.kind) : pset.k.length > 1 && pset.k.splice(i, 1); return openParty(); }
-  if (d.sw) { DB.set[d.sw] = DB.set[d.sw] ? 0 : 1; t.classList.toggle('on', !!DB.set[d.sw]); t.setAttribute('aria-checked', !!DB.set[d.sw]); save(); if (d.sw === 'live') native('al' + liveAds()); if (d.sw === 'ads' && !M) drawHome(); return; }
+  if (d.sw) { DB.set[d.sw] = DB.set[d.sw] ? 0 : 1; t.classList.toggle('on', !!DB.set[d.sw]); t.setAttribute('aria-checked', !!DB.set[d.sw]); save(); if (d.sw === 'ads' && !M) drawHome(); return; }
   if (d.pack) return choosePack(d.pack);
   if (d.set) { const v = +d.v, k = d.set; if (k === 'pn') { pset.n = v; return openParty(); } if (k === 'dlv') { DB.lv = v; save(); return settings(); } if (k === 'btn') { DB.set.btn = v; save(); return settings(); } const c = DB.cfg[picked.id]; if (k.startsWith('o:')) c.o[k.slice(2)] = v; else c[k] = v; if (k === 'lv') DB.lv = v; save(); drawSheet(); }
 });
@@ -167,12 +175,16 @@ function boot() {
 
 /* Run on a simulated iPhone by the build: plays every game with bots, reports problems, then poses for photos. */
 async function selfTest() {
-  const log = s => native('z' + s), rest = ms => new Promise(r => setTimeout(r, ms)), shot = async (n, ms = 13000) => { log('SHOT ' + n); await rest(ms); }; window.onerror = (m, u, l) => log('ERROR ' + m + ' line ' + l); let bad = 0; await rest(2500); await shot('01-home');
+  const log = s => native('z' + s), rest = ms => new Promise(r => setTimeout(r, ms)), shot = async (n, ms = 13000) => { log('SHOT ' + n); await rest(ms); }; window.onerror = (m, u, l) => log('ERROR ' + m + ' line ' + l); let bad = 0; await rest(2500); await shot('01-home', 6000);
+  if (AM.on) { // ads first: Google's test units, one full video, then the app's own units (a simulator is a test device, so those are safe to ask for)
+    const wait = async n => { for (let i = 0; i < n && (AM.st[0] < 2 || AM.st[2] < 2 || AM.st[2] === 3); i++) { await rest(1500); native('ac'); } return 'banner=' + AM.st[0] + ' code=' + AM.st[1] + ' video=' + AM.st[2] + ' code=' + AM.st[3]; };
+    log('TEST UNITS ' + await wait(90)); let got = 0; Ads.reward(ok => { got = 1; log('REWARD earned=' + ok); }); for (let i = 0; i < 50 && !got; i++) { await rest(1500); const x = $('#inter .x'); if (x && !x.disabled) { log('PROMO ' + $('#inter .why').textContent); x.click(); } } await shot('after-reward', 5000);
+    AM.st = [0, 0, 0, 0]; native('al1'); log('OWN UNITS ' + await wait(60)); native('al0');
+  }
   const end = onMatchEnd; onMatchEnd = () => { };
-  for (const q of GAMES) for (const n of new Set([q.p[0], q.p[1]])) { try { QUIET = true; AIT = .05; startMatch(q, range(4, i => i < n ? 'b' : '-'), { lv: 2, spd: 1, rounds: 1, o: cfgOf(q).o }); paused = true; const t = now(); for (let f = 0; f < 60 * 240 && !M.over && now() - t < 1200; f++) { step(1 / 60); if (f % 60 === 0) render(); } render(); } catch (e) { bad++; log('ERROR ' + q.id + ' ' + n + ' ' + (e && e.message)); } await rest(0); }
+  for (const q of GAMES) for (const n of new Set([q.p[0], q.p[1]])) { try { QUIET = true; AIT = .05; startMatch(q, range(4, i => i < n ? 'b' : '-'), { lv: 2, spd: 1, rounds: 1, o: cfgOf(q).o }); paused = true; const t = now(); for (let f = 0; f < 60 * 240 && !M.over && now() - t < 600; f++) { step(1 / 60); if (f % 60 === 0) render(); } render(); } catch (e) { bad++; log('ERROR ' + q.id + ' ' + n + ' ' + (e && e.message)); } await rest(0); }
   log('SELFTEST games=' + GAMES.length + ' errors=' + bad); QUIET = false; AIT = 1; onMatchEnd = end; M = null; paused = false; toHome();
-  const go = async (id, seats) => { DB.seats = seats; play(BY[id], { ...cfgOf(BY[id]), rounds: 1 }); await rest(3500); await shot('g-' + id); shut(); };
-  await go('whoops', ['h', 'h', 'b', 'b']); await go('slope', ['h', 'h', 'h', 'h']); await go('rooftop', ['h', 'b', '-', '-']); DB.seats = ['h', 'b', '-', '-']; toHome();
-  for (let i = 0; i < 25 && !AM.h; i++) await rest(2000); log('BANNER height=' + AM.h); await shot('banner'); openSheet(BY.blast); await shot('sheet'); closeSheet(); settings(); await shot('settings'); styles(); await shot('styles'); shut();
-  if (AM.on) { let got = 0; Ads.reward(ok => { got = 1; log('REWARD earned=' + ok); }); for (let i = 0; i < 40 && !got; i++) await rest(1500); await shot('after-reward'); } log('SHOTS done');
+  const go = async (id, seats) => { DB.seats = seats; play(BY[id], { ...cfgOf(BY[id]), rounds: 1 }); await rest(4200); paused = true; await shot('g-' + id); shut(); paused = false; };
+  await go('whoops', ['h', 'h', 'b', 'b']); await go('slope', ['h', 'h', 'h', 'h']); await go('lanes3', ['h', 'b', '-', '-']); DB.seats = ['h', 'b', '-', '-']; toHome(); log('BANNER height=' + AM.h); await shot('banner'); openSheet(BY.whoops); await shot('sheet'); closeSheet(); settings(); await shot('settings'); shut();
+  log('SHOTS done');
 }

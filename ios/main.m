@@ -34,11 +34,17 @@ static NSString *const kSave = @"elbowroom.save";
 @property (nonatomic, weak) WKWebView *web;
 @property (nonatomic, strong) GADBannerView *banner;
 @property (nonatomic, strong) GADRewardedAd *reward;
-@property (nonatomic, strong) NSDate *bannerTried;
-@property (nonatomic) BOOL asked, started, live, wantBanner, bannerOK, loadingReward, wantReward, earned;
+@property (nonatomic, strong) NSDate *bannerTried, *rewardAt;
+@property (nonatomic) BOOL asked, started, live, off, wantBanner, bannerOK, loadingReward, wantReward, earned;
+@property (nonatomic) NSInteger bState, bCode, rState, rCode, tries, asks;  // states: 0 not asked, 1 loading, 2 ready, 3 failed, 4 needs a privacy choice
 @end
 @implementation Ads
 - (void)tell:(NSString *)json { [self.web evaluateJavaScript:[NSString stringWithFormat:@"window.ElbowNative&&ElbowNative(%@)", json] completionHandler:nil]; }
+
+// For the status line in Settings: banner state and Google's error code, then the same for the video
+- (void)report { [self tell:[NSString stringWithFormat:@"{st:[%ld,%ld,%ld,%ld]}", (long)self.bState, (long)self.bCode, (long)self.rState, (long)self.rCode]]; }
+// No video to show. The page then plays a promo of its own, so the player still gets the reward.
+- (void)noReward { self.wantReward = NO; [self tell:[NSString stringWithFormat:@"{reward:'none',code:%ld}", (long)self.rCode]]; }
 
 // Consent first (needed in Europe and the UK), then start the SDK once.
 - (void)begin {
@@ -59,7 +65,7 @@ static NSString *const kSave = @"elbowroom.save";
 - (void)startIfAllowed:(BOOL)consentFailed {
   dispatch_async(dispatch_get_main_queue(), ^{
     BOOL ok = UMPConsentInformation.sharedInstance.canRequestAds || (consentFailed && ![self regionNeedsConsent]);
-    if (!ok) { self.asked = NO; [self tell:@"{ads:0}"]; return; }
+    if (!ok) { self.asked = NO; self.bState = self.rState = 4; [self report]; if (self.wantReward) [self noReward]; return; }
     if (self.started) return;
     self.started = YES;
     [GADMobileAds.sharedInstance startWithCompletionHandler:nil];
@@ -68,7 +74,7 @@ static NSString *const kSave = @"elbowroom.save";
   });
 }
 - (void)showBanner {
-  self.wantBanner = YES;
+  self.wantBanner = YES; self.off = NO;
   if (!self.started) { [self begin]; return; }
   if (!self.banner) {
     GADBannerView *b = [[GADBannerView alloc] initWithAdSize:GADAdSizeBanner];
@@ -81,38 +87,61 @@ static NSString *const kSave = @"elbowroom.save";
     [NSLayoutConstraint activateConstraints:@[
       [b.bottomAnchor constraintEqualToAnchor:self.host.view.safeAreaLayoutGuide.bottomAnchor],
       [b.centerXAnchor constraintEqualToAnchor:self.host.view.centerXAnchor] ]];
-    self.banner = b;
+    self.banner = b; self.bState = 1;
     self.bannerTried = [NSDate date];
     [b loadRequest:[GADRequest request]];
   } else if (self.bannerOK) { self.banner.hidden = NO; [self tell:@"{banner:50}"]; }
   else if (-[self.bannerTried timeIntervalSinceNow] > 30) { self.bannerTried = [NSDate date]; [self.banner loadRequest:[GADRequest request]]; }  // offline last time: try again
 }
 - (void)hideBanner { self.wantBanner = NO; self.banner.hidden = YES; }
-- (void)dropAds { self.wantBanner = NO; self.bannerOK = NO; [self.banner removeFromSuperview]; self.banner = nil; self.reward = nil; }
-- (void)bannerViewDidReceiveAd:(GADBannerView *)b { self.bannerOK = YES; b.hidden = !self.wantBanner; if (self.wantBanner) [self tell:@"{banner:50}"]; NSLog(@"ELBOW banner loaded"); }
-- (void)bannerView:(GADBannerView *)b didFailToReceiveAdWithError:(NSError *)e { self.bannerOK = NO; b.hidden = YES; [self tell:@"{banner:0}"]; NSLog(@"ELBOW banner failed %@", e.localizedDescription); }
+- (void)dropAds { self.off = YES; self.bState = self.rState = 0; self.wantBanner = NO; self.bannerOK = NO; [self.banner removeFromSuperview]; self.banner = nil; self.reward = nil; }
+- (void)bannerViewDidReceiveAd:(GADBannerView *)b { self.bannerOK = YES; self.bState = 2; self.bCode = 0; b.hidden = !self.wantBanner; if (self.wantBanner) [self tell:@"{banner:50}"]; [self report]; NSLog(@"ELBOW banner loaded"); }
+- (void)bannerView:(GADBannerView *)b didFailToReceiveAdWithError:(NSError *)e { self.bannerOK = NO; self.bState = 3; self.bCode = e.code; b.hidden = YES; [self tell:@"{banner:0}"]; [self report]; NSLog(@"ELBOW banner failed %ld %@", (long)e.code, e.localizedDescription); }
 
 - (void)loadReward {
   if (!self.started || self.reward || self.loadingReward) return;
-  self.loadingReward = YES;
+  self.loadingReward = YES; self.rState = 1;
+  BOOL live = self.live;
   __weak Ads *me = self;
-  [GADRewardedAd loadWithAdUnitID:self.live ? kLiveReward : kTestReward request:[GADRequest request] completionHandler:^(GADRewardedAd *ad, NSError *error) {
+  [GADRewardedAd loadWithAdUnitID:live ? kLiveReward : kTestReward request:[GADRequest request] completionHandler:^(GADRewardedAd *ad, NSError *error) {
     dispatch_async(dispatch_get_main_queue(), ^{
       me.loadingReward = NO;
-      if (error) { NSLog(@"ELBOW reward failed %@", error.localizedDescription); if (me.wantReward) { me.wantReward = NO; [me tell:@"{reward:'none'}"]; } return; }
+      if (live != me.live) { [me loadReward]; return; }
+      if (error) {
+        NSLog(@"ELBOW reward failed %ld %@", (long)error.code, error.localizedDescription);
+        me.rState = 3; me.rCode = error.code; [me report];
+        if (me.wantReward) [me noReward];
+        [me retryReward];
+        return;
+      }
       NSLog(@"ELBOW reward loaded");
+      me.rState = 2; me.rCode = 0; me.tries = 0; me.rewardAt = [NSDate date];
       me.reward = ad; ad.fullScreenContentDelegate = me;
+      [me report];
       if (me.wantReward) [me showReward];
     });
   }];
 }
+// Keep trying quietly, so a video is ready next time: after 20 s, 40 s, 80 s and so on, up to every 10 minutes
+- (void)retryReward {
+  NSInteger wait = self.tries > 4 ? 600 : 20 << self.tries;
+  self.tries++;
+  __weak Ads *me = self;
+  dispatch_after(dispatch_time(DISPATCH_TIME_NOW, wait * NSEC_PER_SEC), dispatch_get_main_queue(), ^{ if (!me.off) [me loadReward]; });
+}
 - (void)showReward {
-  self.wantReward = YES;
+  self.wantReward = YES; self.off = NO;
+  if (self.reward && -[self.rewardAt timeIntervalSinceNow] > 3300) self.reward = nil;  // Google's videos go stale after an hour
   if (!self.started) { self.asked = NO; [self begin]; }
   if (!self.reward) {
     [self loadReward];
+    NSInteger ask = ++self.asks;
     __weak Ads *me = self;
-    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, 12 * NSEC_PER_SEC), dispatch_get_main_queue(), ^{ if (me.wantReward) { me.wantReward = NO; [me tell:@"{reward:'none'}"]; } });
+    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, 8 * NSEC_PER_SEC), dispatch_get_main_queue(), ^{
+      if (!me.wantReward || me.asks != ask) return;
+      if (me.rState != 3) me.rCode = 5;  // still no answer: count it as a timeout
+      [me noReward];
+    });
     return;
   }
   self.wantReward = NO; self.earned = NO;
@@ -124,16 +153,17 @@ static NSString *const kSave = @"elbowroom.save";
   }];
 }
 - (void)adDidDismissFullScreenContent:(id<GADFullScreenPresentingAd>)ad { self.reward = nil; [self tell:self.earned ? @"{reward:'earned'}" : @"{reward:'closed'}"]; [self loadReward]; }
-- (void)ad:(id<GADFullScreenPresentingAd>)ad didFailToPresentFullScreenContentWithError:(NSError *)e { self.reward = nil; [self tell:@"{reward:'none'}"]; [self loadReward]; }
+- (void)ad:(id<GADFullScreenPresentingAd>)ad didFailToPresentFullScreenContentWithError:(NSError *)e { self.reward = nil; self.rCode = e.code; [self noReward]; [self loadReward]; }
 
-// "a1" show banner, "ah" hide it during a match, "a0" ads off, "ar" rewarded, "al1"/"al0" live or test units
+// "a1" show banner, "ah" hide it during a match, "a0" ads off, "ar" rewarded, "ac" how are the ads doing, "al1"/"al0" real or test units
 - (void)message:(NSString *)b {
   unichar c = [b characterAtIndex:1];
   if (c == '1') [self showBanner];
   else if (c == 'h') [self hideBanner];
   else if (c == '0') [self dropAds];
   else if (c == 'r') [self showReward];
-  else if (c == 'l' && b.length > 2) { BOOL v = [b characterAtIndex:2] == '1'; if (v != self.live) { BOOL w = self.wantBanner; [self dropAds]; self.live = v; if (w) [self showBanner]; } }
+  else if (c == 'c') { if (!self.off) [self loadReward]; [self report]; }
+  else if (c == 'l' && b.length > 2) { BOOL v = [b characterAtIndex:2] == '1'; if (v != self.live) { BOOL w = self.wantBanner; [self dropAds]; self.live = v; if (w) [self showBanner]; self.off = NO; [self loadReward]; } }
 }
 @end
 #endif
@@ -154,8 +184,10 @@ static NSString *const kSave = @"elbowroom.save";
   NSString *b64 = save ? [[save dataUsingEncoding:4] base64EncodedStringWithOptions:0] : @"";
   NSString *extra = @"";
 #if HAS_ADMOB
-  // Copies installed by hand carry a provisioning profile; App Store copies do not. Hand-installed copies start on test ads.
-  BOOL store = [[NSBundle mainBundle] pathForResource:@"embedded" ofType:@"mobileprovision"] == nil && !TARGET_OS_SIMULATOR;
+  // Google sends no real ads to an iPhone app that is not in the App Store, so every other copy uses Google's test ads.
+  // An App Store copy has a receipt and no provisioning profile.
+  NSURL *receipt = [NSBundle mainBundle].appStoreReceiptURL;
+  BOOL store = !TARGET_OS_SIMULATOR && [[NSBundle mainBundle] pathForResource:@"embedded" ofType:@"mobileprovision"] == nil && receipt && [[NSFileManager defaultManager] fileExistsAtPath:receipt.path];
   extra = store ? @"window.__ADMOB=2;" : @"window.__ADMOB=1;";
   if ([[NSProcessInfo processInfo].environment objectForKey:@"ELBOW_SELFTEST"]) extra = [extra stringByAppendingString:@"window.__SELFTEST=1;"];
 #endif
