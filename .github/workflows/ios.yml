@@ -8,17 +8,27 @@ concurrency: { group: ios, cancel-in-progress: true }
 permissions: { contents: write }
 jobs:
   build:
-    runs-on: macos-26
-    timeout-minutes: 45
+    # Two kinds of Mac are asked for; the first one that is free does the work and the other one stops.
+    strategy: { fail-fast: false, matrix: { os: [macos-26, macos-26-intel] } }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    env: { GH_TOKEN: "${{ github.token }}", CLAIM: "claim-${{ github.run_id }}-${{ github.run_attempt }}" }
     steps:
+      - name: Claim this build
+        id: claim
+        run: |
+          if gh api "repos/$GITHUB_REPOSITORY/git/refs" -f ref="refs/tags/$CLAIM" -f sha="$GITHUB_SHA" >/dev/null 2>&1; then echo "go=yes" >> "$GITHUB_OUTPUT"; else echo "Another Mac already has this build."; fi
       - uses: actions/checkout@v4
+        if: steps.claim.outputs.go == 'yes'
       - name: Make the Xcode project
+        if: steps.claim.outputs.go == 'yes'
         run: |
           xcodebuild -version
           brew install xcodegen >/dev/null 2>&1
           xcodegen generate
           mkdir -p out/shots
       - name: Build for iPhone and pack the .ipa
+        if: steps.claim.outputs.go == 'yes'
         run: |
           set -o pipefail
           xcodebuild -project ElbowRoom.xcodeproj -scheme ElbowRoom -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath dd CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build 2>&1 | tee out/build-device.log | grep -E "error:|warning: .*ElbowRoom|BUILD" || true
@@ -26,10 +36,10 @@ jobs:
           mkdir -p Payload && cp -R dd/Build/Products/Release-iphoneos/ElbowRoom.app Payload/
           zip -qry out/ElbowRoom.ipa Payload && ls -la out
       - name: Play every game on a simulated iPhone
-        if: always()
+        if: always() && steps.claim.outputs.go == 'yes'
         run: |
           set -o pipefail
-          xcodebuild -project ElbowRoom.xcodeproj -scheme ElbowRoom -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath dd ARCHS=arm64 ONLY_ACTIVE_ARCH=NO CODE_SIGNING_ALLOWED=NO build 2>&1 | tee out/build-sim.log | grep -E "error:|BUILD" || true
+          xcodebuild -project ElbowRoom.xcodeproj -scheme ElbowRoom -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath dd ARCHS=$(uname -m) ONLY_ACTIVE_ARCH=NO CODE_SIGNING_ALLOWED=NO build 2>&1 | tee out/build-sim.log | grep -E "error:|BUILD" || true
           UDID=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; a=[x for k,v in d.items() if 'iOS' in k for x in v if x['name'].startswith('iPhone')]; a.sort(key=lambda x:('Pro' in x['name'] and 'Max' not in x['name']),reverse=True); print(a[0]['udid'])")
           xcrun simctl boot $UDID; xcrun simctl bootstatus $UDID -b >/dev/null
           xcrun simctl install $UDID dd/Build/Products/Debug-iphonesimulator/ElbowRoom.app
@@ -43,7 +53,8 @@ jobs:
           cd out/shots && for f in *.png; do sips -Z 1100 "$f" >/dev/null; done
           grep -aq "SELFTEST games=.* errors=0" ../selftest.log
       - name: Publish the results on the builds branch
-        if: always()
+        if: always() && steps.claim.outputs.go == 'yes'
         run: |
           cd out && git init -q -b builds && git add -A && git -c user.name=build -c user.email=build@users.noreply.github.com commit -qm "Build ${GITHUB_SHA::7}"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" builds
+          gh api -X DELETE "repos/$GITHUB_REPOSITORY/git/refs/tags/$CLAIM" >/dev/null 2>&1 || true

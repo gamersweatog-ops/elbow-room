@@ -27,7 +27,8 @@ with sync_playwright() as p:
     # drag paddle
     start('quadpong'); a=ev("M.P[0].pos"); drag((200,780),(280,780)); ok('drag: paddle',ev("M.P[0].pos")>a+40,(a,ev("M.P[0].pos")))
     # quick tap bomb while stick game
-    start('blast',"['h','b','b','b']"); T('touchStart',[(200,780)]); pg.wait_for_timeout(40); T('touchEnd',[]); n=ev("M.P[0].mb"); pg.wait_for_timeout(40); ok('quick tap: bomb',ev("(()=>{let c=0;const o=cir;return true})()"))
+    # nobody moves: without a tap you survive, with a quick tap your own bomb goes off under you
+    start('blast',"['h','b','-','-']"); pg.wait_for_timeout(2700); a=ev("M.P[0].alive"); start('blast',"['h','b','-','-']"); T('touchStart',[(200,780)]); pg.wait_for_timeout(40); T('touchEnd',[]); pg.wait_for_timeout(2700); z=ev("M.P[0].alive"); ok('quick tap: bomb',a and not z,(a,z))
     # touch field
     start('balloons'); pg.wait_for_timeout(2500); s0=ev("M.P[0].pts"); 
     for y in range(690,140,-28):
@@ -45,7 +46,9 @@ with sync_playwright() as p:
     T('touchEnd',[]); pg.wait_for_timeout(80); ok('split draw: circle',ev("M.P[0].sc")>90,ev("M.P[0].sc"))
     start('blockfit'); pg.wait_for_timeout(60); d=ev("(()=>{const p=M.P[0],a=p.pan,f=(u,v)=>[OX+(a.cx+(u-a.dw/2)*a.s)*SC,OY+(a.cy+(v-(a.dh-a.HD)/2)*a.s)*SC];return [f(33,218),f(100,130)]})()"); drag(d[0],d[1]); ok('split drag: block placed',ev("M.P[0].pts")>0,ev("M.P[0].pts"))
     # flicks
-    start('knockout'); a=V("(()=>{return [200,M.ay+(M.H-Math.min(380,M.H-40))/2+Math.min(380,M.H-40)*.83]})()"); xs=ev("(()=>{const z=Math.min(380,M.H-40);return (200+(-1.5)*z*.13)*SC+OX})()"); drag((xs,a[1]),(xs,a[1]+60)); pg.wait_for_timeout(700); ok('flick: disc moved',ev("M.bz>=0"))
+    start('knockout'); pg.wait_for_timeout(500); t0=ev("M.turn"); a=V("(()=>{const z=Math.min(380,M.H-40);return [200-1.5*z*.13+M.ax*0,M.ay+(M.H-z)/2+z*.83]})()"); drag((a[0],a[1]),(a[0],a[1]+60)); w=0
+    while ev("M.turn")==t0 and w<40: pg.wait_for_timeout(100); w+=1
+    ok('flick: disc shot, turn passes',t0==0 and ev("M.turn")!=0,(t0,ev("M.turn"),f'{w/10}s'))
     start('golf'); pg.wait_for_timeout(200); drag((200,500),(200,600)); pg.wait_for_timeout(200); ok('flick: putt counted',ev("M.act.hud(M.P[0])")==1,ev("M.act.hud(M.P[0])"))
     start('bowling'); pg.wait_for_timeout(200); drag((200,760),(204,560),n=6,ms=12); pg.wait_for_timeout(5200); ok('flick: bowl',ev("M.P[0].pts")>0,ev("M.P[0].pts"))
     # board from-to
