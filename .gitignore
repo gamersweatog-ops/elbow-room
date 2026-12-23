@@ -1,0 +1,7 @@
+node_modules/
+ElbowRoom.xcodeproj/
+dd/
+out/
+Payload/
+*.ipa
+__pycache__/
