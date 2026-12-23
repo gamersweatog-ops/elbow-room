@@ -1812,7 +1812,8 @@ window.ElbowNative = o => {
 };
 const Ads = {
   promo() { const a = GAMES.filter(q => q.id !== (picked && picked.id)); return a[floor(Math.random() * a.length)]; },
-  bar() { if (AM.on) { if (!DB.set.ads) { native('a0'); AM.h = 0; } else native(M ? 'ah' : 'a1'); } Ads.lay(); },
+  covered: () => ['#sheet', '#modal', '#inter'].some(k => !$(k).hidden), // a real banner is drawn over the page, so it steps aside for sheets and dialogs
+  bar() { if (AM.on) { if (!DB.set.ads) { native('a0'); AM.h = 0; } else native(M || Ads.covered() ? 'ah' : 'a1'); } Ads.lay(); },
   lay() {
     const b = $('#adbar'), on = !!DB.set.ads && !M, real = on && AM.h > 0; b.hidden = !on; b.classList.toggle('real', real); b.style.height = real ? `calc(var(--sb) + ${AM.h + 10}px)` : ''; if (real) { b.innerHTML = ''; return; } if (b.hidden || b.firstChild) return; // a real banner sits on a plain strip
     const q = Ads.promo(); b.dataset.id = q.id; b.innerHTML = `${th(q)}<div class="t"><span class="adl">Ad</span>${q.n}<small>${q.t}</small></div><button class="off" data-do="adsoff">Ads off</button><button class="sm" data-game="${q.id}">Play</button>`;
@@ -1927,19 +1928,19 @@ function boot() {
   P('pointerdown', e => { wake(); pDown(e.pointerId, ...toV(e)); }); P('pointermove', e => pMove(e.pointerId, ...toV(e))); P('pointerup', e => pUp(e.pointerId)); P('pointercancel', e => pUp(e.pointerId));
   for (const n of ['touchstart', 'touchmove', 'gesturestart', 'contextmenu']) cv.addEventListener(n, e => e.preventDefault(), { passive: false }); document.addEventListener('gesturestart', e => e.preventDefault()); document.addEventListener('dblclick', e => e.preventDefault());
   addEventListener('resize', () => { layout(); placePause(); }); document.addEventListener('visibilitychange', () => { if (document.hidden) { pause(); saveNow(); } });
-  if (AM.on) native('al' + liveAds()); drawHome(true); requestAnimationFrame(frame); if (window.__SELFTEST) selfTest();
+  if (AM.on) { native('al' + liveAds()); const ob = new MutationObserver(() => DB.set.ads && Ads.bar()); for (const k of ['#sheet', '#modal', '#inter']) ob.observe($(k), { attributes: true, attributeFilter: ['hidden'] }); } drawHome(true); requestAnimationFrame(frame); if (window.__SELFTEST) selfTest();
 }
 
 /* Run on a simulated iPhone by the build: plays every game with bots, reports problems, then poses for photos. */
 async function selfTest() {
-  const log = s => native('z' + s), rest = ms => new Promise(r => setTimeout(r, ms)), shot = async (n, ms = 5500) => { log('SHOT ' + n); await rest(ms); }; window.onerror = (m, u, l) => log('ERROR ' + m + ' line ' + l); let bad = 0; await rest(2500); await shot('01-home');
+  const log = s => native('z' + s), rest = ms => new Promise(r => setTimeout(r, ms)), shot = async (n, ms = 13000) => { log('SHOT ' + n); await rest(ms); }; window.onerror = (m, u, l) => log('ERROR ' + m + ' line ' + l); let bad = 0; await rest(2500); await shot('01-home');
   const end = onMatchEnd; onMatchEnd = () => { };
   for (const q of GAMES) for (const n of new Set([q.p[0], q.p[1]])) { try { QUIET = true; AIT = .05; startMatch(q, range(4, i => i < n ? 'b' : '-'), { lv: 2, spd: 1, rounds: 1, o: cfgOf(q).o }); paused = true; const t = now(); for (let f = 0; f < 60 * 240 && !M.over && now() - t < 1200; f++) { step(1 / 60); if (f % 60 === 0) render(); } render(); } catch (e) { bad++; log('ERROR ' + q.id + ' ' + n + ' ' + (e && e.message)); } await rest(0); }
   log('SELFTEST games=' + GAMES.length + ' errors=' + bad); QUIET = false; AIT = 1; onMatchEnd = end; M = null; paused = false; toHome();
-  const go = async (id, seats, ms = 9000) => { DB.seats = seats; play(BY[id], { ...cfgOf(BY[id]), rounds: 1 }); await rest(ms - 5500 > 0 ? ms - 5500 : 0); await shot('g-' + id); shut(); };
-  await go('blast', ['h', 'b', 'b', 'b']); await go('chess', ['h', 'b', '-', '-'], 6500); await go('gems', ['h', 'h', 'h', 'h']); await go('eights', ['h', 'b', 'b', '-'], 7000); await go('hills', ['h', 'b', 'b', 'b'], 7000); await go('trivia', ['h', 'h', '-', '-']); toHome();
-  openSheet(BY.blast); await shot('sheet'); closeSheet(); settings(); await shot('settings'); styles(); await shot('styles'); openParty(); await shot('party'); shut();
-  for (let i = 0; i < 25 && !AM.h; i++) await rest(2000); log('BANNER height=' + AM.h); await shot('banner'); if (AM.on) { Ads.reward(ok => log('REWARD earned=' + ok)); await rest(9000); await shot('reward'); await shot('reward2', 9000); } log('SHOTS done');
+  const go = async (id, seats) => { DB.seats = seats; play(BY[id], { ...cfgOf(BY[id]), rounds: 1 }); await rest(3500); await shot('g-' + id); shut(); };
+  await go('gems', ['h', 'h', 'h', 'h']); await go('soccer', ['h', 'b', 'b', 'b']); await go('trivia', ['h', 'h', '-', '-']); DB.seats = ['h', 'b', '-', '-']; toHome();
+  for (let i = 0; i < 25 && !AM.h; i++) await rest(2000); log('BANNER height=' + AM.h); await shot('banner'); openSheet(BY.blast); await shot('sheet'); closeSheet(); settings(); await shot('settings'); styles(); await shot('styles'); shut();
+  if (AM.on) { let got = 0; Ads.reward(ok => { got = 1; log('REWARD earned=' + ok); }); for (let i = 0; i < 40 && !got; i++) await rest(1500); await shot('after-reward'); } log('SHOTS done');
 }
 
 boot();

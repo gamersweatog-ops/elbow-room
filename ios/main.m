@@ -34,7 +34,8 @@ static NSString *const kSave = @"elbowroom.save";
 @property (nonatomic, weak) WKWebView *web;
 @property (nonatomic, strong) GADBannerView *banner;
 @property (nonatomic, strong) GADRewardedAd *reward;
-@property (nonatomic) BOOL asked, started, live, wantBanner, loadingReward, wantReward, earned;
+@property (nonatomic, strong) NSDate *bannerTried;
+@property (nonatomic) BOOL asked, started, live, wantBanner, bannerOK, loadingReward, wantReward, earned;
 @end
 @implementation Ads
 - (void)tell:(NSString *)json { [self.web evaluateJavaScript:[NSString stringWithFormat:@"window.ElbowNative&&ElbowNative(%@)", json] completionHandler:nil]; }
@@ -81,13 +82,15 @@ static NSString *const kSave = @"elbowroom.save";
       [b.bottomAnchor constraintEqualToAnchor:self.host.view.safeAreaLayoutGuide.bottomAnchor],
       [b.centerXAnchor constraintEqualToAnchor:self.host.view.centerXAnchor] ]];
     self.banner = b;
+    self.bannerTried = [NSDate date];
     [b loadRequest:[GADRequest request]];
-  } else if (self.banner.responseInfo) { self.banner.hidden = NO; [self tell:@"{banner:50}"]; }
+  } else if (self.bannerOK) { self.banner.hidden = NO; [self tell:@"{banner:50}"]; }
+  else if (-[self.bannerTried timeIntervalSinceNow] > 30) { self.bannerTried = [NSDate date]; [self.banner loadRequest:[GADRequest request]]; }  // offline last time: try again
 }
 - (void)hideBanner { self.wantBanner = NO; self.banner.hidden = YES; }
-- (void)dropAds { self.wantBanner = NO; [self.banner removeFromSuperview]; self.banner = nil; self.reward = nil; }
-- (void)bannerViewDidReceiveAd:(GADBannerView *)b { b.hidden = !self.wantBanner; if (self.wantBanner) [self tell:@"{banner:50}"]; NSLog(@"ELBOW banner loaded"); }
-- (void)bannerView:(GADBannerView *)b didFailToReceiveAdWithError:(NSError *)e { b.hidden = YES; [self tell:@"{banner:0}"]; NSLog(@"ELBOW banner failed %@", e.localizedDescription); }
+- (void)dropAds { self.wantBanner = NO; self.bannerOK = NO; [self.banner removeFromSuperview]; self.banner = nil; self.reward = nil; }
+- (void)bannerViewDidReceiveAd:(GADBannerView *)b { self.bannerOK = YES; b.hidden = !self.wantBanner; if (self.wantBanner) [self tell:@"{banner:50}"]; NSLog(@"ELBOW banner loaded"); }
+- (void)bannerView:(GADBannerView *)b didFailToReceiveAdWithError:(NSError *)e { self.bannerOK = NO; b.hidden = YES; [self tell:@"{banner:0}"]; NSLog(@"ELBOW banner failed %@", e.localizedDescription); }
 
 - (void)loadReward {
   if (!self.started || self.reward || self.loadingReward) return;
@@ -114,7 +117,11 @@ static NSString *const kSave = @"elbowroom.save";
   }
   self.wantReward = NO; self.earned = NO;
   __weak Ads *me = self;
-  [self.reward presentFromRootViewController:self.host userDidEarnRewardHandler:^{ me.earned = YES; }];
+  [self.reward presentFromRootViewController:self.host userDidEarnRewardHandler:^{
+    me.earned = YES;
+    if ([NSProcessInfo.processInfo.environment objectForKey:@"ELBOW_SELFTEST"])  // nobody is there to tap Close in the automatic test
+      dispatch_after(dispatch_time(DISPATCH_TIME_NOW, 2 * NSEC_PER_SEC), dispatch_get_main_queue(), ^{ [me.host dismissViewControllerAnimated:NO completion:nil]; });
+  }];
 }
 - (void)adDidDismissFullScreenContent:(id<GADFullScreenPresentingAd>)ad { self.reward = nil; [self tell:self.earned ? @"{reward:'earned'}" : @"{reward:'closed'}"]; [self loadReward]; }
 - (void)ad:(id<GADFullScreenPresentingAd>)ad didFailToPresentFullScreenContentWithError:(NSError *)e { self.reward = nil; [self tell:@"{reward:'none'}"]; [self loadReward]; }
