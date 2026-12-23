@@ -12,6 +12,7 @@ jobs:
     strategy: { fail-fast: false, matrix: { os: [macos-26, macos-26-intel] } }
     runs-on: ${{ matrix.os }}
     timeout-minutes: 60
+    continue-on-error: true  # a spare Mac that never gets a turn is not a failed build; the job below decides
     env: { GH_TOKEN: "${{ github.token }}", CLAIM: "claim-${{ github.run_id }}-${{ github.run_attempt }}" }
     steps:
       - name: Claim this build
@@ -61,3 +62,15 @@ jobs:
           cd out && git init -q -b builds && git add -A && git -c user.name=build -c user.email=build@users.noreply.github.com commit -qm "Build ${GITHUB_SHA::7}"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" builds
           gh api -X DELETE "repos/$GITHUB_REPOSITORY/git/refs/tags/$CLAIM" >/dev/null 2>&1 || true
+  result:
+    # Red only when the Mac that did the work had a problem
+    needs: build
+    if: always()
+    runs-on: ubuntu-latest
+    env: { GH_TOKEN: "${{ github.token }}" }
+    steps:
+      - name: Check the finished build
+        run: |
+          msg=$(gh api "repos/$GITHUB_REPOSITORY/commits/builds" --jq .commit.message); echo "Newest build: $msg"
+          case "$msg" in *"${GITHUB_SHA:0:7}"*) ;; *) echo "No finished build for this change"; exit 1;; esac
+          gh api "repos/$GITHUB_REPOSITORY/contents/selftest.log?ref=builds" -H "Accept: application/vnd.github.raw" | grep -a "SELFTEST games=.* errors=0"
