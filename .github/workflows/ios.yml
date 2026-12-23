@@ -24,9 +24,12 @@ jobs:
         if: steps.claim.outputs.go == 'yes'
         run: |
           xcodebuild -version
-          brew install xcodegen >/dev/null 2>&1
-          xcodegen generate
+          # the ready-made XcodeGen takes seconds; Homebrew is the fallback
+          (curl -fsSL -o "$RUNNER_TEMP/xg.zip" https://github.com/yonaskolb/XcodeGen/releases/latest/download/xcodegen.zip && unzip -q "$RUNNER_TEMP/xg.zip" -d "$RUNNER_TEMP/xg" && "$RUNNER_TEMP/xg/xcodegen/bin/xcodegen" --version && echo "$RUNNER_TEMP/xg/xcodegen/bin" >> "$GITHUB_PATH" && echo "XG=$RUNNER_TEMP/xg/xcodegen/bin/xcodegen" >> "$GITHUB_ENV") || (brew install xcodegen >/dev/null 2>&1 && echo "XG=xcodegen" >> "$GITHUB_ENV")
           mkdir -p out/shots
+      - name: Generate it
+        if: steps.claim.outputs.go == 'yes'
+        run: $XG generate
       - name: Build for iPhone and pack the .ipa
         if: steps.claim.outputs.go == 'yes'
         run: |
@@ -44,7 +47,7 @@ jobs:
           xcrun simctl boot $UDID; xcrun simctl bootstatus $UDID -b >/dev/null
           xcrun simctl install $UDID dd/Build/Products/Debug-iphonesimulator/ElbowRoom.app
           (SIMCTL_CHILD_ELBOW_SELFTEST=1 xcrun simctl launch --console-pty $UDID com.gamersweatog.elbowroom > out/selftest.log 2>&1 &)
-          last=""; for i in $(seq 1 700); do
+          last=""; end=$((SECONDS + 420)); while [ $SECONDS -lt $end ]; do
             now=$( (grep -a "ELBOW SHOT " out/selftest.log || true) | tail -1 | sed 's/.*ELBOW SHOT //' | tr -d '\r')
             if [ -n "$now" ] && [ "$now" != "$last" ]; then last="$now"; sleep 1; xcrun simctl io $UDID screenshot "out/shots/$now.png" >/dev/null 2>&1 || true; fi
             grep -aq "SHOTS done" out/selftest.log && break; sleep 0.6

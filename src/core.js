@@ -143,7 +143,7 @@ const API = {
 };
 function newRound() {
   Object.assign(M, { t: 0, over: false, won: [], tl: null, timers: [], parts: [], shk: 0, msg: '', msgT: 0, elim: false, turn: 0, bz: 0, bw: 0, veil: false, seen: -1, solo: null });
-  for (const p of M.P) Object.assign(p, { pts: 0, alive: true, hold: false, sx: 0, sy: 0, dir: 0, bt: undefined, outAt: 0, ptr: null, pad: null });
+  for (const p of M.P) Object.assign(p, { pts: 0, alive: true, hold: false, sx: 0, sy: 0, dir: 0, bt: undefined, outAt: 0, ptr: null, pad: null, kd: (p.kd || []).map(() => 0) });
   HIT = []; const rt = realtime(M.game); M.cd = rt ? (M.round ? 1.3 : 3) : .35; M.lastBeep = 9;
   M.act = M.game.f(M) || {}; if (M.game.k === 'table') { M.turn = M.act.first !== undefined ? M.act.first : M.round % M.n; M.turn = (M.turn - 1 + M.n) % M.n; M.next(); }
 }
@@ -175,17 +175,61 @@ function layout(fresh) {
   if (!M || !fresh) return;
   const pr = document.getElementById('safe'), cs = pr && getComputedStyle(pr); ST = cs ? (parseFloat(cs.paddingTop) || 0) / SC : 0; SB = cs ? (parseFloat(cs.paddingBottom) || 0) / SC : 0; ST = max(ST, 8); SB = max(SB, 8);
   const k = M.game.k, av = VH - ST - SB;
-  if (k === 'arena') { const sd = M.game.side, ah = sd ? clamp(av - 172, 330, 600) : clamp(av - 2 * 88, 330, 600); M.strip = sd ? av - ah - 46 : (av - ah) / 2; M.W = 384; M.H = ah; M.ax = 8; M.ay = ST + (sd ? 46 : M.strip); }
+  if (k === 'arena') { // sT and sB: the strips above and below the arena that hold names and buttons
+    const one = M.game.side || M.hum <= 1, want = M.game.ctl === 'touch' ? 40 : (one ? 142 : 114) * BK();
+    const ah = clamp(one ? av - 48 - (M.hum ? want : 48) : av - 2 * want, 330, 600); M.sT = one ? 48 : (av - ah) / 2; M.sB = av - ah - M.sT; M.W = 384; M.H = ah; M.ax = 8; M.ay = ST + M.sT;
+    const H = M.P.filter(p => !p.bot), n = H.length, bot = VH - SB - M.sB / 2, top = ST + M.sT / 2;
+    for (const p of H) { const w = 400 / n, f = flipSeat(p); p.cr = M.game.side ? { x: w * (p.h + .5), y: bot, w: w - 8, h: M.sB - 6, f } : { x: n <= 2 || n === 3 && p.h === 2 ? 200 : p.h % 2 ? 300 : 100, y: f ? top : bot, w: n <= 2 || n === 3 && p.h === 2 ? 388 : 190, h: (f ? M.sT : M.sB) - 6, f }; setKeys(p, 28); }
+  }
   else if (k === 'split') { M.W = VW; M.H = VH; M.ax = M.ay = 0; panels(); }
   else { M.W = 400; M.ax = 0; M.ay = ST + 62; M.H = av - 62 - 34; }
 }
+/* ---------- big on-screen buttons ----------
+   Each person has a patch of screen on their own edge (p.cr). Inside it 0,0 is the middle and up is away from the player, so far-side seats just turn round.
+   Keys: '<' '>' '^' 'v' are arrows, '@' is a turn arrow, anything else is a word. */
+const KEYS = q => q.keys || (q.ctl === 'lr' ? ['<', '>'] : q.ctl === 'swipe' ? ['<', '^', 'v', '>'] : q.b ? [q.b] : null);
+const BK = () => [.8, 1, 1.24][DB.set.btn === undefined ? 1 : DB.set.btn];
+function setKeys(p, top) {
+  const r = p.cr, K = KEYS(M.game), d = 8; p.ks = null; p.kd = []; if (!r || !K) return; const w = r.w, y0 = -r.h / 2 + top, h = r.h - top, n = K.length; p.kd = K.map(() => 0);
+  if (r.sides) p.ks = K.map((_, i) => i === 0 ? [-w / 2, y0, r.sides, h] : i === n - 1 ? [w / 2 - r.sides, y0, r.sides, h] : null);
+  else if (M.game.ctl === 'stick') { const kw = clamp(w * .36, min(w * .44, 58), 132); p.ks = [[w / 2 - kw, y0, kw, h]]; }
+  else if (M.game.ctl === 'swipe' && h > 84) { const kw = min(112, (w - 2 * d) / 3), kh = (h - 6) / 2; p.ks = [[-kw * 1.5 - d, kh + 6], [-kw / 2, 0], [-kw / 2, kh + 6], [kw / 2 + d, kh + 6]].map(([x, y]) => [x, y0 + y, kw, kh]); }
+  else { const kw = (w - d * (n - 1)) / n; p.ks = K.map((_, i) => [-w / 2 + i * (kw + d), y0, kw, h]); }
+}
+// The key under a finger, or the closest one when the finger is a little off
+function keyAt(p, x, y) {
+  const r = p.cr; if (!r || !p.ks) return -1; const q = r.f ? -1 : 1, u = (x - r.x) * q, v = (y - r.y) * q; if (abs(u) > r.w / 2 + 16 || abs(v) > r.h / 2 + 16) return -1;
+  let b = -1, bd = M.game.ctl === 'stick' ? 9 : 30; p.ks.forEach((k, i) => { if (!k) return; const d = hypot(max(k[0] - u, 0, u - k[0] - k[2]), max(k[1] - v, 0, v - k[1] - k[3])); if (d < bd) { bd = d; b = i; } }); return b;
+}
+const DIRS = { '<': [-1, 0], '>': [1, 0], '^': [0, -1], 'v': [0, 1] };
+function icon(k, x, y, r, c) {
+  const d = DIRS[k]; if (d) return poly([[x + d[0] * r, y + d[1] * r], [x - d[0] * r * .62 - d[1] * r * .95, y - d[1] * r * .62 - d[0] * r * .95], [x - d[0] * r * .62 + d[1] * r * .95, y - d[1] * r * .62 + d[0] * r * .95]], c, c, r * .22);
+  if (k === '*') { cir(x, y, r * .95, 0, c, r * .26); cir(x, y, r * .34, c); return; }
+  arc(x, y, r * .72, -PI * .05, PI * 1.45, c, r * .3); const a = PI * 1.45, X = x + cos(a) * r * .72, Y = y + sin(a) * r * .72; poly([[X + r * .62, Y + r * .1], [X - r * .18, Y - r * .5], [X - r * .08, Y + r * .55]], c);
+}
+function keycap(k, x, y, w, h, c, on, live) {
+  const r = min(24, h * .34, w * .34), e = min(7, h * .1), dy = on ? e - 1 : 0, tc = c === 2 ? INK : WHITE; alpha(live ? 1 : .4, () => {
+    rr(x, y + e, w, h - e, r, PD[c]); rr(x, y + dy, w, h - e, r, PC[c]); if (!on) rr(x + 5, y + 4, w - 10, min((h - e) * .42, 40), r * .8, lite(.13)); const cx = x + w / 2, cy = y + dy + (h - e) / 2;
+    if (w < 74) k = { Jump: '^', Fire: '*' }[k] || k; if (DIRS[k] || k === '@' || k === '*') icon(k, cx, cy, clamp(min(w, h) * .27, 11, 30), tc); else { const z = clamp(h * .4, 18, 42); txf(k, cx, cy, z, w - 18, tc, 'center', 400, BIG); }
+  });
+}
+function drawKeys(p) { const r = p.cr, K = KEYS(M.game); if (!r || !p.ks) return; at(r.x, r.y, r.f ? PI : 0, () => p.ks.forEach((k, i) => k && keycap(K[i], k[0], k[1], k[2], k[3], p.c, p.kd[i] > 0, p.alive || M.act.ghost))); }
+
 // Split-screen panels. People get equal panels facing their own edge; bots get small ones.
 function panels() {
   const [dw, dh] = M.game.size || [200, 240], HD = 26, hm = M.P.filter(p => !p.bot), bt = M.P.filter(p => p.bot), nh = hm.length, nb = bt.length, e = max(ST, SB);
-  const put = (p, cx, cy, w, h, rot, cap = 9) => { const s = min(w / (dw + 8), h / (dh + HD + 8), cap); p.pan = { s, rot, cx, cy, dw, dh, HD }; };
+  const put = (p, cx, cy, w, h, rot, cap = 9) => {
+    const W0 = dw + 8, H0 = dh + HD + 8, q = rot ? -1 : 1, K = !p.bot && KEYS(M.game); let s = min(w / W0, h / H0, cap); p.cr = null;
+    if (K) { // keys go under the panel, or beside it when that keeps the game bigger
+      const bh = clamp(h * .2, 62, 104) * BK(), sw = (K.length > 1 ? 64 : 104) * BK(), a = min(w / W0, (h - bh - 6) / H0), b = min((w - (sw + 6) * (K.length > 1 ? 2 : 1)) / W0, h / H0);
+      if (b > a * 1.06 && !(K.length > 3)) { s = b; if (K.length > 1) p.cr = { x: cx, y: cy, w: W0 * s + 2 * (sw + 6), h: H0 * s, f: !!rot, sides: sw }; else { const bw = min(w - W0 * s - 6, 150), t = W0 * s + 6 + bw; p.cr = { x: cx + q * (t - bw) / 2, y: cy, w: bw, h: H0 * s, f: !!rot }; cx -= q * (t - W0 * s) / 2; } }
+      else { s = a; const kh = min(h - H0 * s - 6, 128 * BK()), t = H0 * s + 6 + kh; p.cr = { x: cx, y: cy + q * (t - kh) / 2, w: min(w, max(W0 * s, 350)), h: kh, f: !!rot }; cy -= q * (t - H0 * s) / 2; }
+    }
+    const mid = nh > 2 && !p.bot && w < 300 ? 24 / s : 0, L_ = (cx > 200) !== !!rot; p.pan = { s, rot, cx, cy, dw, dh, HD, pl: L_ ? mid : 0, pr: L_ ? 0 : mid }; if (p.cr) setKeys(p, 0); // pl, pr: header space kept free for the pause button
+  };
   if (nh <= 1) {
-    const top = ST + (nh ? 34 : 0), bot = VH - SB - 4, sh = nb ? clamp((bot - top) * .27, 110, 190) : 0;
-    if (nh) { const h = bot - top - sh - (nb ? 6 : 0); put(hm[0], 200, bot - h / 2, 392, h, 0); bt.forEach((p, i) => put(p, 400 / nb * (i + .5), top + sh / 2, 400 / nb - 6, sh, 0)); }
+    const top = ST + (nh ? nb ? 2 : 46 : 0), bot = VH - SB - 4, x0 = nh ? 50 : 0, sh = nb ? clamp((bot - top) * .25, 110, 176) : 0;
+    if (nh) { const h = bot - top - sh - (nb ? 6 : 0); put(hm[0], 200, bot - h / 2, 392, h, 0); bt.forEach((p, i) => put(p, x0 + (400 - x0) / nb * (i + .5), top + sh / 2, (400 - x0) / nb - 6, sh, 0)); }
     else bt.forEach((p, i) => { const two = nb > 2, r = nb === 1 ? 0 : two ? floor(i / 2) : i, rows = nb === 1 ? 1 : 2, h = (bot - top) / rows; put(p, two ? 100 + i % 2 * 200 : 200, top + h * (r + .5), two ? 194 : 392, h - 6, 0); });
   } else if (nh === 2 && nb) {
     const sh = 116, h = (VH - sh) / 2 - e - 8; put(hm[0], 200, VH / 2 + sh / 2 + 4 + h / 2, 392, h, 0); put(hm[1], 200, VH / 2 - sh / 2 - 4 - h / 2, 392, h, PI); bt.forEach((p, i) => put(p, nb === 1 ? 110 : i ? 310 : 90, VH / 2, 150, sh, 0));
@@ -203,13 +247,19 @@ const flipSeat = p => M.hum > 1 && !M.game.side && (M.hum === 2 ? p.h === 1 : p.
 /* ---------- touch input ---------- */
 const PT = {};
 const toV = e => [(e.clientX - OX) / SC, (e.clientY - OY) / SC];
+function setDir(p, k) { p.dir = k === 0 ? -1 : k === 1 ? 1 : 0; }
 function pDown(id, x, y) {
   if (!M || paused || M.cd > 0 || M.over) return; const k = M.game.k, h = M.act, ctl = M.game.ctl;
-  if (k === 'arena') {
+  if (k === 'arena' || k === 'split' && KEYS(M.game)) {
     if (ctl === 'touch') return h.touch(x - M.ax, y - M.ay);
-    const p = zone(x, y); if (!p || !p.alive && !h.ghost) return; PT[id] = { p, ox: x, oy: y, x, y, t: now() };
-    p.ptr = id; p.hold = true; p.pad = [x, y]; const f = flipSeat(p), H = M.hum, cx = M.game.side ? 400 / H * (p.h + .5) : H <= 2 ? 200 : H === 3 && p.h === 2 ? 200 : x < 200 ? 100 : 300; p.dir = (x < cx ? -1 : 1) * (f ? -1 : 1);
-    h.tap && h.tap(p, x - M.ax, y - M.ay);
+    const p = zone(x, y); if (!p || !p.alive && !h.ghost) return; let i = keyAt(p, x, y); const K = p.ks ? p.ks.length : 0; // anywhere on your side counts as your button
+    if (i < 0 && ctl === 'lr') { const r = k === 'split' ? { x: p.pan.cx, f: p.cr.f } : p.cr; i = (x < r.x) !== r.f ? 0 : 1; } if (i < 0 && K === 1 && ctl !== 'stick') i = 0; if (i < 0 && K === 3) i = 1;
+    const q = PT[id] = { p, ox: x, oy: y, x, y, t: now(), k: i }; if (i >= 0) p.kd[i]++;
+    if (ctl === 'stick' && i >= 0) { h.key && h.key(p, i, 1); return; }
+    if (ctl === 'swipe' && i >= 0) { const d = DIRS[KEYS(M.game)[i]], f = p.cr.f && k === 'arena' ? -1 : 1; h.swipe(p, d[0] * f, d[1] * f); return; }
+    if (M.game.keys) { h.key(p, i, 1); return; }
+    p.ptr = id; p.hold = true; p.pad = [x, y]; p.fx = (x - p.cr.x) * (p.cr.f ? -1 : 1); if (ctl === 'lr') setDir(p, i);
+    if (k === 'arena') h.tap && h.tap(p, x - M.ax, y - M.ay); else h.tap && h.tap(p, p.pan.dw / 2, p.pan.dh / 2);
   } else if (k === 'split') { for (const p of M.P) if (!p.bot && p.alive) { const [u, v] = toPan(p, x, y), a = p.pan; if (u > -12 && u < a.dw + 12 && v > -HDPAD && v < a.dh + 14) { PT[id] = { p, ox: u, oy: v, x: u, y: v, t: now() }; p.hold = true; h.tap && h.tap(p, u, v); return; } } }
   else {
     const u = x - M.ax, v = y - M.ay; if (M.veil) { M.veil = false; M.seen = M.turn; snd('tap'); return; }
@@ -219,18 +269,26 @@ function pDown(id, x, y) {
 }
 const HDPAD = 26;
 function pMove(id, x, y) {
-  const q = PT[id]; if (!q || !M || paused) return; const h = M.act, k = M.game.k;
-  if (k === 'arena') {
-    const p = q.p, dx = x - q.x, dy = y - q.y; q.x = x; q.y = y; let vx = x - q.ox, vy = y - q.oy; const d = hypot(vx, vy), mx = 38; if (d > mx) { q.ox = x - vx / d * mx; q.oy = y - vy / d * mx; vx *= mx / d; vy *= mx / d; }
-    p.pad = [q.ox, q.oy]; const u = d < 5 ? 0 : 1 / mx; p.sx = vx * u; p.sy = vy * u; h.drag && p.alive && h.drag(p, dx, dy);
+  const q = PT[id]; if (!q || !M || paused) return; const h = M.act, k = M.game.k, ctl = M.game.ctl;
+  if (k === 'arena' || k === 'split' && KEYS(M.game)) {
+    const p = q.p, dx = x - q.x, dy = y - q.y; q.x = x; q.y = y;
+    if (q.k >= 0 && (ctl === 'lr' || ctl === 'swipe')) { // a thumb may slide from one arrow to the next
+      const i = keyAt(p, x, y); if (i >= 0 && i !== q.k) { p.kd[q.k]--; p.kd[i]++; q.k = i; if (ctl === 'lr') setDir(p, i); else if (p.alive) { const d = DIRS[KEYS(M.game)[i]], f = p.cr.f && k === 'arena' ? -1 : 1; h.swipe(p, d[0] * f, d[1] * f); } } return;
+    }
+    if (M.game.keys || ctl === 'stick' && q.k >= 0) return;
+    let vx = x - q.ox, vy = y - q.oy; const d = hypot(vx, vy), mx = 38; if (d > mx) { q.ox = x - vx / d * mx; q.oy = y - vy / d * mx; vx *= mx / d; vy *= mx / d; }
+    p.pad = [q.ox, q.oy]; p.fx = (x - p.cr.x) * (p.cr.f ? -1 : 1); const u = d < 5 ? 0 : 1 / mx; p.sx = vx * u; p.sy = vy * u; h.drag && p.alive && h.drag(p, dx, dy);
     if (h.swipe && d > 20) { q.ox = x; q.oy = y; abs(vx) > abs(vy) ? h.swipe(p, sign(vx), 0) : h.swipe(p, 0, sign(vy)); }
   } else if (k === 'split') { const [u, v] = toPan(q.p, x, y); if (q.p.alive && h.move) h.move(q.p, u, v, u - q.x, v - q.y); q.x = u; q.y = v; if (h.swipe && q.p.alive && !q.sw) { const a = u - q.ox, b = v - q.oy; if (hypot(a, b) > 16) { q.sw = !h.multi; q.ox = u; q.oy = v; abs(a) > abs(b) ? h.swipe(q.p, sign(a), 0) : h.swipe(q.p, 0, sign(b)); } } }
   else { q.x = x - M.ax; q.y = y - M.ay; h.pm && h.pm(q.x, q.y); }
 }
 function pUp(id) {
-  const q = PT[id]; delete PT[id]; if (!q || !M) return; const h = M.act, k = M.game.k;
-  if (k === 'arena') { const p = q.p; if (p.ptr === id) { p.hold = false; p.sx = p.sy = p.dir = 0; p.ptr = null; p.pad = null; h.rel && p.alive && h.rel(p, now() - q.t, hypot(q.x - q.ox, q.y - q.oy)); } }
-  else if (k === 'split') { q.p.hold = false; h.rel && q.p.alive && h.rel(q.p, q.x, q.y, now() - q.t); }
+  const q = PT[id]; delete PT[id]; if (!q || !M) return; const h = M.act, k = M.game.k, ctl = M.game.ctl;
+  if (k === 'arena' || k === 'split' && KEYS(M.game)) {
+    const p = q.p; if (q.k >= 0 && p.kd[q.k] > 0) p.kd[q.k]--; if (M.game.keys || ctl === 'stick' && q.k >= 0) { h.key && q.k >= 0 && h.key(p, q.k, 0); return; }
+    if (ctl === 'lr' && (p.kd[0] || p.kd[1])) { setDir(p, p.kd[0] ? 0 : 1); if (p.ptr === id) p.ptr = null; return; } // the other thumb is still down
+    if (p.ptr === id || p.ptr === null) { p.hold = false; p.sx = p.sy = p.dir = 0; p.ptr = null; p.pad = null; h.rel && p.alive && (k === 'arena' ? h.rel(p, now() - q.t, hypot(q.x - q.ox, q.y - q.oy)) : h.rel(p, p.pan.dw / 2, p.pan.dh / 2, now() - q.t)); }
+  } else if (k === 'split') { q.p.hold = false; h.rel && q.p.alive && h.rel(q.p, q.x, q.y, now() - q.t); }
   else h.pu && !M.over && h.pu(q.x, q.y);
 }
 
@@ -251,8 +309,8 @@ function render() {
   HIT = []; const k = game.k;
   if (k === 'arena') {
     const H = M.P.filter(p => !p.bot); g.save(); g.translate(M.ax, M.ay); g.beginPath(); g.rect(-M.ax, -4, 400, M.H + 8); g.clip(); M.act.draw(); drawParts(); g.restore();
-    strips(H); if (M.tl !== null) { const s = ceil(M.tl); pill(s, 200, M.ay + 18, 0); if (M.hum > 1 && !game.side) pill(s, 200, M.ay + M.H - 18, 0); }
-  } else if (k === 'split') { for (const p of M.P) inPan(p, () => panel(p)); if (M.act.over2) M.act.over2(); }
+    strips(H); if (M.tl !== null && !M.act.clock) { const s = ceil(M.tl); pill(s, 200, M.ay + 18, 0); if (M.hum > 1 && !game.side) pill(s, 200, M.ay + M.H - 18, 0); }
+  } else if (k === 'split') { for (const p of M.P) { inPan(p, () => panel(p)); if (!p.bot && p.cr) drawKeys(p); } if (M.act.over2) M.act.over2(); }
   else { g.save(); g.translate(M.ax, M.ay); M.act.draw(); drawParts(); g.restore(); chips(); if (M.veil) veil(); }
   if (M.msgT > 0 && M.msg) { const a = min(1, M.msgT * 3); alpha(a, () => { const w = min(380, tw(M.msg, 18) + 36), y = realtime(game) ? VH / 2 : VH - SB - 18; rr(200 - w / 2, y - 17, w, 34, 17, INK, lite(.25), 1.5); txf(M.msg, 200, y, 18, 350, WHITE); }); }
   if (M.cd > 0 && realtime(game)) countdown(); if (M.over) banner();
@@ -263,26 +321,31 @@ const pips = (p, x, y) => { if (M.rounds > 1) for (let i = 0; i < min(p.wins, 7)
 function badge(p, x, y, rot, s = 1) {
   at(x, y, rot, () => { alpha(p.alive ? 1 : .38, () => { const v = M.act.hud ? M.act.hud(p) : p.pts, show = v !== undefined && v !== null && v !== 0 || M.act.score, w = tw(p.name, 14); const T = (show ? max(w, tw(v, 24, 400, BIG)) : w) + 44; rr(-T / 2, -21, T, 42, 21, PC[p.c]); cir(-T / 2 + 21, 0, 14, WHITE); mark(p.c, -T / 2 + 21, 0, 6.5, PC[p.c]); const tc = p.c === 2 ? INK : WHITE, tx = -T / 2 + 40; if (show) { txt(p.name, tx, -10, 12, tc, 'left', 700); big(v, tx, 8, 20, tc, 'left'); } else txt(p.name, tx, 0, 15, tc, 'left'); }); pips(p, -20, 30); }, s);
 }
-function strips(H) {
-  const top = ST + M.strip / 2, bot = VH - SB - M.strip / 2, n = H.length, ctl = M.game.ctl;
-  if (M.game.side) { const w = 400 / max(1, n); for (const p of H) { const x = w * (p.h + .5); hint(p, x, bot, false, n, w - 8); badge(p, x, bot, 0, n > 2 ? .74 : .92); } const B = M.P.filter(p => p.bot); B.forEach((p, i) => badge(p, 36 + 364 / B.length * (i + .5), ST + 23, 0, .7)); }
-  else for (const p of H) { const x = n <= 2 ? 200 : n === 3 && p.h === 2 ? 200 : p.h % 2 ? 300 : 100, f = flipSeat(p); hint(p, x, f ? top : bot, f, n); badge(p, x, f ? top : bot, f ? PI : 0, .92); }
-  const B = M.game.side ? [] : M.P.filter(p => p.bot), bx = ctl === 'lr' ? 88 : 52; if (n <= 1) B.forEach((p, i) => badge(p, 400 / B.length * (i + .5), n ? top : i % 2 ? top : bot, 0, .8)); else B.forEach((p, i) => badge(p, i ? bx : 400 - bx, n === 2 ? (i ? bot : top) : top, 0, .62));
-  for (const p of H) if (p.pad && p.alive && ctl === 'stick') { cir(p.pad[0], p.pad[1], 34, lite(.1), lite(.5), 2); cir(p.pad[0] + p.sx * 30, p.pad[1] + p.sy * 30, 14, PC[p.c], WHITE, 2); }
+// One person's edge of the screen: name, wins and score in a row, then their controls
+function seat(p) {
+  const r = p.cr, w = r.w, h = r.h, ctl = M.game.ctl, y0 = -h / 2 + 28, H = h - 28, yc = y0 + H / 2, live = p.alive || M.act.ghost;
+  at(r.x, r.y, r.f ? PI : 0, () => {
+    alpha(live ? 1 : .45, () => { const v = M.act.hud ? M.act.hud(p) : p.pts, show = v !== undefined && v !== null && v !== '' && v !== 0 || M.act.score; tokC(p.c, -w / 2 + 14, -h / 2 + 11, 11); const slim = show && w < 130, nw = slim ? 0 : min(tw(p.name, 16), w * .4); if (!slim) txf(p.name, -w / 2 + 31, -h / 2 + 12, 16, w * .4, WHITE, 'left'); pips(p, -w / 2 + (slim ? 33 : 41) + nw, -h / 2 + 12); if (show) txf(v, w / 2 - 6, -h / 2 + 12, 24, max(30, w - 50 - nw - (M.rounds > 1 ? min(p.wins, 7) * 9 : 0)), WHITE, 'right', 400, BIG); }); // narrow seats drop the name, the colored mark says who it is
+    if (ctl === 'stick') { const x = p.ks ? -(p.ks[0][2] + 6) / 2 : 0, W = p.ks ? w - p.ks[0][2] - 6 : w, R_ = min(H * .46, 60, W * .46); alpha(p.pad ? .16 : .26, () => rr(x - W / 2, y0, W, H, 24, PC[p.c])); if (!p.pad) alpha(live ? 1 : .4, () => { cir(x, yc, R_, lite(.1), lite(.55), 3); for (const k in DIRS) icon(k, x + DIRS[k][0] * R_ * .74, yc + DIRS[k][1] * R_ * .74, R_ * .1, lite(.7)); cir(x, yc + 3, R_ * .46, PD[p.c]); cir(x, yc, R_ * .46, PC[p.c], WHITE, 2.5); }); }
+    else if (ctl === 'drag') { const x = p.pad ? clamp(p.fx || 0, -w / 2 + 52, w / 2 - 52) : 0, k = min(H, 74); rr(-w / 2, yc - k * .3, w, k * .6, k * .3, lite(.13)); keycap('', x - 52, yc - k / 2, 104, k, p.c, !!p.pad, live); icon('<', x - 24, yc - 3, 13, p.c === 2 ? INK : WHITE); icon('>', x + 24, yc - 3, 13, p.c === 2 ? INK : WHITE); }
+    else if (ctl === 'touch') alpha(.9, () => txf('Pop ' + CN[p.c].toLowerCase(), 0, -h / 2 + 12, 15, w * .4, WHITE));
+  }); drawKeys(p);
 }
-function hint(p, x, y, f, n, w0) {
-  const w = w0 || (n <= 2 ? 392 : n === 3 && p.h === 2 ? 392 : 194), h = M.strip - 8; if (h < 20) return; alpha(p.hold ? .5 : .22, () => rr(x - w / 2, y - h / 2, w, h, 20, PC[p.c]));
-  if (M.game.ctl === 'lr') { const o = w / 2 - 22; for (const s of [-1, 1]) { const on = p.hold && p.dir === s * (f ? -1 : 1), q = x + s * o; poly([[q + s * 9, y], [q - s * 6, y - 10], [q - s * 6, y + 10]], on ? WHITE : lite(.55)); } }
+function strips(H) {
+  const B = M.P.filter(p => p.bot), n = H.length, one = M.game.side || n <= 1, up = ST + M.sT / 2; for (const p of H) seat(p);
+  if (one) { const k = n ? 1 : 2, r = n ? [B] : [B.filter((_, i) => i % 2), B.filter((_, i) => !(i % 2))]; r.forEach((a, j) => a.forEach((p, i) => badge(p, 54 + 342 / a.length * (i + .5), j ? VH - SB - M.sB / 2 : up, 0, .82))); }
+  else B.forEach((p, i) => badge(p, 200, n === 2 && !i ? VH - SB - M.sB + 15 : ST + M.sT - 15, n === 2 && !i ? 0 : PI, .56)); // in the gap of the name row
+  for (const p of H) if (p.pad && p.alive && M.game.ctl === 'stick') { cir(p.pad[0], p.pad[1], 46, lite(.12), lite(.55), 3); cir(p.pad[0] + p.sx * 40, p.pad[1] + p.sy * 40, 21, PC[p.c], WHITE, 3); }
 }
 function panel(p) {
-  const a = p.pan, dark = !M.game.light, bw = 3 / a.s; rr(-4, -a.HD - 4, a.dw + 8, a.dh + a.HD + 8, 9, PC[p.c]); rr(-4 + bw, -1, a.dw + 8 - bw * 2, a.dh + 5 - bw, 7, dark ? NIGHT : WHITE);
-  const tc = p.c === 2 ? INK : WHITE; cir(10, -a.HD / 2 - 1, 8, WHITE); mark(p.c, 10, -a.HD / 2 - 1, 3.8, PC[p.c]); const v = M.act.hud ? M.act.hud(p) : p.pts; txt(p.name, 22, -a.HD / 2 - 1, 13, tc, 'left', 800); if (v !== undefined && v !== '') big(v, a.dw - (M.tl !== null ? 46 : 5), -a.HD / 2 - 1, 17, tc, 'right');
-  if (M.tl !== null) { rr(a.dw - 38, -a.HD + 3, 36, 18, 9, M.tl < 5 ? INK : shade(.3)); txt(ceil(M.tl), a.dw - 20, -a.HD / 2 - 1, 13, WHITE); } const nw = tw(p.name, 13); pips(p, 32 + nw, -a.HD / 2 - 1);
+  const a = p.pan, dark = !M.game.light, bw = 3 / a.s, y = -a.HD / 2 - 1, l = a.pl || 0, r = a.dw - (a.pr || 0); rr(-4, -a.HD - 4, a.dw + 8, a.dh + a.HD + 8, 9, PC[p.c]); rr(-4 + bw, -1, a.dw + 8 - bw * 2, a.dh + 5 - bw, 7, dark ? NIGHT : WHITE);
+  const tc = p.c === 2 ? INK : WHITE; cir(l + 10, y, 8, WHITE); mark(p.c, l + 10, y, 3.8, PC[p.c]); const v = M.act.hud ? M.act.hud(p) : p.pts; txt(p.name, l + 22, y, 13, tc, 'left', 800); if (v !== undefined && v !== '') big(v, r - (M.tl !== null ? 46 : 5), y, 17, tc, 'right');
+  if (M.tl !== null) { rr(r - 38, -a.HD + 3, 36, 18, 9, M.tl < 5 ? INK : shade(.3)); txt(ceil(M.tl), r - 20, y, 13, WHITE); } const nw = tw(p.name, 13); pips(p, l + 32 + nw, y);
   g.save(); g.beginPath(); g.rect(0, 0, a.dw, a.dh); g.clip(); M.act.draw(p); drawParts(p.i); if (!p.alive && !M.over) { box(0, 0, a.dw, a.dh, shade(.62)); big(p.note || 'Out', a.dw / 2, a.dh / 2, 30, WHITE); } g.restore();
 }
 function chips() {
-  const n = M.n, w = 362 / n, act = M.act; M.P.forEach((p, i) => { // the pause button has the first 38 units to itself
-    const on = M.turn === i && !M.over, x = 38 + i * w + 2, W = w - 5, y = ST + 4 + (M.n === 1 ? 0 : 0); rr(x, y, W, 46, 14, on ? PC[p.c] : (M.game.dark ? lite(.12) : WHITE)); if (!on) rr(x, y, W, 46, 14, 0, PC[p.c], 2); const tc = on ? (p.c === 2 ? INK : WHITE) : M.game.dark ? WHITE : INK, px = n > 3 ? 3 : 6;
+  const n = M.n, w = 350 / n, act = M.act; M.P.forEach((p, i) => { // the pause button has the first 50 units to itself
+    const on = M.turn === i && !M.over, x = 50 + i * w + 2, W = w - 5, y = ST + 4 + (M.n === 1 ? 0 : 0); rr(x, y, W, 46, 14, on ? PC[p.c] : (M.game.dark ? lite(.12) : WHITE)); if (!on) rr(x, y, W, 46, 14, 0, PC[p.c], 2); const tc = on ? (p.c === 2 ? INK : WHITE) : M.game.dark ? WHITE : INK, px = n > 3 ? 3 : 6;
     alpha(p.alive ? 1 : .4, () => { tokC(p.c, x + px + 13, y + 22, 11); if (on) cir(x + px + 13, y + 22, 13, 0, WHITE, 2); const v = act.hud ? act.hud(p) : undefined, tx = x + px + 29, mw = W - px - 33; if (v !== undefined && v !== '') { txf(p.name, tx, y + 14, 12, mw, tc, 'left', 700); txf(v, tx, y + 31, 17, mw, tc, 'left', 800); } else txf(p.name, tx, y + 23, 15, mw, tc, 'left'); });
     pips(p, x + 14, y + 52);
   });

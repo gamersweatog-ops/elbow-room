@@ -1,6 +1,6 @@
 /* Menus, set-up sheet, results, party mix, settings and the ads switch. */
 const $ = s => document.querySelector(s), esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-const CATS = [['act', 'Action'], ['ref', 'Reflex'], ['brd', 'Board'], ['crd', 'Cards and dice'], ['spt', 'Sports'], ['puz', 'Puzzle'], ['wrd', 'Brain and words']];
+const CATS = [['cls', 'Arcade classics'], ['act', 'Action'], ['ref', 'Reflex'], ['brd', 'Board'], ['crd', 'Cards and dice'], ['spt', 'Sports'], ['puz', 'Puzzle'], ['wrd', 'Brain and words']];
 const svg = (c, k = DB.set.pack in PACKS ? DB.set.pack : 'classic') => `<svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="${PACKS[k][1][c]}"/></svg>`;
 const STAR = on => `<svg viewBox="0 0 24 24" width="22" height="22" fill="${on ? '#FFB400' : 'none'}" stroke="#1B1835" stroke-width="2" stroke-linejoin="round"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.2 1.2-6.5L2.500 9.500l6.600-.9z"/></svg>`;
 const THUMBS = window.THUMBS || {};
@@ -81,7 +81,7 @@ function drawSheet() {
   ${Object.keys(q.o).map(k => `<div class="opt"><label>${k}</label>${seg('o:' + k, q.o[k], c.o[k])}</div>`).join('')}
   ${bots && !q.noai ? `<div class="opt"><label>AI level</label>${seg('lv', LV, c.lv)}</div>` : ''}${realtime(q) && !q.nospd ? `<div class="opt"><label>Speed</label>${seg('spd', SPD, c.spd)}</div>` : ''}
   ${!solo && (q.r || [1, 3, 5, 7]).length > 1 ? `<div class="opt"><label>Rounds</label>${seg('rounds', (q.r || [1, 3, 5, 7]).map(r => r === 1 ? 'Just 1' : 'Best of ' + r), c.rounds, q.r || [1, 3, 5, 7])}</div>` : ''}
-  <div class="stack"><button class="go red" data-do="play">Play</button><button class="go lite" data-do="close">Back</button></div></div>`; s.firstChild.scrollTop = y;
+  <div class="acts"><button class="go lite" data-do="close">Back</button><button class="go red" data-do="play">Play</button></div></div>`; s.firstChild.scrollTop = y;
   s.firstChild.style.animation = y || s.dataset.o ? 'none' : ''; s.dataset.o = 1;
 }
 const closeSheet = () => { const s = $('#sheet'); s.hidden = true; s.innerHTML = ''; delete s.dataset.o; };
@@ -92,8 +92,8 @@ function play(q, cfg) {
   $('#home').hidden = true; startMatch(q, DB.seats, c); Ads.bar(); $('#pz').hidden = false; placePause(); native('k1');
 }
 function placePause() {
-  if (!M) return; const p = $('#pz'), k = M.game.k; let x = 22, y = ST + 22; if (k === 'arena') { x = 20; y = M.hum > 1 && !M.game.side ? VH / 2 : ST + 20; } else if (k === 'split' && M.hum > 1) { x = 200; y = VH / 2; if (M.hum === 2 && M.n > 2) x = M.n === 4 ? 200 : 370; } else if (k !== 'split') { x = 20; y = ST + 27; }
-  p.style.left = OX + x * SC + 'px'; p.style.top = OY + y * SC + 'px'; p.style.transform = `translate(-50%,-50%) scale(${clamp(SC * .95, .8, 1.5)})`;
+  if (!M) return; const p = $('#pz'), k = M.game.k; let x = 25, y = ST + 20; if (k === 'arena') { y = M.hum > 1 && !M.game.side ? VH / 2 : ST + 24; } else if (k === 'split' && M.hum > 1) { x = 200; y = VH / 2; if (M.hum === 2 && M.n > 2) x = M.n === 4 ? 200 : 370; } else if (k !== 'split') y = ST + 27;
+  p.style.left = OX + x * SC + 'px'; p.style.top = OY + y * SC + 'px'; p.style.transform = `translate(-50%,-50%) scale(${clamp(SC * .98, .85, 1.6)})`;
 }
 function toHome() { M = null; paused = false; closeSheet(); for (const k in PT) delete PT[k]; $('#pz').hidden = true; $('#home').hidden = false; shut(); native('k0'); const b = $('#adbar'); b.innerHTML = ''; drawHome(); }
 const modal = h => { const d = $('#modal'); d.innerHTML = `<div class="card" role="dialog">${h}</div>`; d.hidden = false; };
@@ -122,7 +122,7 @@ onMatchEnd = () => {
 };
 
 /* ---------- party mix ---------- */
-let pset = { n: 5, k: ['act', 'ref', 'spt'] };
+let pset = { n: 5, k: ['cls', 'act', 'ref', 'spt'] };
 function openParty() { modal(`<div class="res" style="text-align:left"><h2>Party mix</h2><p>Random games back to back with one running score.</p></div><div class="opt"><label>How many games</label>${seg('pn', ['3', '5', '10', '20'], pset.n, [3, 5, 10, 20])}</div><div class="opt"><label>What kinds</label><div class="seg">${CATS.map(([k, n]) => `<button data-kind="${k}" class="${pset.k.includes(k) ? 'on' : ''}">${n}</button>`).join('')}</div></div><p class="note">Playing with ${seated() < 2 ? 'you and a bot' : seated() + ' players'}. Change that on the table first.</p><div class="stack"><button class="go red" data-do="startparty">Start the party</button><button class="go lite" data-do="shut">Back</button></div>`); }
 function startParty() { if (seated() < 2) DB.seats[1] = 'b'; const n = seated(); let a = GAMES.filter(q => pset.k.includes(q.c) && !q.long && n >= q.p[0] && n <= q.p[1] && q.p[1] > 1); if (!a.length) return say('No games fit that mix. Pick another kind.'); const l = []; while (l.length < pset.n) l.push(...shuf([...a])); party = { list: l.slice(0, pset.n), i: 0, score: {} }; DB.seats.forEach((s, c) => { if (s !== '-') party.score[c] = 0; }); nextParty(); }
 const nextParty = () => { const q = party.list[party.i], c = cfgOf(q); play(q, { ...c, rounds: 1 }); };
@@ -132,6 +132,7 @@ const sw = (k, n, d) => `<div class="li"><div>${n}${d ? `<small>${d}</small>` : 
 function settings() {
   modal(`<div class="res" style="text-align:left"><h2>Settings</h2></div>${sw('ads', 'Ads', 'A strip on the home screen and one between matches. Switch off to hide both.')}${AM.on === 1 ? sw('live', 'Live AdMob ads', 'Off shows Google’s test ads, which are safe to tap. On uses your real ad units: never tap your own.') : ''}${sw('snd', 'Sound', '')}${sw('hap', 'Vibration', '')}
   <div class="opt"><label>Names</label><div class="nm">${[0, 1, 2, 3].map(c => `<input class="c${c}" data-name="${c}" maxlength="10" value="${esc(DB.names[c])}" placeholder="${CN[c]}" aria-label="Name for ${CN[c]}">`).join('')}</div></div>
+  <div class="opt"><label>Button size in games</label>${seg('btn', ['Medium', 'Big', 'Huge'], DB.set.btn === undefined ? 1 : DB.set.btn)}</div>
   <div class="opt"><label>Usual AI level</label>${seg('dlv', LV, DB.lv)}</div>
   <p class="note">${DB.plays} matches played, ${DB.wins} won by people. ${GAMES.length} games, all offline. Fonts: Bagel Fat One and Gabarito, SIL Open Font License.</p>
   <div class="stack"><button class="go red" data-do="shut">Done</button><button class="go lite" data-do="wipe">Clear scores and stats</button></div>`);
@@ -150,7 +151,7 @@ document.addEventListener('click', e => {
   if (d.cat) { cat = d.cat; return drawHome(); } if (d.kind) { const i = pset.k.indexOf(d.kind); i < 0 ? pset.k.push(d.kind) : pset.k.length > 1 && pset.k.splice(i, 1); return openParty(); }
   if (d.sw) { DB.set[d.sw] = DB.set[d.sw] ? 0 : 1; t.classList.toggle('on', !!DB.set[d.sw]); t.setAttribute('aria-checked', !!DB.set[d.sw]); save(); if (d.sw === 'live') native('al' + liveAds()); if (d.sw === 'ads' && !M) drawHome(); return; }
   if (d.pack) return choosePack(d.pack);
-  if (d.set) { const v = +d.v, k = d.set; if (k === 'pn') { pset.n = v; return openParty(); } if (k === 'dlv') { DB.lv = v; save(); return settings(); } const c = DB.cfg[picked.id]; if (k.startsWith('o:')) c.o[k.slice(2)] = v; else c[k] = v; if (k === 'lv') DB.lv = v; save(); drawSheet(); }
+  if (d.set) { const v = +d.v, k = d.set; if (k === 'pn') { pset.n = v; return openParty(); } if (k === 'dlv') { DB.lv = v; save(); return settings(); } if (k === 'btn') { DB.set.btn = v; save(); return settings(); } const c = DB.cfg[picked.id]; if (k.startsWith('o:')) c.o[k.slice(2)] = v; else c[k] = v; if (k === 'lv') DB.lv = v; save(); drawSheet(); }
 });
 document.addEventListener('change', e => { const n = e.target.dataset && e.target.dataset.name; if (n !== undefined) { DB.names[n] = e.target.value.trim().slice(0, 10); save(); drawHome(); } });
 
@@ -171,7 +172,7 @@ async function selfTest() {
   for (const q of GAMES) for (const n of new Set([q.p[0], q.p[1]])) { try { QUIET = true; AIT = .05; startMatch(q, range(4, i => i < n ? 'b' : '-'), { lv: 2, spd: 1, rounds: 1, o: cfgOf(q).o }); paused = true; const t = now(); for (let f = 0; f < 60 * 240 && !M.over && now() - t < 1200; f++) { step(1 / 60); if (f % 60 === 0) render(); } render(); } catch (e) { bad++; log('ERROR ' + q.id + ' ' + n + ' ' + (e && e.message)); } await rest(0); }
   log('SELFTEST games=' + GAMES.length + ' errors=' + bad); QUIET = false; AIT = 1; onMatchEnd = end; M = null; paused = false; toHome();
   const go = async (id, seats) => { DB.seats = seats; play(BY[id], { ...cfgOf(BY[id]), rounds: 1 }); await rest(3500); await shot('g-' + id); shut(); };
-  await go('gems', ['h', 'h', 'h', 'h']); await go('soccer', ['h', 'b', 'b', 'b']); await go('trivia', ['h', 'h', '-', '-']); DB.seats = ['h', 'b', '-', '-']; toHome();
+  await go('whoops', ['h', 'h', 'b', 'b']); await go('slope', ['h', 'h', 'h', 'h']); await go('rooftop', ['h', 'b', '-', '-']); DB.seats = ['h', 'b', '-', '-']; toHome();
   for (let i = 0; i < 25 && !AM.h; i++) await rest(2000); log('BANNER height=' + AM.h); await shot('banner'); openSheet(BY.blast); await shot('sheet'); closeSheet(); settings(); await shot('settings'); styles(); await shot('styles'); shut();
   if (AM.on) { let got = 0; Ads.reward(ok => { got = 1; log('REWARD earned=' + ok); }); for (let i = 0; i < 40 && !got; i++) await rest(1500); await shot('after-reward'); } log('SHOTS done');
 }
