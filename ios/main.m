@@ -34,9 +34,9 @@ static NSString *const kSave = @"elbowroom.save";
 @property (nonatomic, weak) WKWebView *web;
 @property (nonatomic, strong) GADBannerView *banner;
 @property (nonatomic, strong) GADRewardedAd *reward;
-@property (nonatomic, strong) NSDate *bannerTried, *rewardAt;
+@property (nonatomic, strong) NSDate *bannerTried, *rewardAt, *rewardTried;
 @property (nonatomic) BOOL asked, started, live, off, wantBanner, bannerOK, loadingReward, wantReward, earned;
-@property (nonatomic) NSInteger bState, bCode, rState, rCode, tries, asks;  // states: 0 not asked, 1 loading, 2 ready, 3 failed, 4 needs a privacy choice
+@property (nonatomic) NSInteger bState, bCode, rState, rCode, tries, asks, turn;  // states: 0 not asked, 1 loading, 2 ready, 3 failed, 4 needs a privacy choice
 @end
 @implementation Ads
 - (void)tell:(NSString *)json { [self.web evaluateJavaScript:[NSString stringWithFormat:@"window.ElbowNative&&ElbowNative(%@)", json] completionHandler:nil]; }
@@ -100,7 +100,7 @@ static NSString *const kSave = @"elbowroom.save";
 
 - (void)loadReward {
   if (!self.started || self.reward || self.loadingReward) return;
-  self.loadingReward = YES; self.rState = 1;
+  self.loadingReward = YES; self.rState = 1; self.rewardTried = [NSDate date];
   BOOL live = self.live;
   __weak Ads *me = self;
   [GADRewardedAd loadWithAdUnitID:live ? kLiveReward : kTestReward request:[GADRequest request] completionHandler:^(GADRewardedAd *ad, NSError *error) {
@@ -124,10 +124,10 @@ static NSString *const kSave = @"elbowroom.save";
 }
 // Keep trying quietly, so a video is ready next time: after 20 s, 40 s, 80 s and so on, up to every 10 minutes
 - (void)retryReward {
-  NSInteger wait = self.tries > 4 ? 600 : 20 << self.tries;
+  NSInteger wait = self.tries > 4 ? 600 : 20 << self.tries, turn = ++self.turn;  // only the newest timer counts
   self.tries++;
   __weak Ads *me = self;
-  dispatch_after(dispatch_time(DISPATCH_TIME_NOW, wait * NSEC_PER_SEC), dispatch_get_main_queue(), ^{ if (!me.off) [me loadReward]; });
+  dispatch_after(dispatch_time(DISPATCH_TIME_NOW, wait * NSEC_PER_SEC), dispatch_get_main_queue(), ^{ if (!me.off && me.turn == turn) [me loadReward]; });
 }
 - (void)showReward {
   self.wantReward = YES; self.off = NO;
@@ -162,7 +162,7 @@ static NSString *const kSave = @"elbowroom.save";
   else if (c == 'h') [self hideBanner];
   else if (c == '0') [self dropAds];
   else if (c == 'r') [self showReward];
-  else if (c == 'c') { if (!self.off) [self loadReward]; [self report]; }
+  else if (c == 'c') { if (!self.off && !(self.rewardTried && -[self.rewardTried timeIntervalSinceNow] < 20)) [self loadReward]; [self report]; }  // at most one new request every 20 s
   else if (c == 'l' && b.length > 2) { BOOL v = [b characterAtIndex:2] == '1'; if (v != self.live) { BOOL w = self.wantBanner; [self dropAds]; self.live = v; if (w) [self showBanner]; self.off = NO; [self loadReward]; } }
 }
 @end

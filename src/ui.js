@@ -177,9 +177,9 @@ function boot() {
 async function selfTest() {
   const log = s => native('z' + s), rest = ms => new Promise(r => setTimeout(r, ms)), shot = async (n, ms = 13000) => { log('SHOT ' + n); await rest(ms); }; window.onerror = (m, u, l) => log('ERROR ' + m + ' line ' + l); let bad = 0; await rest(2500); await shot('01-home', 6000);
   if (AM.on) { // ads first: Google's test units, one full video, then the app's own units (a simulator is a test device, so those are safe to ask for)
-    const wait = async n => { for (let i = 0; i < n && (AM.st[0] < 2 || AM.st[2] < 2 || AM.st[2] === 3); i++) { await rest(1500); native('ac'); } return 'banner=' + AM.st[0] + ' code=' + AM.st[1] + ' video=' + AM.st[2] + ' code=' + AM.st[3]; };
+    const wait = async (n, once) => { for (let i = 0; i < n && (AM.st[0] < 2 || AM.st[2] < 2 || (!once && AM.st[2] === 3)); i++) { await rest(1500); native('ac'); } return 'banner=' + AM.st[0] + ' code=' + AM.st[1] + ' video=' + AM.st[2] + ' code=' + AM.st[3]; };
     log('TEST UNITS ' + await wait(90)); let got = 0; Ads.reward(ok => { got = 1; log('REWARD earned=' + ok); }); for (let i = 0; i < 50 && !got; i++) { await rest(1500); const x = $('#inter .x'); if (x && !x.disabled) { log('PROMO ' + $('#inter .why').textContent); x.click(); } } await shot('after-reward', 5000);
-    AM.st = [0, 0, 0, 0]; native('al1'); log('OWN UNITS ' + await wait(60)); native('al0');
+    AM.st = [0, 0, 0, 0]; native('al1'); log('OWN UNITS ' + await wait(60, 1)); native('al0'); // one request each, they belong to a real account
   }
   const end = onMatchEnd; onMatchEnd = () => { };
   for (const q of GAMES) for (const n of new Set([q.p[0], q.p[1]])) { try { QUIET = true; AIT = .05; startMatch(q, range(4, i => i < n ? 'b' : '-'), { lv: 2, spd: 1, rounds: 1, o: cfgOf(q).o }); paused = true; const t = now(); for (let f = 0; f < 60 * 240 && !M.over && now() - t < 600; f++) { step(1 / 60); if (f % 60 === 0) render(); } render(); } catch (e) { bad++; log('ERROR ' + q.id + ' ' + n + ' ' + (e && e.message)); } await rest(0); }
