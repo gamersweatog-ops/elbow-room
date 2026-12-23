@@ -34,12 +34,14 @@ jobs:
           xcrun simctl boot $UDID; xcrun simctl bootstatus $UDID -b >/dev/null
           xcrun simctl install $UDID dd/Build/Products/Debug-iphonesimulator/ElbowRoom.app
           (SIMCTL_CHILD_ELBOW_SELFTEST=1 xcrun simctl launch --console-pty $UDID com.gamersweatog.elbowroom > out/selftest.log 2>&1 &)
-          sleep 13; xcrun simctl io $UDID screenshot out/shots/00-home.png || true
-          for i in $(seq 1 150); do grep -q "SELFTEST games" out/selftest.log && break; sleep 2; done
-          for i in $(seq -w 1 14); do sleep 3.6; xcrun simctl io $UDID screenshot out/shots/$i.png >/dev/null 2>&1 || true; done
-          for i in $(seq 1 10); do grep -q "SHOTS done" out/selftest.log && break; sleep 2; done
-          grep ELBOW out/selftest.log | tail -60 || true
-          cd out/shots && for f in *.png; do sips -Z 900 "$f" >/dev/null; done
+          last=""; for i in $(seq 1 700); do
+            now=$(grep -a "ELBOW SHOT " out/selftest.log | tail -1 | sed 's/.*ELBOW SHOT //' | tr -d '\r')
+            if [ -n "$now" ] && [ "$now" != "$last" ]; then last="$now"; sleep 1; xcrun simctl io $UDID screenshot "out/shots/$now.png" >/dev/null 2>&1 || true; fi
+            grep -aq "SHOTS done" out/selftest.log && break; sleep 0.6
+          done
+          grep -a ELBOW out/selftest.log | tail -60 || true
+          cd out/shots && for f in *.png; do sips -Z 1100 "$f" >/dev/null; done
+          grep -aq "SELFTEST games=.* errors=0" ../selftest.log
       - name: Publish the results on the builds branch
         if: always()
         run: |

@@ -102,7 +102,7 @@ board({ // nine small boards; your cell sends the rival to that board
   top(s, G_) { const q = G_.q; s.x.forEach((v, B) => { if (!v) return; const x = q * (3.4 * (B % 3) + 1.5), y = q * (3.4 * floor(B / 3) + 1.5); alpha(.82, () => rr(x - q * 1.5 - 4, y - q * 1.5 - 4, q * 3 + 8, q * 3 + 8, 10, v === 9 ? HAZE : PL[M.P[v - 1].c])); if (v < 9) tok(v - 1, x, y, q * 1.1); }); },
 });
 
-board({ // gravity four in a row, up to four colours
+board({ // gravity four in a row, up to four colors
   id: 'four', n: 'Four in a Row', p: [2, 4], t: 'Drop a disc down a column. First to line up four wins.', o: { Board: ['7 × 6', '8 × 7', '9 × 8'] }, start: m => { const q = max(m.o.Board, m.n - 2), c = 7 + q, r = 6 + q; return { b: Array(c * r).fill(0), c, r, k: 4, left: c * r }; },
   moves: s => { const a = []; for (let x = 0; x < s.c; x++) for (let y = s.r - 1; y >= 0; y--) if (!s.b[y * s.c + x]) { a.push({ t: y * s.c + x }); break; } return a; }, play: (s, v) => put(s, v.t), over: ovw, hl: 0,
   pick: (s, u, v, G_) => { const x = floor(u / G_.z); if (x < 0 || x >= s.c) return -1; for (let y = s.r - 1; y >= 0; y--) if (!s.b[y * s.c + x]) return y * s.c + x; return -1; },
@@ -118,7 +118,7 @@ board({ // open five in a row
 });
 
 const flips = (s, i, p) => { const out = []; if (s.b[i]) return out; const x = i % s.c, y = floor(i / s.c); for (const [dx, dy] of D8) { const L = []; let X = x + dx, Y = y + dy; while (X >= 0 && Y >= 0 && X < s.c && Y < s.r) { const v = s.b[Y * s.c + X]; if (!v) break; if (v === p + 1) { out.push(...L); break; } L.push(Y * s.c + X); X += dx; Y += dy; } if (X < 0 || Y < 0 || X >= s.c || Y >= s.r) continue; } return out; };
-board({ // reversi, also for 3 or 4 colours
+board({ // reversi, also for 3 or 4 colors
   id: 'reversi', n: 'Reversi', p: [2, 4], long: 1, t: 'Trap rival discs between two of yours to flip them. Most discs at the end wins.', o: { Board: ['6 × 6', '8 × 8', '10 × 10'] }, d: { Board: 1 }, th: 'mint', dots: 1,
   start: m => { const z = 6 + m.o.Board * 2, b = Array(z * z).fill(0), h = z / 2, q = m.n === 2 ? [2, 1, 1, 2] : m.n === 3 ? [1, 2, 3, 1] : [1, 2, 3, 4];[[h - 1, h - 1], [h, h - 1], [h - 1, h], [h, h]].forEach(([x, y], i) => b[y * z + x] = q[i]); if (m.n === 3) b[(h - 2) * z + h] = 2, b[(h) * z + h - 2] = 3; return { b, c: z, r: z, done: false }; },
   moves: s => { const a = []; for (let i = 0; i < s.b.length; i++) if (!s.b[i] && flips(s, i, s.t).length) { const x = i % s.c, y = floor(i / s.c), ex = x === 0 || x === s.c - 1, ey = y === 0 || y === s.r - 1; a.push({ t: i, v: ex && ey ? 9 : ex || ey ? 3 : 0 }); } return a; },

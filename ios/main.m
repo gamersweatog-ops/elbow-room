@@ -3,6 +3,7 @@
 #import <UIKit/UIKit.h>
 #import <WebKit/WebKit.h>
 #else
+typedef unsigned long UIRectEdge, UIInterfaceOrientationMask;
 #import "apple.h"   // lets the shell compile without Xcode; that build has no AdMob
 #endif
 
@@ -220,9 +221,9 @@ static NSString *const kSave = @"elbowroom.save";
 
 - (BOOL)prefersStatusBarHidden { return YES; }
 - (BOOL)prefersHomeIndicatorAutoHidden { return NO; }
-- (NSUInteger)preferredScreenEdgesDeferringSystemGestures { return 15; }  // all edges: four players share them
+- (UIRectEdge)preferredScreenEdgesDeferringSystemGestures { return 15; }  // all edges: four players share them
 - (BOOL)shouldAutorotate { return YES; }
-- (NSUInteger)supportedInterfaceOrientations { return [UIDevice currentDevice].userInterfaceIdiom == 1 ? 6 : 2; }
+- (UIInterfaceOrientationMask)supportedInterfaceOrientations { return [UIDevice currentDevice].userInterfaceIdiom == 1 ? 6 : 2; }
 @end
 
 @interface SceneDelegate : UIResponder <UIWindowSceneDelegate>

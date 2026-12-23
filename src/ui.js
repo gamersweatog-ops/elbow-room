@@ -4,7 +4,7 @@ const CATS = [['act', 'Action'], ['ref', 'Reflex'], ['brd', 'Board'], ['crd', 'C
 const svg = (c, k = DB.set.pack in PACKS ? DB.set.pack : 'classic') => `<svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="${PACKS[k][1][c]}"/></svg>`;
 const STAR = on => `<svg viewBox="0 0 24 24" width="22" height="22" fill="${on ? '#FFB400' : 'none'}" stroke="#1B1835" stroke-width="2" stroke-linejoin="round"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.2 1.2-6.5L2.500 9.500l6.600-.9z"/></svg>`;
 const THUMBS = window.THUMBS || {};
-const th = (q, x = '') => `<span class="th ${q.c}" style="${THUMBS[q.id] ? `background-image:url(${THUMBS[q.id]})` : `background-color:${PC[GAMES.indexOf(q) % 4]}`}">${x}</span>`;
+const th = (q, x = '') => { const t = THUMBS[q.id]; return `<span class="th ${q.c} ${t ? 'pic' : ''}" style="${t ? `background-position:${t[0]}% ${t[1]}%` : `background-color:${PC[GAMES.indexOf(q) % 4]}`}">${x}</span>`; }; // pictures share one sprite sheet
 const plr = q => q.p[0] === q.p[1] ? (q.p[0] === 1 ? 'Solo' : q.p[0] + ' players') : q.p[0] + '–' + q.p[1] + ' players';
 let cat = 'all', query = '', picked = null, party = null, sinceAd = 0;
 const seated = () => DB.seats.filter(s => s !== '-').length;
@@ -18,7 +18,7 @@ function tableHTML() {
 }
 function listHTML() {
   const f = GAMES.filter(q => (cat === 'all' || cat === 'fav' && DB.fav.includes(q.id) || cat === 'fit' && fits(q) || q.c === cat) && (!query || (q.n + ' ' + q.t).toLowerCase().includes(query)));
-  if (!f.length) return `<div class="none-msg">${cat === 'fav' && !query ? 'No favourites yet. Open a game and tap its star to keep it here.' : 'No game matches that. Try a shorter word or another group.'}</div>`;
+  if (!f.length) return `<div class="none-msg">${cat === 'fav' && !query ? 'No favorites yet. Open a game and tap its star to keep it here.' : 'No game matches that. Try a shorter word or another group.'}</div>`;
   return CATS.map(([k, n]) => { const a = f.filter(q => q.c === k); if (!a.length) return ''; return `<div class="sec"><h2>${n}</h2><span>${a.length}</span></div><div class="grid">${a.map(q => `<button class="tile ${fits(q) ? '' : 'dim'}" data-game="${q.id}">${th(q, DB.fav.includes(q.id) ? `<span class="st">${STAR(1)}</span>` : '')}<b>${q.n}</b><i>${plr(q)}</i></button>`).join('')}</div>`; }).join('');
 }
 function drawHome(full) {
@@ -30,7 +30,7 @@ function drawHome(full) {
     h.querySelector('.find').addEventListener('input', e => { query = e.target.value.trim().toLowerCase(); h.querySelector('.list').innerHTML = listHTML(); });
   }
   h.querySelector('.tbl').innerHTML = tableHTML();
-  h.querySelector('.chips').innerHTML = [['all', 'All'], ['fit', 'Fits ' + seated()], ['fav', 'Favourites'], ...CATS].map(([k, n]) => `<button class="chip ${cat === k ? 'on' : ''}" data-cat="${k}">${n}</button>`).join('');
+  h.querySelector('.chips').innerHTML = [['all', 'All'], ['fit', 'Fits ' + seated()], ['fav', 'Favorites'], ...CATS].map(([k, n]) => `<button class="chip ${cat === k ? 'on' : ''}" data-cat="${k}">${n}</button>`).join('');
   h.querySelector('.list').innerHTML = listHTML(); Ads.bar();
 }
 
@@ -47,7 +47,7 @@ const Ads = {
   promo() { const a = GAMES.filter(q => q.id !== (picked && picked.id)); return a[floor(Math.random() * a.length)]; },
   bar() { if (AM.on) { if (!DB.set.ads) { native('a0'); AM.h = 0; } else native(M ? 'ah' : 'a1'); } Ads.lay(); },
   lay() {
-    const b = $('#adbar'), on = !!DB.set.ads && !M; b.hidden = !on || AM.h > 0; if (b.hidden || b.dataset.id && b.firstChild) return;
+    const b = $('#adbar'), on = !!DB.set.ads && !M, real = on && AM.h > 0; b.hidden = !on; b.classList.toggle('real', real); b.style.height = real ? `calc(var(--sb) + ${AM.h + 10}px)` : ''; if (real) { b.innerHTML = ''; return; } if (b.hidden || b.firstChild) return; // a real banner sits on a plain strip
     const q = Ads.promo(); b.dataset.id = q.id; b.innerHTML = `${th(q)}<div class="t"><span class="adl">Ad</span>${q.n}<small>${q.t}</small></div><button class="off" data-do="adsoff">Ads off</button><button class="sm" data-game="${q.id}">Play</button>`;
   },
   full(done, prize) {
@@ -75,7 +75,7 @@ function drawSheet() {
   const q = picked, c = cfgOf(q), who = lineup(q, DB.seats), solo = who.length === 1, bots = who.some(x => x.v === 'b'), s = $('#sheet'), y = s.firstChild ? s.firstChild.scrollTop : 0; DB.cfg[q.id] = c;
   const minis = DB.seats.map((v, i) => { const w = who.find(x => x.c === i), t = w ? w.v : v; return `<button class="mini ${t === '-' ? 'none' : 'c' + i} ${!w && v !== '-' ? 'sit' : ''}" data-seat="${i}">${t === '-' ? 'Add' : esc(nameOf(i, t))}<small>${t === '-' ? 'player' : !w ? 'sits out' : t === 'b' ? 'AI bot' : i ? 'friend' : 'you'}</small></button>`; }).join('');
   const cut = seated() > q.p[1] ? `This one seats ${q.p[1]}, so someone sits out.` : seated() < q.p[0] ? `Needs ${q.p[0]} players, so a bot joins in.` : '';
-  s.innerHTML = `<div class="card" role="dialog" aria-label="${q.n}"><div class="hd">${th(q)}<div class="sp"><h2>${q.n}</h2><p>${q.t}</p></div><button class="ico" data-do="fav" aria-label="Favourite">${STAR(DB.fav.includes(q.id))}</button></div>
+  s.innerHTML = `<div class="card" role="dialog" aria-label="${q.n}"><div class="hd">${th(q)}<div class="sp"><h2>${q.n}</h2><p>${q.t}</p></div><button class="ico" data-do="fav" aria-label="Favorite">${STAR(DB.fav.includes(q.id))}</button></div>
   <div class="opt"><label>Who is playing</label><div class="minis">${minis}</div>${cut ? `<p class="note">${cut}</p>` : ''}</div>
   ${Object.keys(q.o).map(k => `<div class="opt"><label>${k}</label>${seg('o:' + k, q.o[k], c.o[k])}</div>`).join('')}
   ${bots && !q.noai ? `<div class="opt"><label>AI level</label>${seg('lv', LV, c.lv)}</div>` : ''}${realtime(q) && !q.nospd ? `<div class="opt"><label>Speed</label>${seg('spd', SPD, c.spd)}</div>` : ''}
@@ -91,10 +91,10 @@ function play(q, cfg) {
   $('#home').hidden = true; startMatch(q, DB.seats, c); Ads.bar(); $('#pz').hidden = false; placePause(); native('k1');
 }
 function placePause() {
-  if (!M) return; const p = $('#pz'), k = M.game.k; let x = 22, y = ST + 22; if (k === 'arena') { x = 20; y = M.hum > 1 && !M.game.side ? VH / 2 : ST + 20; } else if (k === 'split' && M.hum > 1) { x = 200; y = VH / 2; if (M.hum === 2 && M.n > 2) x = M.n === 4 ? 200 : 370; } else if (k !== 'split') { x = 21; y = ST + 27; }
+  if (!M) return; const p = $('#pz'), k = M.game.k; let x = 22, y = ST + 22; if (k === 'arena') { x = 20; y = M.hum > 1 && !M.game.side ? VH / 2 : ST + 20; } else if (k === 'split' && M.hum > 1) { x = 200; y = VH / 2; if (M.hum === 2 && M.n > 2) x = M.n === 4 ? 200 : 370; } else if (k !== 'split') { x = 20; y = ST + 27; }
   p.style.left = OX + x * SC + 'px'; p.style.top = OY + y * SC + 'px'; p.style.transform = `translate(-50%,-50%) scale(${clamp(SC * .95, .8, 1.5)})`;
 }
-function toHome() { M = null; paused = false; for (const k in PT) delete PT[k]; $('#pz').hidden = true; $('#home').hidden = false; shut(); native('k0'); const b = $('#adbar'); b.innerHTML = ''; drawHome(); }
+function toHome() { M = null; paused = false; closeSheet(); for (const k in PT) delete PT[k]; $('#pz').hidden = true; $('#home').hidden = false; shut(); native('k0'); const b = $('#adbar'); b.innerHTML = ''; drawHome(); }
 const modal = h => { const d = $('#modal'); d.innerHTML = `<div class="card" role="dialog">${h}</div>`; d.hidden = false; };
 const shut = () => { const d = $('#modal'); d.hidden = true; d.innerHTML = ''; };
 function pause() { if (!M || M.left || paused) return; paused = true; for (const k in PT) delete PT[k]; for (const p of M.P) { p.hold = false; p.sx = p.sy = p.dir = 0; p.pad = null; } modal(`<div class="res"><h2>Paused</h2><p>${M.game.t}</p></div><div class="stack"><button class="go red" data-do="resume">Keep playing</button><div class="two"><button class="go lite" data-do="restart">Restart</button><button class="go lite" data-do="quit">Quit</button></div></div>${sw('snd', 'Sound', '')}${sw('hap', 'Vibration', '')}`); }
@@ -132,7 +132,7 @@ function settings() {
   modal(`<div class="res" style="text-align:left"><h2>Settings</h2></div>${sw('ads', 'Ads', 'A strip on the home screen and one between matches. Switch off to hide both.')}${AM.on === 1 ? sw('live', 'Live AdMob ads', 'Off shows Google’s test ads, which are safe to tap. On uses your real ad units: never tap your own.') : ''}${sw('snd', 'Sound', '')}${sw('hap', 'Vibration', '')}
   <div class="opt"><label>Names</label><div class="nm">${[0, 1, 2, 3].map(c => `<input class="c${c}" data-name="${c}" maxlength="10" value="${esc(DB.names[c])}" placeholder="${CN[c]}" aria-label="Name for ${CN[c]}">`).join('')}</div></div>
   <div class="opt"><label>Usual AI level</label>${seg('dlv', LV, DB.lv)}</div>
-  <p class="note">${DB.plays} matches played, ${DB.wins} won by people. ${GAMES.length} games, all offline.</p>
+  <p class="note">${DB.plays} matches played, ${DB.wins} won by people. ${GAMES.length} games, all offline. Fonts: Bagel Fat One and Gabarito, SIL Open Font License.</p>
   <div class="stack"><button class="go red" data-do="shut">Done</button><button class="go lite" data-do="wipe">Clear scores and stats</button></div>`);
 }
 let wipeArm = 0;
@@ -163,10 +163,14 @@ function boot() {
   if (AM.on) native('al' + liveAds()); drawHome(true); requestAnimationFrame(frame); if (window.__SELFTEST) selfTest();
 }
 
-/* Run on a simulated iPhone by the build: plays every game with bots, reports problems, then shows a few screens for photos. */
+/* Run on a simulated iPhone by the build: plays every game with bots, reports problems, then poses for photos. */
 async function selfTest() {
-  const log = s => native('z' + s), rest = ms => new Promise(r => setTimeout(r, ms)); window.onerror = (m, u, l) => log('ERROR ' + m + ' line ' + l); let bad = 0; await rest(14000); const end = onMatchEnd; onMatchEnd = () => { };
-  for (const q of GAMES) for (const n of new Set([q.p[0], q.p[1]])) { try { QUIET = true; AIT = .05; startMatch(q, range(4, i => i < n ? 'b' : '-'), { lv: 2, spd: 1, rounds: 1, o: cfgOf(q).o }); paused = true; const t = now(); for (let f = 0; f < 60 * 240 && !M.over && now() - t < 1800; f++) { step(1 / 60); if (f % 60 === 0) render(); } render(); if (!M.over && now() - t < 1800) log('SLOW ' + q.id + ' ' + n); } catch (e) { bad++; log('ERROR ' + q.id + ' ' + n + ' ' + (e && e.message)); } await rest(0); }
-  log('SELFTEST games=' + GAMES.length + ' errors=' + bad); QUIET = false; AIT = 1; onMatchEnd = end; M = null; paused = false;
-  for (const id of ['blast', 'chess', 'quadpong', 'tanks', 'snakes', 'hex']) if (BY[id]) { DB.seats = BY[id].p[1] > 2 ? ['h', 'b', 'b', 'b'] : ['h', 'b', '-', '-']; play(BY[id], { ...cfgOf(BY[id]), rounds: 1 }); await rest(6500); shut(); } toHome(); openSheet(BY.blast || GAMES[0]); await rest(3500); closeSheet(); settings(); await rest(3500); styles(); await rest(3500); shut(); log('SHOTS done');
+  const log = s => native('z' + s), rest = ms => new Promise(r => setTimeout(r, ms)), shot = async (n, ms = 5500) => { log('SHOT ' + n); await rest(ms); }; window.onerror = (m, u, l) => log('ERROR ' + m + ' line ' + l); let bad = 0; await rest(2500); await shot('01-home');
+  const end = onMatchEnd; onMatchEnd = () => { };
+  for (const q of GAMES) for (const n of new Set([q.p[0], q.p[1]])) { try { QUIET = true; AIT = .05; startMatch(q, range(4, i => i < n ? 'b' : '-'), { lv: 2, spd: 1, rounds: 1, o: cfgOf(q).o }); paused = true; const t = now(); for (let f = 0; f < 60 * 240 && !M.over && now() - t < 1200; f++) { step(1 / 60); if (f % 60 === 0) render(); } render(); } catch (e) { bad++; log('ERROR ' + q.id + ' ' + n + ' ' + (e && e.message)); } await rest(0); }
+  log('SELFTEST games=' + GAMES.length + ' errors=' + bad); QUIET = false; AIT = 1; onMatchEnd = end; M = null; paused = false; toHome();
+  const go = async (id, seats, ms = 9000) => { DB.seats = seats; play(BY[id], { ...cfgOf(BY[id]), rounds: 1 }); await rest(ms - 5500 > 0 ? ms - 5500 : 0); await shot('g-' + id); shut(); };
+  await go('blast', ['h', 'b', 'b', 'b']); await go('chess', ['h', 'b', '-', '-'], 6500); await go('gems', ['h', 'h', 'h', 'h']); await go('eights', ['h', 'b', 'b', '-'], 7000); await go('hills', ['h', 'b', 'b', 'b'], 7000); await go('trivia', ['h', 'h', '-', '-']); toHome();
+  openSheet(BY.blast); await shot('sheet'); closeSheet(); settings(); await shot('settings'); styles(); await shot('styles'); openParty(); await shot('party'); shut();
+  for (let i = 0; i < 25 && !AM.h; i++) await rest(2000); log('BANNER height=' + AM.h); await shot('banner'); if (AM.on) { Ads.reward(ok => log('REWARD earned=' + ok)); await rest(9000); await shot('reward'); await shot('reward2', 9000); } log('SHOTS done');
 }

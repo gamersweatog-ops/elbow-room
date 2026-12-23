@@ -18,7 +18,7 @@ const now = () => performance.now();
 // Seeded generator, so every player in a race gets the same course.
 const seeded = s => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 
-/* ---------- colours ---------- */
+/* ---------- colors ---------- */
 const INK = '#1B1835', PAPER = '#F1EFFA', HAZE = '#D9D5F0', PLUM = '#6B5FA8', WHITE = '#FFFFFF', NIGHT = '#2A2652', DUSK = '#3A3570';
 const PC = ['#FF4B3E', '#2F6BFF', '#FFB400', '#10B26C'], PD = ['#B3261C', '#1A43B4', '#B57D00', '#087347'], PL = ['#FFD9D4', '#D3E0FF', '#FFEBBD', '#C6F2DD'];
 const CN = ['Red', 'Blue', 'Gold', 'Green'], BOTN = ['Rusty', 'Blip', 'Goldie', 'Moss'];
@@ -49,7 +49,7 @@ const tw = (s, z = 16, w = 800, fam = FONT) => { g.font = `${w} ${z}px ${fam}`; 
 const txf = (s, x, y, z, mw, c = INK, al = 'center', w = 800, fam = FONT) => { const q = tw(s, z, w, fam); if (q > mw) z = z * mw / q; txt(s, x, y, z, c, al, w, fam); };
 const wrapLines = (s, z, mw, w = 700) => { const out = []; let l = ''; for (const k of String(s).split(' ')) { const t = l ? l + ' ' + k : k; if (l && tw(t, z, w) > mw) { out.push(l); l = k; } else l = t; } if (l) out.push(l); return out; };
 const para = (s, x, y, z, mw, c = INK, w = 700, lh = 1.18) => { const a = wrapLines(s, z, mw, w); a.forEach((l, i) => txt(l, x, y + (i - (a.length - 1) / 2) * z * lh, z, c, 'center', w)); return a.length; };
-// Every seat has a colour and a shape, so colour is never the only cue. Shapes come in packs (24 x 24 paths).
+// Every seat has a color and a shape, so color is never the only cue. Shapes come in packs (24 x 24 paths).
 const PACKS = {
   classic: ['Classic', ['M12 2a10 10 0 1 0 0 20 10 10 0 1 0 0-20z', 'M12 1.500 23 21H1z', 'M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z', 'M12 0l12 12-12 12L0 12z']],
   sky: ['Night sky', ['M12 .8l3.300 7.300 7.900.9-5.900 5.300 1.600 7.800L12 18.200l-6.900 3.900 1.600-7.800L.8 9l7.900-.9z', 'M15.500 1.500A10.800 10.800 0 1 0 22.500 17.500 8.800 8.800 0 0 1 15.500 1.500z', 'M14.500 0 3 14h7L8 24 21 9.500h-7.500z', 'M12 4.500a7.500 7.500 0 0 0-7.300 9.200L17.800 6.900A7.500 7.500 0 0 0 12 4.500zM6 16.500a7.500 7.500 0 0 0 13.300-7.300zM.5 18.500C0 16.500 2 14 3 13l1 1.800c-.8.8-1.200 1.500-1 1.700 1.500 1 19-8.500 18.500-10-.2-.5-1.300-.4-2.300-.1l-1.300-1.700c2.500-1 5.100-1 5.600.8C24.500 9.500 2.500 22 .5 18.500z']],
@@ -120,6 +120,7 @@ function startMatch(game, seats, cfg) {
   const who = lineup(game, seats); let h = 0;
   M = { game, n: who.length, hum: who.filter(x => x.v === 'h').length, lv: cfg.lv, sk: SK[cfg.lv], spd: realtime(game) ? SPDV[cfg.spd] : 1, o: cfg.o || {}, rounds: cfg.rounds, round: 0, cfg, seats, timers: [], parts: [] };
   M.P = who.map((x, i) => ({ i, c: x.c, bot: x.v === 'b', h: x.v === 'h' ? h++ : -1, name: nameOf(x.c, x.v), wins: 0, pts: 0 }));
+  for (const p of M.P) for (const k of ['i', 'c', 'h']) Object.defineProperty(p, k, { value: p[k], writable: false, configurable: true }); // games may not overwrite who a player is
   Object.assign(M, API); layout(true); paused = false; newRound();
 }
 const API = {
@@ -136,7 +137,7 @@ const API = {
   pop(s, x, y, c, p, z = 18) { if (QUIET) return; M.parts.push({ x, y, vx: 0, vy: -34, l: .9, m: .9, c, s, p, z }); },
   shake(k) { if (!QUIET) M.shk = max(M.shk, k); },
   say(s, t = 1.6) { M.msg = s; M.msgT = t; },
-  next(k = 1) { M.turn = (M.turn + k + M.n) % M.n; M.bw = 0; M.veil = M.game.hid && M.hum > 1 && !M.P[M.turn].bot && M.seen !== M.turn; },
+  next(k = 1) { HIT = []; M.turn = (M.turn + k + M.n) % M.n; M.bw = 0; M.veil = M.game.hid && M.hum > 1 && !M.P[M.turn].bot && M.seen !== M.turn; },
   busy(s) { M.bz = max(M.bz, s); },
   live() { return M.P.filter(p => p.alive); },
 };
@@ -212,7 +213,7 @@ function pDown(id, x, y) {
   } else if (k === 'split') { for (const p of M.P) if (!p.bot && p.alive) { const [u, v] = toPan(p, x, y), a = p.pan; if (u > -12 && u < a.dw + 12 && v > -HDPAD && v < a.dh + 14) { PT[id] = { p, ox: u, oy: v, x: u, y: v, t: now() }; p.hold = true; h.tap && h.tap(p, u, v); return; } } }
   else {
     const u = x - M.ax, v = y - M.ay; if (M.veil) { M.veil = false; M.seen = M.turn; snd('tap'); return; }
-    if (M.bz <= 0) for (let i = HIT.length - 1; i >= 0; i--) { const q = HIT[i]; if (u >= q.x && u <= q.x + q.w && v >= q.y && v <= q.y + q.h) { snd('tap'); q.f(u, v); return; } }
+    if (M.bz <= 0) for (let i = HIT.length - 1; i >= 0; i--) { const q = HIT[i]; if (u >= q.x && u <= q.x + q.w && v >= q.y && v <= q.y + q.h) { snd('tap'); HIT = []; q.f(u, v); return; } } // regions die with the tap, until the next frame redraws them
     if (M.game.k === 'board') h.tap(u, v); else if (h.pd && !M.P[M.turn].bot && M.bz <= 0) { PT[id] = { x: u, y: v, ox: u, oy: v }; h.pd(u, v); }
   }
 }
@@ -280,9 +281,9 @@ function panel(p) {
   g.save(); g.beginPath(); g.rect(0, 0, a.dw, a.dh); g.clip(); M.act.draw(p); drawParts(p.i); if (!p.alive && !M.over) { box(0, 0, a.dw, a.dh, shade(.62)); big(p.note || 'Out', a.dw / 2, a.dh / 2, 30, WHITE); } g.restore();
 }
 function chips() {
-  const n = M.n, w = 400 / n, act = M.act; M.P.forEach((p, i) => {
-    const on = M.turn === i && !M.over, x = i * w + 4, W = w - 8, y = ST + 4 + (M.n === 1 ? 0 : 0); rr(x, y, W, 46, 14, on ? PC[p.c] : (M.game.dark ? lite(.12) : WHITE)); if (!on) rr(x, y, W, 46, 14, 0, PC[p.c], 2); const tc = on ? (p.c === 2 ? INK : WHITE) : M.game.dark ? WHITE : INK, px = i === 0 ? 34 : 6;
-    alpha(p.alive ? 1 : .4, () => { tokC(p.c, x + px + 13, y + 22, 11); if (on) cir(x + px + 13, y + 22, 13, 0, WHITE, 2); const v = act.hud ? act.hud(p) : undefined, tx = x + px + 30, mw = W - px - 34; if (v !== undefined && v !== '') { txf(p.name, tx, y + 14, 12, mw, tc, 'left', 700); txf(v, tx, y + 31, 17, mw, tc, 'left', 800); } else txf(p.name, tx, y + 23, 15, mw, tc, 'left'); });
+  const n = M.n, w = 362 / n, act = M.act; M.P.forEach((p, i) => { // the pause button has the first 38 units to itself
+    const on = M.turn === i && !M.over, x = 38 + i * w + 2, W = w - 5, y = ST + 4 + (M.n === 1 ? 0 : 0); rr(x, y, W, 46, 14, on ? PC[p.c] : (M.game.dark ? lite(.12) : WHITE)); if (!on) rr(x, y, W, 46, 14, 0, PC[p.c], 2); const tc = on ? (p.c === 2 ? INK : WHITE) : M.game.dark ? WHITE : INK, px = n > 3 ? 3 : 6;
+    alpha(p.alive ? 1 : .4, () => { tokC(p.c, x + px + 13, y + 22, 11); if (on) cir(x + px + 13, y + 22, 13, 0, WHITE, 2); const v = act.hud ? act.hud(p) : undefined, tx = x + px + 29, mw = W - px - 33; if (v !== undefined && v !== '') { txf(p.name, tx, y + 14, 12, mw, tc, 'left', 700); txf(v, tx, y + 31, 17, mw, tc, 'left', 800); } else txf(p.name, tx, y + 23, 15, mw, tc, 'left'); });
     pips(p, x + 14, y + 52);
   });
 }

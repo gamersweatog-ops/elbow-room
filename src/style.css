@@ -92,6 +92,7 @@ h1,h2,h3,.big{font-family:Bagel,Gabarito,ui-rounded,sans-serif;font-weight:400;l
 .res .num{font-family:Bagel,Gabarito;font-size:62px;line-height:1;margin:10px 0 2px}
 
 #adbar{position:absolute;left:0;right:0;bottom:0;padding:8px 10px calc(var(--sb) + 8px);background:#fff;border-top:2px solid var(--haze);z-index:4;display:flex;align-items:center;gap:10px}
+#adbar.real{padding:0}
 #adbar .th{width:48px;padding-top:48px;flex:none;border-radius:9px}
 #adbar .t{flex:1;min-width:0;font-weight:700;font-size:14.5px;line-height:1.15;text-align:left}
 #adbar .t small{display:block;font-weight:500;font-size:13px;color:var(--plum);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

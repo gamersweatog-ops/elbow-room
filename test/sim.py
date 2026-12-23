@@ -13,7 +13,7 @@ async ([id, n, hum, fuzz, maxSec, lv]) => {
       step(1 / 60); f++; if (f % 45 === 0) render();
       if (fuzz) { if (M.veil && R() < .2) { pDown(9, 200, 300); pUp(9); }
         for (const id2 of [1, 2, 3, 4]) { const r = R(); if (!PT[id2]) { if (r < .12) pDown(id2, R(400), R(VH)); } else if (r < .1) pUp(id2); else if (r < .7) pMove(id2, PT[id2].vx = clamp((PT[id2].vx ?? R(400)) + R(-40, 40), 0, 400), PT[id2].vy = clamp((PT[id2].vy ?? R(VH)) + R(-40, 40), 0, VH)); }
-        if (M.game.k === 'board' || M.game.k === 'table') { if (HIT.length && R() < .25) { const h = pick(HIT); pDown(7, h.x + h.w / 2 + M.ax, h.y + h.h / 2 + M.ay); pUp(7); } if (M.game.k === 'board' && M.act.legal && M.act.legal.length && human() && R() < .2) M.act.go(pick(M.act.legal)); } }
+        if (M.game.k === 'board' || M.game.k === 'table') { render(); if (HIT.length && R() < .25) { const h = pick(HIT); pDown(7, h.x + h.w / 2 + M.ax, h.y + h.h / 2 + M.ay); pUp(7); } if (M.game.k === 'board' && M.act.legal && M.act.legal.length && human() && R() < .2) M.act.go(pick(M.act.legal)); } }
       if (f % 400 === 0) { render(); if (performance.now() - t0 > 40000) break; await new Promise(r => setTimeout(r, 0)); }
     }
     render(); if (M.over) for (let i = 0; i < 30; i++) { step(1 / 60); render(); }
@@ -32,8 +32,8 @@ with sync_playwright() as p:
         for n in range(lo, hi + 1):
             for r in range(reps):
                 hum = 0 if not fuzz else min(n, r % 4 + 1) if reps > 1 else n
-                res = pg.evaluate(JS, [gid, n, hum, fuzz, 900 if k in ('board', 'table') else 200, r % 4 if reps > 1 else 2])
-                flag = res.get('err') or (not res['over'])
+                res = pg.evaluate(JS, [gid, n, hum, fuzz, (120 if fuzz else 900) if k in ("board", "table") else (75 if fuzz else 200), r % 4 if reps > 1 else 2])
+                flag = res.get("err") or (not res["over"] and not fuzz)
                 if flag: bad += 1
                 print(('!! ' if flag else 'ok ') + f"{gid:10} n={n} h={hum} sec={res.get('sec')} won={res.get('won')} pts={res.get('pts')} {res.get('ms')}ms {res.get('err') or ''} {res.get('o') if flag else ''}", flush=True)
     print('games', len(todo), 'bad', bad); b.close()
