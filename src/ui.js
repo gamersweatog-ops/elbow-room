@@ -53,9 +53,9 @@ const Ads = {
   full(done, prize) {
     if (!prize && (!DB.set.ads || ++sinceAd < 2)) return done(); sinceAd = 0;
     const q = Ads.promo(), d = $('#inter'); let s = prize ? 5 : 3; d.hidden = false; const shut_ = () => { clearInterval(iv); d.hidden = true; d.innerHTML = ''; };
-    d.innerHTML = `<span class="adl">Ad</span><button class="x" disabled>${s}</button>${th(q)}<h2>${q.n}</h2><p>${q.t}</p>${prize ? '' : '<button class="go">Play it now</button><button class="off">Turn ads off</button>'}`;
+    d.innerHTML = `<span class="adl">Ad</span><button class="x" disabled>${s}</button>${th(q)}<h2>${q.n}</h2><p>${q.t}</p>${prize || party ? '' : '<button class="go">Play it now</button>'}${prize ? '' : '<button class="off">Turn ads off</button>'}`;
     const x = d.querySelector('.x'), iv = setInterval(() => { if (--s > 0) x.textContent = s; else { clearInterval(iv); x.textContent = 'Close'; x.disabled = false; x.onclick = () => { shut_(); done(true); }; } }, 1000);
-    if (prize) return; d.querySelector('.go').onclick = () => { shut_(); if (party) return done(); toHome(); openSheet(q); }; d.querySelector('.off').onclick = () => { DB.set.ads = 0; save(); shut_(); say('Ads are off. Settings turns them back on.'); done(); };
+    if (prize) return; if (!party) d.querySelector('.go').onclick = () => { shut_(); toHome(); openSheet(q); }; d.querySelector('.off').onclick = () => { DB.set.ads = 0; save(); shut_(); say('Ads are off. Settings turns them back on.'); done(); };
   },
   reward(f) { if (AM.on) { AM.cb = f; say('Getting an ad…'); native('ar'); } else Ads.full(f, true); },
 };
@@ -116,7 +116,7 @@ onMatchEnd = () => {
     party.i++; const done = party.i >= party.list.length, sc = Object.entries(party.score).sort((a, b) => b[1] - a[1]), tot = sc.map(([c, v]) => `<div class="rank c${c}">${svg(c)}${esc(nameOf(+c, DB.seats[c] === '-' ? 'b' : DB.seats[c]))}<span>${v}</span></div>`).join('');
     h = done ? `<div class="res"><h2>${sc.length ? esc(nameOf(+sc[0][0], DB.seats[sc[0][0]] === '-' ? 'b' : DB.seats[sc[0][0]])) + ' takes the party!' : 'Party over'}</h2><p>${party.list.length} games played</p></div>${tot}<div class="stack"><button class="go red" data-do="party">New party</button><button class="go lite" data-do="leave">Home</button></div>` : h + `<div class="sec"><h2>Party score</h2><span>${party.i} of ${party.list.length}</span></div>${tot}<div class="stack"><button class="go red" data-do="nextparty">Next: ${party.list[party.i].n}</button><button class="go lite" data-do="leave">Leave party</button></div>`;
     if (done) party = null;
-  } else h += `<div class="stack"><button class="go red" data-do="again">Play again</button><div class="two"><button class="go lite" data-do="tweak">Change set-up</button><button class="go lite" data-do="leave">All games</button></div></div>`;
+  } else h += `<div class="stack"><button class="go red" data-do="again">Play again</button><div class="two"><button class="go lite" data-do="tweak">Options</button><button class="go lite" data-do="leave">All games</button></div></div>`;
   modal(h);
 };
 
