@@ -1,7 +1,3 @@
-node_modules/
-ElbowRoom.xcodeproj/
-dd/
-out/
-Payload/
-*.ipa
-__pycache__/
+build/
+*.xcuserdata
+DerivedData/
